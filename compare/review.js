@@ -4,7 +4,7 @@
  const $$=q=>Array.from(document.querySelectorAll(q))
  const text=(id,v)=>$(id).textContent=v
  const tag=(s,t)=>{const el=document.createElement(s);el.textContent=t;return el}
- const address=location.protocol==='file:'?'./'+encodeURIComponent('十堰一中·四季漫游 3.1.html'):'/'
+ const address=location.protocol==='file:'?'./'+encodeURIComponent('十堰一中·四季漫游 3.2.html'):new URL('../',location.href).href
  const toward=(type,id)=>address+'#'+type+'='+id
  const pad=i=>String(i).padStart(2,'0')
  const img=i=>'data:image/webp;base64,'+images[i]
@@ -47,6 +47,12 @@
    const id=numbered()
    if(row?.id===id)return
    row=rows[id-1]
+   const before=row.before||'3.0'
+   const oldButton=document.querySelector('button[data-mode="a"]')
+   oldButton.textContent=before
+   oldButton.setAttribute('aria-label','仅看 '+before+' 模型')
+   document.querySelector('.tag-a').textContent=before
+   $('slider').setAttribute('aria-label','左边 '+before+' 模型所占比例')
    text('count',pad(id)+' / '+rows.length)
    text('topic',row.name)
    text('how',row.figure?'本次调整　图 '+row.figure:'本次调整')
@@ -98,7 +104,7 @@
  function split(){
    const pct=+$('slider').value
    $('scene').style.setProperty('--pct',pct+'%')
-   $('slider').setAttribute('aria-valuetext','左侧 3.0 占 '+pct+'%，右侧 3.1 占 '+(100-pct)+'%')
+   $('slider').setAttribute('aria-valuetext','左侧 '+(row.before||'3.0')+' 占 '+pct+'%，右侧 3.2 占 '+(100-pct)+'%')
    document.querySelector('.tag-a').hidden=pct<13
    document.querySelector('.tag-b').hidden=pct>87
  }
@@ -127,15 +133,16 @@
    const link=$('match')
    link.href=toward('match',id);link.textContent='同机位查看'
    const same=id<=8?'北门地形已变，前后按相同平面位置、视向和相对高度对齐。':'两版使用相同的模型机位。'
-   const modes={split:'左为 3.0，右为 3.1。'+same,a:'3.0 修改前。'+same,b:'3.1 修改后。'+same}
-   if(v==='a'||v==='split')source('old',pad(id)+'-a',name+'，3.0 模型')
-   if(v==='b'||v==='split')source('new',pad(id)+'-b',name+'，3.1 模型')
+   const before=row.before||'3.0'
+   const modes={split:'左为 '+before+'，右为 3.2。'+same,a:before+' 修改前。'+same,b:'3.2 修改后。'+same}
+   if(v==='a'||v==='split')source('old',pad(id)+'-a',name+'，'+before+' 模型')
+   if(v==='b'||v==='split')source('new',pad(id)+'-b',name+'，3.2 模型')
    if(v==='split')split()
    if(modes[v])text('caption',modes[v])
    if(v==='foot'){
      const p=places[sub]
      source('new','p'+p,stops[p]+'的第一人称画面')
-     text('caption','3.1 步行视角，'+stops[p]+'。')
+     text('caption','3.2 步行视角，'+stops[p]+'。')
      link.href=toward('place',p);link.textContent='进入此处'
    }
    if(v==='ref'){
@@ -148,9 +155,9 @@
        if(id===11&&key==='stairs')near=57
        if(id===16&&key==='fence')near=67
        const view=r.viewKey&&images['view-'+r.viewKey]?'view-'+r.viewKey:near?'p'+near:pad(id)+'-b'
-       source('old',view,name+'，3.1 模型')
+       source('old',view,name+'，3.2 模型')
      }
-     text('caption',(pair?'第一幅为实景，第二幅为 3.1 模型。'+(r.viewKey?'按相近视角取景。':'拍摄角度可能不同。'):'')+r.title+'。'+r.when+'。')
+     text('caption',(pair?'第一幅为实景，第二幅为 3.2 模型。'+(r.viewKey?'按相近视角取景。':'拍摄角度可能不同。'):'')+r.title+'。'+r.when+'。')
      link.href=r.url;link.textContent='查看原文'
    }
    if(v==='grade')drawGrade()
@@ -202,7 +209,7 @@
    const note=Math.abs(grade)<.05?'平路':(grade>0?'上坡 ':'下坡 ')+Math.abs(grade).toFixed(1)+'%'
    const info='路程 '+d.toFixed(1)+' 米，高差 '+h.toFixed(2)+' 米，'+note
    const snapshot=trip+pad(k)
-   source('new',snapshot,'3.1 '+(trip==='in'?'进校':'出校')+'，路线 '+p.frames[k].d+' 米处的实机画面')
+   source('new',snapshot,'3.2 '+(trip==='in'?'进校':'出校')+'，路线 '+p.frames[k].d+' 米处的实机画面')
    $('height').textContent=info
    $('scrub').setAttribute('aria-valuetext',info)
    $('hair').setAttribute('d','M'+x+' 0V110')
@@ -245,7 +252,7 @@
     console.error(e)
     $('app').hidden=true
     hint.replaceChildren('无法载入对照图。')
-    const a=tag('a','打开 3.1 漫游')
+    const a=tag('a','打开 3.2 漫游')
     a.href=toward('place',28);hint.append(a)
  }
 })()

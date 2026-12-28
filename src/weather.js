@@ -3,6 +3,7 @@ import {daylightAt,dailyTimes} from './sun.js'
 import {daylight,skyDome} from './climate-sky.js'
 import {scene,paint,mat,surfaces,uniforms} from './geometry.js'
 import {lamps,levelAt,ground,random,clamp,TAU,mix,smooth,inCampus,south,entry,gateLevel,gym,knoll} from './site.js'
+import {sheltered} from './garage-plan.js'
 import {colorWoodland} from './woodland.js'
 import {followTrees,seasonTrees} from './nature.js'
 
@@ -26,6 +27,7 @@ function precipitation(){
  let mode='clear'
  const wrap=(a,b)=>a-b*Math.floor(a/b)
  function under(x,z,y){
+    if(sheltered(x,y,z))return true
    if(x>-11&&x<11&&z>-68&&z<-50.6&&y<14.7)return true
    const dx=x-knoll[0],dz=z-knoll[1]
    if(dx*dx+dz*dz<40.4&&y<knoll[2]+6.6)return true

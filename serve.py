@@ -4,7 +4,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-page = Path(__file__).resolve().parent/'dist'/'十堰一中·四季漫游 3.1.html'
+page = Path(__file__).resolve().parent/'dist'/'十堰一中·四季漫游 3.2.html'
 review = page.with_name('十堰一中·逐项对照.html')
 
 class Viewer(BaseHTTPRequestHandler):

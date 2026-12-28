@@ -1,5 +1,6 @@
 import {practiceGoals,sportsFront} from './sports-details.js'
 import * as T from 'three'
+import {garage} from './garage-plan.js'
 import {tennis} from './tennis.js'
 import {grandstand} from './grandstand.js'
 import {PI,TAU,H,base,roof,platform,random} from './site.js'
@@ -86,7 +87,15 @@ function court(g,x,z,rot=0){
 function arena(){
  const [x0,x1,z0,z1]=roof,D=x1-x0,W=z1-z0
  const f=pen.at(x1,(z0+z1)/2,-PI/2)
- f.box(0,H/2-.6,-D/2,W,H+1,D,slab)
+ // Keep the track elevation, the playing surface and the net anchors fixed.
+ // The uphill end is hollow between the plinth and the suspended court.
+ const {west,east,deck,back}=garage
+ const mass=(l,r,b,a,y,t)=>pen.box((l+r)*.5,(y+t)*.5,(b+a)*.5,r-l,t-y,a-b,slab)
+ mass(x0,x1,z0,back,-1.1,H-.1)
+ mass(x0,west,back,z1,-1.1,H-.1)
+ mass(east,x1,back,z1,-1.1,H-.1)
+ mass(west,east,back,z1,-1.1,2.85)
+ mass(west,east,back,z1,deck,H-.1)
  f.box(0,H-.18,-D/2,W+.04,.34,D+.04,'#d5d4ba')
  // Four double rows of short training courts reproduce the compact school layout.
  const baskets=[]

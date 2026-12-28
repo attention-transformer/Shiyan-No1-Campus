@@ -32,34 +32,36 @@ const cab=profile([[-1.88,.779,.865,.949],[-1.117,.798,.81,1.392],[-.665,.798,.8
 const rear=profile([[-2.063,.793,.865,1.308],[-1.857,.84,.823,1.583],[-.991,.831,.82,1.635],[.34,.822,.811,1.618],[1.329,.811,.747,.881]])
 const wheel=new T.CylinderGeometry(1,1,1,22);wheel.rotateZ(PI/2)
 const colors=['#dddeda','#656a6e','#c6cfce','#34414b','#f5f1eb','#728290','#42484b','#797572','#ced0cc']
-export function sedan(q,color,suv=false){
+export function sedan(q,color,suv=false,finish){
+ // Garage lighting uses a separate set of finishes for vehicle parts.
+ const {body:bodyFinish,window:windowFinish,rubber:rubberFinish,light:lightFinish}=finish||{body:metal,window:curtainGlass,rubber:stucco,light:glass}
  const tint=suv?'#263743':'#2f4452'
- q.put(body,0,0,0,1,1,1,color,metal)
- q.put(suv?rear:cab,0,0,0,1,1,1,tint,curtainGlass)
- q.box(0,.231,0,1.52,.191,3.326,black,metal,false)
- q.box(0,suv?1.633:1.454,suv?-.743:-.177,suv?1.29:1.19,.064,suv?2.14:1.002,color,metal)
+ q.put(body,0,0,0,1,1,1,color,bodyFinish)
+ q.put(suv?rear:cab,0,0,0,1,1,1,tint,windowFinish)
+ q.box(0,.231,0,1.52,.191,3.326,black,bodyFinish,false)
+ q.box(0,suv?1.633:1.454,suv?-.743:-.177,suv?1.29:1.19,.064,suv?2.14:1.002,color,bodyFinish)
  for(let side of [-1,1]){
   const x=.81*side
   for(let i of [-1,1]){
    const z=i*1.408
-   q.put(wheel,x,.321,z,.249,.327,.327,'#232626',stucco,true)
-   q.put(wheel,x+side*.128,.321,z,.063,.21,.21,steel,metal,false)
-   q.put(wheel,x+side*.166,.321,z,.037,.095,.095,trim,metal,false)
+   q.put(wheel,x,.321,z,.249,.327,.327,'#232626',rubberFinish,true)
+   q.put(wheel,x+side*.128,.321,z,.063,.21,.21,steel,bodyFinish,false)
+   q.put(wheel,x+side*.166,.321,z,.037,.095,.095,trim,bodyFinish,false)
    for(let j=0;j<6;j++){
      let a=TAU*j/6
-     q.box(x+side*.161,.319+.141*Math.cos(a),z+.141*Math.sin(a),.025,.066,.054,trim,metal,false,0,a)
+     q.box(x+side*.161,.319+.141*Math.cos(a),z+.141*Math.sin(a),.025,.066,.054,trim,bodyFinish,false,0,a)
    }
-   q.box(.886*side,.863,i*.641-.283,.057,.041,.172,steel,metal,false)
+   q.box(.886*side,.863,i*.641-.283,.057,.041,.172,steel,bodyFinish,false)
   }
-  q.beam([side*.844,.858,1.162],[side*.608,suv?1.589:1.42,.333],.041,color,metal,true,false)
-  q.beam([side*.858,.839,-.367],[side*.591,suv?1.598:1.435,-.355],.053,black,metal,true,false)
-  q.beam([side*.828,.869,-1.837],[side*.625,suv?1.567:1.39,suv?-1.786:-.979],.074,color,metal,true,false)
-  q.box(side*.911,.953,.799,.254,.122,.146,color,metal,false)
-  q.box(.558*side,.621,2.174,.436,.163,.113,'#e6eee5',glass,false,-.135*side)
-  q.box(side*.621,.673,-2.203,.312,.159,.141,'#9e2927',metal,false)
+  q.beam([side*.844,.858,1.162],[side*.608,suv?1.589:1.42,.333],.041,color,bodyFinish,true,false)
+  q.beam([side*.858,.839,-.367],[side*.591,suv?1.598:1.435,-.355],.053,black,bodyFinish,true,false)
+  q.beam([side*.828,.869,-1.837],[side*.625,suv?1.567:1.39,suv?-1.786:-.979],.074,color,bodyFinish,true,false)
+  q.box(side*.911,.953,.799,.254,.122,.146,color,bodyFinish,false)
+  q.box(.558*side,.621,2.174,.436,.163,.113,'#e6eee5',lightFinish,false,-.135*side)
+  q.box(side*.621,.673,-2.203,.312,.159,.141,'#9e2927',bodyFinish,false)
  }
- for(let h of [.354,.408,.459,.511])q.box(0,h,2.203,.905,.029,.059,trim,metal,false)
- for(const s of [-1,1])q.box(0,.508,s*2.255,.436,.137,.033,'#426578',metal,false)
+ for(let h of [.354,.408,.459,.511])q.box(0,h,2.203,.905,.029,.059,trim,bodyFinish,false)
+ for(const s of [-1,1])q.box(0,.508,s*2.255,.436,.137,.033,'#426578',bodyFinish,false)
  q.block(0,0,1.925,4.529,-.16,suv?1.696:1.513)
 }
 // From the 2026 field looking back to the old gym. Leave free passages

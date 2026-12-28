@@ -1,6 +1,6 @@
 import {fish} from './fish-plan.js'
 import {walking,eyeHeight,walkDefaults} from './walking.js'
-import {inLot} from './lot-plan.js'
+import {inLot,lotWest,lotEast,rimZ} from './lot-plan.js'
 import {turn,noticeLine} from './bend-plan.js'
 import {gym,ridge} from './site.js'
 import {trails} from './trails.js'
@@ -85,7 +85,7 @@ export const stops=[
  point('生活区小卖部',...south(60.838,13.382),...south(60.62,1.454),2.176,'小棚子 生活区 习美楼 连棚',58),
  point('春华园侧梯',...south(29.146,87.129),...south(41.383,84.531),2.783,'高一 食堂出口 楼梯',60),
  point('春华园楼上出口',...south(62.485,84.238),...south(51.08,84.296),1.228,'高一 食堂 春华园 走下楼',61),
- point('体育中心停车场',-91.37,45.24,-111.426,39.137,1.281,'停车位 球场边 坡下 车场',60),
+ point('体育中心地下车库',-107.68,45.23,-113.73,28.86,2.207,'停车场 地下停车场 停车位 篮球场下 车库入口 车场 仅外观',62),
  point('跑道边台阶',-81.45,47.189,-87.996,39.381,2.239,'体育中心 停车场 侧阶',60)
 ]
 export function area(x,z){
@@ -116,7 +116,8 @@ export function area(x,z){
  if(x> -200&&x< -155.23&&z> -38.33&&z<16.29)return '秋实园 · 高三食堂'
  if(x<-140)return z< -94||z< -45&&x< -232?'高三教学楼':z>17?'高三部 · 入口道路':'北区教学广场'
  if(x< -119.8&&x> -139.8&&z< -75&&z> -110.6)return '楼间网球场'
- if(inLot(x,z))return '体育中心停车场'
+ if(inLot(x,z))return z<35.5?'地下车库 · 入口止步':'体育中心 · 车库前场'
+ if(x>=lotWest&&x<=lotEast&&z>=rimZ(x)&&z<rimZ(x)+8.4)return '体育中心 · 车库旁坡道'
  if(x> -88.07&&x< -84.656&&z>34.932&&z<47.731)return '跑道边台阶'
  if(x<-88.7&&z<34&&z>-75)return z< -40?'体育中心 · 羽毛球场':'体育中心 · 屋顶篮球场'
  if(z<-74&&x<-49)return '北区教学楼'
@@ -286,7 +287,7 @@ export function createNavigator(camera,onchange){
     const x=clamp(s.x+a/steps,-350,335),z=clamp(s.z+b/steps,-225,376)
     const y=clamp(s.y+up/steps,levelAt(x,z)+.96,560)
     const wall=obstacle(x,z,y-eye,.14)
-    if(wall?.type!=='building'&&wall?.type!=='link'){s.x=x;s.z=z;s.y=y}
+    if(wall?.type!=='building'&&wall?.type!=='link'&&wall?.type!=='garage'){s.x=x;s.z=z;s.y=y}
     else if(up>0)s.y=Math.min(560,s.y+up/steps)
     else break
    }

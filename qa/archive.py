@@ -1,14 +1,15 @@
 """Build a source archive and a presentation pack. No private photos in either."""
 from pathlib import Path
+from handout import make_handout
 from zipfile import ZipFile, ZIP_DEFLATED, ZIP_STORED
 import hashlib, json, sys, subprocess, shutil
 root=Path(__file__).resolve().parents[1]
 dist=root/'dist'
 qa=root/'qa'
 log=qa/'review'
-source=dist/'十堰一中·3.1源文件.zip'
-portable=dist/'十堰一中·3.1离线包.zip'
-page=dist/'十堰一中·四季漫游 3.1.html'
+source=dist/'十堰一中·3.2源文件.zip'
+portable=dist/'十堰一中·3.2离线包.zip'
+page=dist/'十堰一中·四季漫游 3.2.html'
 companion=dist/'十堰一中·逐项对照.html'
 def digest(p):
     with p.open('rb') as f:
@@ -32,6 +33,7 @@ def pack(file,entries):
     print(file.name,len(entries),file.stat().st_size,'CRC, SHA-256 OK',flush=True)
 receipt=read(qa/'release.json')
 assert digest(page)==receipt['sha256'] and not receipt['errors']
+assert not receipt['garage']['bad'] and receipt['garage']['walks']==20
 assert not receipt['garden']['issues'] and not receipt['landmarks']['bad']
 passes=read(log/'garden-flat.json')
 assert not passes['errors'] and len(passes['walks'])==30 and all(c['pass'] for c in passes['walks'])
@@ -40,13 +42,15 @@ subprocess.run([sys.executable,'-X','utf8',str(qa/'notes.py')],check=True)
 subprocess.run([sys.executable,'-X','utf8',str(qa/'compare.py'),'--links-only'],check=True)
 shutil.copyfile(root/'CREDITS.md',dist/'资料来源.md')
 shutil.copyfile(root/'THREE-LICENSE.txt',dist/'THREE-LICENSE.txt')
-docs=['资料来源.md','漫游指南与还原说明.md','23项实景核对.md','THREE-LICENSE.txt']
-paths=[root/n for n in ['README.md','CREDITS.md','THREE-LICENSE.txt','package.json','package-lock.json','build.mjs','base.css','tokens.css','style.css','index.html','serve.py']]
-for folder in ('src','assets','tests','compare'):
+story_images=make_handout()
+docs=['资料来源.md','项目历程.md','漫游指南与还原说明.md','23项实景核对.md','THREE-LICENSE.txt']
+paths=[root/n for n in ['README.md','DEVELOPMENT.md','CREDITS.md','THREE-LICENSE.txt','package.json','package-lock.json','build.mjs','base.css','tokens.css','style.css','index.html','serve.py']]
+for folder in ('src','assets','tests','compare','docs'):
     paths.extend(sorted(p for p in (root/folder).rglob('*') if p.is_file() and p.suffix in
-        ('.js','.mjs','.json','.css','.html','.webp','.hdr','.jpg','.png','.sculta','.glb')))
+        ('.md','.js','.mjs','.json','.css','.html','.webp','.hdr','.jpg','.png','.sculta','.glb')))
 paths.extend(sorted(p for p in qa.iterdir() if p.suffix in ('.js','.mjs','.py','.json')))
 paths.extend(dist/n for n in docs)
+paths.extend(story_images.values())
 paths.append(log/'garden-flat.json')
 if '--preflight' not in sys.argv:
     for s in ('compare-local.json','compare-web.json'):
@@ -56,17 +60,19 @@ if '--preflight' not in sys.argv:
         paths.append(log/s)
 byName={p.relative_to(root).as_posix():p for p in paths}
 assert len(set(byName))==len(paths)
-assert len([k for k in byName if k.endswith('.sculta')])==15
+assert len([k for k in byName if k.endswith('.sculta')])==16
 assert not any('clipboard' in k or '/references/' in k or 'node_modules/' in k for k in byName)
 pack(source,byName)
 frames=sorted((dist/'实测画面').glob('*.jpg'))
-assert len(frames)==52
+assert len(frames)==55
 # The presentation version contains only student-created renders and original
 # source links. The full research companion remains available on this PC.
 public=log/companion.name
+assert digest(public)==digest(companion), 'Rebuild the public comparison page before archiving'
 assert '"r-pond":' not in public.read_text(encoding='utf8')
 assets=[page,*frames,*(dist/n for n in docs)]
 contents={p.relative_to(dist).as_posix():p for p in assets}
+contents.update(story_images)
 contents[companion.name]=public
 manifest=log/'离线包校验.sha256'
 manifest.write_text(''.join(digest(p)+'  '+name+'\n' for name,p in sorted(contents.items())),encoding='utf-8',newline='\n')

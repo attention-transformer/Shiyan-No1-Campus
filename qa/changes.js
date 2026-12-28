@@ -3,7 +3,7 @@
  const {ground,levelAt,walkable,obstacle,roads,northGate,base,H}=site
  const bad=[],test=(ok,name,d)=>{if(!ok)bad.push([name,d])}
  const get=name=>scene.getObjectByName(name)
- for(const name of ['北门立石','离高考还有XXX天','网球网','楼间网球场 · 单双打线','智苑 · 高一楼后小鱼塘','高三部鱼池','园中水面','楼间小卖部 · 折叠遮阳棚','体育中心侧停车场'])test(!!get(name),name)
+ for(const name of ['北门立石','离高考还有XXX天','网球网','楼间网球场 · 单双打线','智苑 · 高一楼后小鱼塘','高三部鱼池','园中水面','楼间小卖部 · 折叠遮阳棚','体育中心 · 车库前场'])test(!!get(name),name)
  let booth=0,median=0
  for(let j=0;j<=110;j++){
    const [x,z]=northGate(-5.21,.239-j*.056)
@@ -115,7 +115,7 @@
  // All stair runs and their plinths must be outside the old gate strip.
  for(const o of site.platforms)if(o.f.x>17.25&&o.f.x<26.59&&o.f.z>147.92&&o.f.z<151.43)flat.steps++
  test(flat.steps===0&&flat.blocks===0&&flat.peak<1e-6&&flat.vertices>=40&&flat.vertexPeak<1e-5,'图 8 门里门外平路',flat)
- const park=get('体育中心侧停车场').geometry
+ const park=get('体育中心 · 车库前场').geometry
  const v=park.attributes.position,indices=park.index.array
  let gap=0,pavement=0,errAt=null,samples=0
  for(let j=0;j<indices.length;j+=3){

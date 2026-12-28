@@ -10,7 +10,7 @@ const [html,css,js,license,credits]=await Promise.all([read('index.html'),bundle
 const result=html.replace('/*STYLE*/',()=>css).replace('/*APP*/',()=>js.replace(/<\/script/gi,'<\\/script')+'\n/* Three.js\n'+license+'\n'+credits.replaceAll('*/','* /')+'\n*/\n')
 const dir=process.env.CAMPUS_DIST||'dist'
 await mkdir(dir,{recursive:true})
-const name=dir+'/十堰一中·四季漫游 3.1.html'
+const name=dir+'/十堰一中·四季漫游 3.2.html'
 const next=name+'.pending'
 await writeFile(next,result)
 await rename(next,name)

@@ -7,7 +7,7 @@ report=home/'qa'/'review'
 report.mkdir(parents=True,exist_ok=True)
 dist=Path(os.environ.get('CAMPUS_DIST') or home/'dist').resolve()
 file=dist/'十堰一中·逐项对照.html'
-game=dist/'十堰一中·四季漫游 3.1.html'
+game=dist/'十堰一中·四季漫游 3.2.html'
 data=json.loads((home/'compare'/'guide.json').read_text(encoding='utf8'))
 target=os.environ.get('CHECK_URL') or file.as_uri()
 summary={'sha256':hashlib.sha256(file.read_bytes()).hexdigest(),'game':hashlib.sha256(game.read_bytes()).hexdigest(),'pages':[],'errors':[]}
@@ -64,6 +64,10 @@ with sync_playwright() as pw:
     for i,r in enumerate(data,1):
       if i!=1:open_item(p,i,ismobile)
       assert p.locator('#topic').text_content()==r['name']
+      before='3.1' if i==23 else '3.0'
+      assert p.locator('.tag-a').text_content()==p.locator('button[data-mode="a"]').text_content()==before
+      assert before in p.locator('#slider').get_attribute('aria-valuetext')
+      assert p.locator('.tag-b').text_content()=='3.2'
       assert p.locator('#how').text_content()==('本次调整' if not r['figure'] else '本次调整　图 '+str(r['figure']))
       assert p.locator('#match').get_attribute('href').endswith('#match='+str(i))
       assert p.locator('#land').get_attribute('href').endswith('#place='+str(r['stops'][0]))
@@ -129,7 +133,7 @@ with sync_playwright() as pw:
       checks(p);show(p,'grade');show(p,'split')
     if not ismobile and 'no-webgl' not in sys.argv:
       for anchor,expected in [('#match', 'match'),('#land','place'),('#tour','walk')]:
-        open_item(p,16,False)
+        open_item(p,23,False)
         with ctx.expect_page(timeout=20000) as ev:
           p.locator(anchor).click()
         g=ev.value
@@ -137,7 +141,10 @@ with sync_playwright() as pw:
         g.evaluate('campus.freeze(true);campus.tick(0)')
         mode=g.evaluate('campus.nav.s.mode')
         assert mode==dict(match='fly',place='walk',walk='tour')[expected],(expected,g.url,mode)
-        assert g.url.endswith(dict(match='#match=16',place='#place=66',walk='#walk=23')[expected])
+        assert g.url.endswith(dict(match='#match=23',place='#place=75',walk='#walk=28')[expected])
+        if expected!='walk':
+          label=g.locator('#place').inner_text()
+          assert ('车库旁坡道' if expected=='match' else '体育中心地下车库') in label,label
         print(anchor,mode,g.url.split('#')[-1],flush=True)
         g.close()
     summary['pages'].append(reportRow)

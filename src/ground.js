@@ -234,7 +234,6 @@ export function drawBase(g,map=false){
    g.lineTo(lotEast,33.5)
    for(let x=lotEast;x>=lotWest;x-=2)g.lineTo(x,rimZ(x))
    g.closePath();g.fillStyle='#afb6b6';g.fill()
-   for(let i=0;i<=10;i++)rect(-118.25+i*2.632,37.1,.184,5.221,'#f0e8d5')
    return
  }
  // Bake soft, local contact shadows into the same layer as the paving.

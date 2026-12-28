@@ -111,7 +111,7 @@ export async function roadside(){
  retaining(0,4,10,-1,true,ivy,rock)
  verge()
  retaining(0,7,10,1,false,ivy,ash)
- arenaLot(rock)
+ await arenaLot(rock)
  for(const side of [-1,1]){
    retaining(10,0,1,side,true,ivy,ash)
    retaining(11,1,9,side,true,ivy,ash)

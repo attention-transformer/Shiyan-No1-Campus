@@ -9,6 +9,9 @@ __pycache__/
 
 # Local research and browser captures
 /qa/*/
+/qa/chrome-*.png
+/qa/msedge-*.png
+/qa/savedPhoto.png
 !/qa/review/
 /qa/review/*
 !/qa/review/garden-flat.json

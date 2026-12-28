@@ -1,6 +1,7 @@
 import {drawBase} from './ground.js'
 import {drawWisdomPond,poolOrigin} from './wisdom-plan.js'
 import {buildings,trees,PI,TAU,south,entry,northGate,gym,clamp,walkable,safePoint,levelAt} from './site.js'
+import {garage,facePosts} from './garage-plan.js'
 import {lotRim} from './lot-plan.js'
 import {area,stops} from './navigation.js'
 const $=id=>document.getElementById(id)
@@ -25,7 +26,8 @@ function drawSite(){
  g.fillStyle='#c9c5bc';g.strokeStyle='#aa9d88';g.beginPath()
  g.moveTo(-136,33.5);for(const [x,z] of lotRim)g.lineTo(x,z)
  g.lineTo(-88,33.5);g.closePath();g.fill();g.stroke()
- g.fillStyle='#fffbeb';for(let i=0;i<=10;i++)g.fillRect(-118.24+i*2.632,34.33,.31,5.26)
+ g.fillStyle='#476971';g.fillRect(garage.west,garage.front,garage.east-garage.west,1.06)
+ g.fillStyle='#efe8d5';for(const x of facePosts)g.fillRect(x-.43,garage.front,.86,1.08)
  g.save();g.translate(...gym());g.rotate(gym.a);g.fillStyle='#559b9f'
  g.fillStyle='#ebe0c8';g.fillRect(-26.93,-21.98,2.241,41.03);g.fillRect(-26.91,16.93,7.968,2.146);g.fillRect(-21.148,18.94,2.185,14.68);g.fillRect(-18.974,31.567,4.049,15.81);g.fillRect(19.23,-30.57,3.836,86.11)
  drawWisdomPond(g);g.restore()
@@ -35,7 +37,7 @@ const labels=[
  ['北校门',...northGate()],['高三部鱼池',-242,-33],['智苑鱼塘',...gym(...poolOrigin)],['林荫坡道',9.1,108.52],
  ['南校门',...entry(0,12)],['教学广场',...south(5,0)],['北区广场',-194,-68],['足球场',0,0],['体育中心',-115,-22],['体育馆',41.75,94.65],
  ['看台',0,-61],['科技楼',...south(0,-41)],['秋实园',-184,-4],['雕塑',...south(4.35,57.65)],['水池',...south(3,87)],['春华园',...south(54,70)],
- ['高三侧入口',-196.4,18.5],['高三正入口',-152,30],['停车场',-109,40.1],['北门坡道',-288.1,-74.05],['球场入口',-139.6,-43.8],
+ ['高三侧入口',-196.4,18.5],['高三正入口',-152,30],['地下车库',-110.5,38.9],['北门坡道',-288.1,-74.05],['球场入口',-139.6,-43.8],
  ['连廊',...gym(21.1,6)],['乒乓球馆',...gym(-22.49,-7)],['小卖部',...south(60.59,-4.16)],['楼间花园',...south(-67.3,1.31)],['旧楼公告栏',62.94,230.22],
  ['北区教学楼',-216,-118],['阶梯',-57,-57],['网球场',-130,-93],['羽毛球场',-112,-57],['尖顶楼',...south(-43.3,30.41)],['林中红顶',-57,108],['弧形楼',...south(-64.5,49)],['生活区',...south(100,23)]
 ]

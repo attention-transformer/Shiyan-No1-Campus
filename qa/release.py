@@ -1,7 +1,7 @@
 """Inspect the actual single-file release, including independent floor samples."""
 from harness import *
 from hashlib import sha256
-target_file=next((root/'dist').glob('*四季漫游*3.1.html'))
+target_file=next((root/'dist').glob('*四季漫游*3.2.html'))
 summary={'sha256':sha256(target_file.read_bytes()).hexdigest(),'length':target_file.stat().st_size}
 with sync_playwright() as v:
  b,pg=start(v,960,540)
@@ -24,6 +24,9 @@ with sync_playwright() as v:
  summary['pond']=test('pond-check.js')
  summary['landmarks']=test('changes.js')
  summary['garden']=test('garden-geometry.js')
+ summary['garage']=test('garage-check.js')
+ print('garage',summary['garage'],flush=True)
+ assert not summary['garage']['bad'],summary['garage']['bad'][:2]
  print('entrances, gallery, lot',summary['landmarks'],flush=True)
  summary['water']=test('water-compare.js',dict(stops=[41,10,66,67,65,42,74,52,54,28,57]))
  print('reflection peak',max(x['max'] for x in summary['water']),flush=True)

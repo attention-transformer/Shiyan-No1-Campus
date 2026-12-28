@@ -1,6 +1,6 @@
 // Photo 02, 25 Aug 2026, shows a terrace at the first storey, a retaining
-// wall and steps facing the track. The owner identifies it as a parking lot.
-// Datum, bay count, turn-in and aisle width are interpreted, not surveyed.
+// wall and steps facing the track. The terrace is the garage approach.
+// Datum, turn-in and aisle width are interpreted, not surveyed.
 // Knots are on terrain grid columns, so the cut and rendered triangles agree.
 export const lotWest=-136,lotEast=-88,lotLevel=4.297
 export const lotRim=[[-136,38.768],[-118,44.925],[-104,48.932],[-90,51.056],[-88,51.056]]

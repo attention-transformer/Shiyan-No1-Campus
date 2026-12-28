@@ -6,19 +6,29 @@
 
 ![十堰一中三维校园全景。近处是蓝色跑道和运动场，左侧是屋顶球场和教学楼，北门坡道藏在树林里。](assets/overview.webp)
 
-**3.1**　以 2026 年翻修扩建后的十堰市第一中学为原型。77 个可选地点，30 条步行路线。支持第一人称、鸟瞰、自由飞行与自动导览。以上全景和下方图片均为网页内的模型画面。
+**3.2**　以 2026 年翻修扩建后的十堰市第一中学为原型。77 个可选地点，30 条步行路线。支持第一人称、鸟瞰、自由飞行与自动导览。以上全景和下方图片均为网页内的模型画面。
+
+[从第一版到 3.2，校园是怎样做出来的](docs/history.md)　·　[沿坡道走向地下车库](https://attention-transformer.github.io/Shiyan-No1-Campus/#walk=28)　·　[在护栏旁比较两版](https://attention-transformer.github.io/Shiyan-No1-Campus/compare/#23)
+
+## 3.2 · 球场下面的地下车库
+
+站在坡道边，隔着黑色护栏看，楼上是球场，楼下是车库。上一版把车停在了墙外。这次打开临坡的墙面，让车位退到楼板下，留出前场和通往跑道的台阶。可以[直接走到入口](https://attention-transformer.github.io/Shiyan-No1-Campus/#place=75)，沿着明暗交界看向里面。入口设有空气墙，库内仅展示从外面能看到的部分。柱网、转弯、车辆与灯光均为示意。
+
+| 白天，从前场看门洞 | 夜里，顶灯照亮车位 |
+| --- | --- |
+| ![屋顶球场下方开出数个柱间开口，车位与下行车道都在楼板下](docs/views/garage.jpg) | ![夜间车库入口，梁下灯带与地面反光](docs/views/garage-night.jpg) |
 
 ## 第一次来，怎么走
 
 | 想怎么体验 | 打开方式 |
 | --- | --- |
 | 在线逛校园 | [打开网页版](https://attention-transformer.github.io/Shiyan-No1-Campus/)，浏览器会自动加载场景，无需登录。想直接看长下坡，点[北门进校导览](https://attention-transformer.github.io/Shiyan-No1-Campus/#walk=9)。 |
-| 离线自由漫游 | 下载 [单文件 HTML](https://github.com/attention-transformer/Shiyan-No1-Campus/releases/download/v3.1.0/Shiyan-No1-Campus-v3.1.0.html)（约 11.9 MB），用支持 WebGL 2 的桌面版 Chrome 或 Edge 打开。下载后可断网使用。 |
-| 带去宣讲，或核对改动 | 解压 [完整离线包](https://github.com/attention-transformer/Shiyan-No1-Campus/releases/download/v3.1.0/Shiyan-No1-Campus-v3.1.0-offline.zip)（约 70.1 MB），双击 **十堰一中·四季漫游 3.1.html**。同目录的 **十堰一中·逐项对照.html** 可拖动分隔线比较两版，再跳进对应位置。请保留两个网页的文件名和相对位置。 |
+| 离线自由漫游 | 下载 [单文件 HTML](https://github.com/attention-transformer/Shiyan-No1-Campus/releases/download/v3.2.0/Shiyan-No1-Campus-v3.2.0.html)（约 11.9 MB），用支持 WebGL 2 的桌面版 Chrome 或 Edge 打开。下载后可断网使用。 |
+| 带去宣讲，或核对改动 | 解压 [完整离线包](https://github.com/attention-transformer/Shiyan-No1-Campus/releases/download/v3.2.0/Shiyan-No1-Campus-v3.2.0-offline.zip)（约 76.6 MB），双击 **十堰一中·四季漫游 3.2.html**。同目录的 **十堰一中·逐项对照.html** 可拖动分隔线比较两版，再跳进对应位置。请保留两个网页的文件名和相对位置。 |
 
 首页点「北校门」即可进入第一人称。在全景中也可以按 `V` 切换。点击画面后光标隐藏，移动鼠标即可转头，按 `W A S D` 行走。按 `Esc` 释放鼠标。如果浏览器没有锁定光标，可以按住鼠标拖动或用方向键环视。
 
-[离线版本与校验文件](https://github.com/attention-transformer/Shiyan-No1-Campus/releases/tag/v3.1.0)　·　[修改前后对照图册](docs/changes.md)
+[离线版本与校验文件](https://github.com/attention-transformer/Shiyan-No1-Campus/releases/tag/v3.2.0)　·　[修改前后对照图册](docs/changes.md)　·　[保留的 3.1 版](https://github.com/attention-transformer/Shiyan-No1-Campus/releases/tag/v3.1.0)
 
 ## 从北门到智苑
 
@@ -44,7 +54,7 @@
 
 按 `G` 依次选择 **北门进校下坡 → 沿高三鱼池散步 → 从推拉门到小鱼塘**。三段按默认速度合计约 2 分 10 秒。在瀑布前按空格暂停，按 `T` 切到冬雪，再按 `V` 接管镜头，沿池边走进花园。
 
-投影电脑运行较慢时，按 `H` 把画质调到「流畅」。完整离线包的「实测画面」目录还备有 52 张全高清模型截图，可直接用于投屏。
+投影电脑运行较慢时，按 `H` 把画质调到「流畅」。完整离线包的「实测画面」目录还备有 55 张全高清模型截图，可直接用于投屏。
 
 ## 操作速查
 
@@ -59,6 +69,12 @@
 
 触屏操作支持左侧摇杆移动、右侧滑动转头。演示建议使用开启硬件加速的电脑浏览器。
 
+## 这个校园是怎么做的
+
+先把老照片、规划图和翻修后的影像按时间分开，选出能同时认出跑道、看台和楼群的角度。再搭地形和楼体，沿上学的路线检查高差、转弯和出入口。路能走通后，逐个补齐有辨识度的构件、树种、水面和光影。最后回到同一机位看前后两版，换成第一人称再走一次。
+
+[项目历程](docs/history.md)记录了这五版的做法与返工，包括上坡凹陷的原因、两处水景的区别、23 处校友反馈，以及车库为什么改了两次。
+
 ## 还原依据
 
 项目由个人制作。校方公开影像用于辨认楼群、道路、立面和景物，校友指认补充出入口、坡向与通行关系。历史画面与 2026 年现状有差异的地方，在[逐项图册](docs/changes.md)中分别注明了依据和仍待确认的细节。
@@ -70,7 +86,7 @@
 
 ## 从源码运行
 
-使用 Node.js 24、npm 和 Python 3。漫游由 Three.js r180 渲染，esbuild 生成单文件网页。模型目录含 15 份可编辑的 Sculta 工程和配套 GLB。
+使用 Node.js 24、npm 和 Python 3。漫游由 Three.js r180 渲染，esbuild 生成单文件网页。模型目录含 16 份可编辑的 Sculta 工程和配套 GLB。
 
 ```sh
 git clone https://github.com/attention-transformer/Shiyan-No1-Campus.git

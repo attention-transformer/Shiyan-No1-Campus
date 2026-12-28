@@ -51,6 +51,11 @@ with sync_playwright() as p:
     if j==45:command="campus.set({season:'summer',time:'noon',weather:'clear'});"+command
     poses.append((f'{j:02d} '+caption,command))
  poses.append(('52 智苑雪景',"campus.set({season:'winter',time:'afternoon',weather:'snow'});campus.visit(66);campus.tick(.08)"))
+ poses.extend([
+   ('53 坡道护栏看地下车库',"campus.set({season:'summer',time:'noon',weather:'clear'});campus.view(..."+json.dumps(views['pos14b'])+")"),
+   ('54 车库入口近景','campus.view([-112.86,5.957,35.3],[-112.875,6.22,19.46],72)'),
+   ('55 车库夜景',"campus.set({season:'summer',time:'night',weather:'clear'});campus.visit(75)")
+ ])
  for k,cmd in poses:
   data=pg.evaluate("()=>{"+cmd+";campus.draw(0);return document.getElementById('world').toDataURL('image/jpeg',.951).split(',')[1]}")
   raw=base64.b64decode(data)
@@ -63,7 +68,7 @@ with sync_playwright() as p:
    poseKey=list(cameraShots)[n-44]
    (out/'review'/f'view-{poseKey}.jpg').write_bytes(raw)
   print(k,len(raw),flush=True)
- for key,idx in [('小池塘',41),('银杏',42),('环形仪器',43),('日晷',44),('林荫坡道',13),('北校门',28),('外卖室',49),('倒计时',55),('玻璃连廊',60),('乒乓球台',63),('智苑小鱼塘',66),('推拉门',67),('小棚子',72),('体育中心停车场',75)]:
+ for key,idx in [('小池塘',41),('银杏',42),('环形仪器',43),('日晷',44),('林荫坡道',13),('北校门',28),('外卖室',49),('倒计时',55),('玻璃连廊',60),('乒乓球台',63),('智苑小鱼塘',66),('推拉门',67),('小棚子',72),('体育中心地下车库',75),('停车场',75)]:
   pg.keyboard.press('m')
   pg.wait_for_selector('#query',state='visible',timeout=6000)
   pg.fill('#query',key)

@@ -34,12 +34,18 @@ if '--reference' in sys.argv:
 for k,s in sources.items():
     if 'viewKey' in s:assert 'view-'+s['viewKey'] in images
     s.pop('crop',None);s.pop('file',None)
-main='十堰一中·四季漫游 3.1.html'
+main='十堰一中·四季漫游 3.2.html'
 out=dist/'十堰一中·逐项对照.html'
 if '--links-only' in sys.argv:out=root/'qa'/'review'/out.name
+if '--pages' in sys.argv:
+    assert '--reference' not in sys.argv and '--links-only' not in sys.argv
+    out=dist/'pages'/'compare'/'index.html'
 page=get(cmp/'index.html')
 mark=re.search('<div class="identity">(<svg.*?</svg>)',get(root/'index.html')).group(1)
 fallback='<ul>'+''.join(f'<li><a href="./{quote(main)}#match={i}">{i} {html.escape(r["name"])}</a>　<a href="{html.escape(sources[r["refs"][0]]["url"])}">公开资料</a></li>' for i,r in enumerate(rows,1))+'</ul>'
+if '--pages' in sys.argv:
+    fallback=fallback.replace('./'+quote(main)+'#match=', '../#match=')
+    assert fallback.count('../#match=')==23
 style=get(cmp/'review.css').replace('/*TOKENS*/',get(root/'tokens.css'))
 app=get(cmp/'review.js')
 page=page.replace('<!--TOWER-->',mark).replace('/*STYLE*/',style).replace('/*SCRIPT*/',app).replace('<!--FALLBACK-->',fallback)
