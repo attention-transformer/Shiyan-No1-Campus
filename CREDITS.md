@@ -1,12 +1,12 @@
-# 十堰一中校园漫游 3.2 · 数据与素材
+# 十堰一中校园漫游 3.2.1 · 数据与素材
 
 本项目是依据公开资料制作的个人校景习作，未经过校方审定或现场测量验收。网页不请求远程图片、天气或定位。学校照片、视频和图鉴仅用于比对，原图权利属于各自作者。下列外链需联网，载入画面及宣传栏小图由模型渲染。
 
-## 3.2 体育中心地下车库
+## 3.2.1 体育中心地下车库
 
 [十堰广电的项目报道](https://www.syiptv.com/article/show/299338)提到停车场、屋顶运动场和地下配套面积。[校方全景](http://syyz.shiyan.gov.cn/xxgk/xyfg/202609/t20260901_4993715.shtml)及[校方视频](http://syyz.shiyan.gov.cn/xyzx/xysp/202610/t20261026_5020653.shtml)可供核对场馆和坡道的相对位置。校友指认地下车库位于球场下方，开口在临坡一侧。
 
-3.1 的室外车位已经撤掉。站在前场可看到柱间车位和向下延伸的车道。开间、纵深、车辆、指示牌、顶灯管线和转弯仅用来表现空间关系，未取得内部实测资料。入口设透明碰撞边界，游览止于室外。
+3.2 将露天车位移入球场楼板下。校友随后确认从车道下坡可直接到达库口，中间没有栏杆。3.2.1 据此撤掉沿路栏杆、挡墙和路缘高差，接通坡面。按校友建议收窄洞口，保留两侧墙面，拉长库内可见的车道。模型采用单洞双车道，约宽 8.3 米、进深 55 米。这些尺寸、坡度、车辆、标识、灯光和转弯只用来表现空间感，未取得实测资料。仅库口设透明碰撞边界，游览止于室外。
 
 ## 3.1 修订依据
 
@@ -43,6 +43,6 @@
 
 - [Poly Haven](https://polyhaven.com/license) 采用 CC0。环境照明使用 [Kloofendal 48d Partly Cloudy](https://polyhaven.com/a/kloofendal_48d_partly_cloudy)。基础表面使用 [Asphalt 02](https://polyhaven.com/a/asphalt_02)、[Concrete Floor 02](https://polyhaven.com/a/concrete_floor_02)、[Concrete Wall 004](https://polyhaven.com/a/concrete_wall_004)、[Leafy Grass](https://polyhaven.com/a/leafy_grass)、[Bark Willow 02](https://polyhaven.com/a/bark_willow_02)。
 - 坡道石墙由程序生成，源文件保留 2.0 所用的 [Rock Wall 08](https://polyhaven.com/a/rock_wall_08)。鱼池主体叠石按照片逐层构建，局部辅石和蕨叶使用 [Rock Moss Set 01](https://polyhaven.com/a/rock_moss_set_01)、[Rock Moss Set 02](https://polyhaven.com/a/rock_moss_set_02)、[Fern 02](https://polyhaven.com/a/fern_02)，经降面、重塑、缩放和重新排列。它们是通用素材。
-- 校门、天文台、雕塑构件、花墙、伞亭、题石、环形仪器、日晷等使用 Sculta 构建。3.0 增加天道酬勤石、池边器械与喷头，3.1 又补了北门立石和楼间棚面，3.2 补充车位挡轮器，共保留 16 组 .sculta 与 .glb。场景组合、地形、植被、水面和光影由 Three.js 驱动。3.2 的漫游页面可作为单个 HTML 离线运行。个人核对版另附历史图片局部，分享包的对照页只保留公开资料链接和模型渲染图。
+- 校门、天文台、雕塑构件、花墙、伞亭、题石、环形仪器、日晷等使用 Sculta 构建。3.0 增加天道酬勤石、池边器械与喷头，3.1 又补了北门立石和楼间棚面，3.2 补充车位挡轮器，共保留 16 组 .sculta 与 .glb。场景组合、地形、植被、水面和光影由 Three.js 驱动。3.2.1 的漫游页面可作为单个 HTML 离线运行。个人核对版另附历史图片局部，分享包的对照页只保留公开资料链接和模型渲染图。
 - [Three.js](https://github.com/mrdoob/three.js) r180 和附加组件按 MIT 许可使用。许可全文见 THREE-LICENSE.txt 和离线网页内嵌声明。
 - 部分公开报道的照片用 [CLIP ViT-B/32 的 ONNX 版本](https://huggingface.co/Xenova/clip-vit-base-patch32)在本机按场景类型辅助筛选。分数仅用于寻找参考图。交付文件不含模型权重或人像数据集。

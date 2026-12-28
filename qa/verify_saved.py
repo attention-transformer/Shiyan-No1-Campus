@@ -52,7 +52,7 @@ with sync_playwright() as p:
     poses.append((f'{j:02d} '+caption,command))
  poses.append(('52 智苑雪景',"campus.set({season:'winter',time:'afternoon',weather:'snow'});campus.visit(66);campus.tick(.08)"))
  poses.extend([
-   ('53 坡道护栏看地下车库',"campus.set({season:'summer',time:'noon',weather:'clear'});campus.view(..."+json.dumps(views['pos14b'])+")"),
+   ('53 开放坡道看地下车库',"campus.set({season:'summer',time:'noon',weather:'clear'});campus.view(..."+json.dumps(views['pos14b'])+")"),
    ('54 车库入口近景','campus.view([-112.86,5.957,35.3],[-112.875,6.22,19.46],72)'),
    ('55 车库夜景',"campus.set({season:'summer',time:'night',weather:'clear'});campus.visit(75)")
  ])

@@ -93,6 +93,12 @@ export function drawBase(g,map=false){
       const a=Math.atan2(next[1]-prev[1],next[0]-prev[0])
       return [x-Math.sin(a)*(w/2-.33)*s,z+Math.cos(a)*(w/2-.33)*s]
      })
+     if(pts===roads[0].pts&&s===1){
+       // Keep the uphill edge line off the open vehicle approach.
+       drawpath(stripe.slice(0,7),.12,'#e2e4d9')
+       drawpath(stripe.slice(9),.12,'#e2e4d9')
+       continue
+     }
      drawpath(stripe,.12,uphill?'#dfaf38':'#e2e4d9')
     }
     g.setLineDash([])

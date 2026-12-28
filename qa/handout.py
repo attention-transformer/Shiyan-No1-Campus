@@ -6,7 +6,7 @@ root=Path(__file__).resolve().parents[1]
 dist=root/'dist'
 web='https://attention-transformer.github.io/Shiyan-No1-Campus/'
 source='https://github.com/attention-transformer/Shiyan-No1-Campus/'
-game='十堰一中·四季漫游 3.2.html'
+game='十堰一中·四季漫游 3.2.1.html'
 review='十堰一中·逐项对照.html'
 story='项目历程.md'
 guide='漫游指南与还原说明.md'
@@ -34,24 +34,24 @@ def make_handout():
         elif dest in ('../README.md','changes.md','../CREDITS.md'):
             target={'../README.md':guide,'changes.md':'23项实景核对.md','../CREDITS.md':'资料来源.md'}[dest]
         elif dest.startswith('../'):
-            return ']('+source+('tree/' if dest.endswith('/') else 'blob/')+'v3.2.0/'+dest[3:]+')'
+            return ']('+source+('tree/' if dest.endswith('/') else 'blob/')+'v3.2.1/'+dest[3:]+')'
         else:
             return m[0]
         return '](<'+target+'>)'
     history=re.sub(r'\]\(([^)]+)\)',links,history)
     history=history.replace('在线漫游','离线漫游').replace('返回首页','返回指南').replace('返回项目首页','返回指南')
     (dist/story).write_text(history,encoding='utf8',newline='\n')
-    text=f"""# 十堰一中 · 四季漫游 3.2
+    text=f"""# 十堰一中 · 四季漫游 3.2.1
 
 在电脑上解压整个离线包，用支持 WebGL 2 的 Chrome 或 Edge 打开 [{game}](<{game}>)。载入后点一下画面，移动鼠标就能转头，按 Esc 释放光标。也可以按住鼠标拖动。
 
-漫游页可以单独带走。要从[逐项对照](<{review}>)跳进校园，请把两个网页留在同一个目录，保留原文件名。打开[项目历程](<{story}>)可离线查看五版改动和配图。原文、外部资料和仓库中的代码链接需要联网。
+漫游页可以单独带走。要从[逐项对照](<{review}>)跳进校园，请把两个网页留在同一个目录，保留原文件名。打开[项目历程](<{story}>)可离线查看历次改动和配图。原文、外部资料和仓库中的代码链接需要联网。
 
 ## 先去地下车库
 
-[在坡道上拖动比较两版](<{review}#23>)　·　[站在护栏旁](<{game}#match=23>)　·　[直接到入口](<{game}#place=75>)
+[在坡道上拖动比较两版](<{review}#23>)　·　[站在原截图位置](<{game}#match=23>)　·　[直接到入口](<{game}#place=75>)
 
-上一版车位在墙外。这一版把车位退进屋顶球场下方。沿排水沟可以左右走，空气墙把步行和低空飞行挡在入口外。柱距、灯光、车辆与远处转向为演示布置。
+[跟着路线下坡](<{game}#walk=28>)，从车道转进车库前场。沿街的栏杆和挡墙已经撤掉。门洞收窄为一个入口。走到洞口，顺着地面黄线能看到远处转弯和柱间车位。空气墙只设在洞口，坡度与内部布置为示意。
 
 ## 选择一段路
 
@@ -72,7 +72,7 @@ def make_handout():
 
 用全景开场，接着走「北门进校下坡」，再选「沿高三鱼池散步」和「从推拉门到小鱼塘」。三段按默认速度合计约 2 分 10 秒。到瀑布前暂停，按 T 切换黄昏或冬雪。按 V 从镜头所在地接管漫游。想展示校友反馈如何改变模型，打开对照页第 23 项。
 
-投影电脑较慢时按 H 选「流畅」。[实测画面](<实测画面/>)内有 55 张全高清模型截图，可作备用。第 29、53、54 和 55 张分别是地下车库正面、坡道护栏视角、入口近景和夜景。
+投影电脑较慢时按 H 选「流畅」。[实测画面](<实测画面/>)内有 55 张全高清模型截图，可作备用。第 29、53、54 和 55 张分别是地下车库正面、坡道原机位、入口近景和夜景。
 
 ## 还原边界
 

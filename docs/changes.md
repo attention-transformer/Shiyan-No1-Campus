@@ -1,8 +1,8 @@
 # 从北校门到地下车库 · 23 处改动
 
-[在线逐项对照](https://attention-transformer.github.io/Shiyan-No1-Campus/compare/)　·　[直接漫游](https://attention-transformer.github.io/Shiyan-No1-Campus/)　·　[下载完整离线包](https://github.com/attention-transformer/Shiyan-No1-Campus/releases/download/v3.2.0/Shiyan-No1-Campus-v3.2.0-offline.zip)　·　[资料来源](../CREDITS.md)　·　[返回项目首页](../README.md)
+[在线逐项对照](https://attention-transformer.github.io/Shiyan-No1-Campus/compare/)　·　[直接漫游](https://attention-transformer.github.io/Shiyan-No1-Campus/)　·　[下载完整离线包](https://github.com/attention-transformer/Shiyan-No1-Campus/releases/download/v3.2.1/Shiyan-No1-Campus-v3.2.1-offline.zip)　·　[资料来源](../CREDITS.md)　·　[返回项目首页](../README.md)
 
-每一对画面都取自三维模型。第 1 至 22 项左边为 3.0，右边为 3.2。第 23 项左边为 3.1，右边为 3.2。点开图片可放大查看，原始影像请通过条目下方的校方或其他公开链接查阅。校友提供的旧版截图仅用于指出位置。
+每一对画面都取自三维模型。第 1 至 22 项左边为 3.0，右边为 3.2.1。第 23 项左边为 3.1，右边为 3.2.1。点开图片可放大查看，原始影像请通过条目下方的校方或其他公开链接查阅。校友提供的旧版截图仅用于指出位置。
 
 **定位**　[北校门与长下坡](#gate)　·　[高三部与楼间球场](#senior)　·　[体育馆与智苑](#garden)　·　[教学区、生活区与地下车库](#south)　·　[直接看智苑鱼塘](#pond)
 
@@ -16,7 +16,7 @@
 
 ### 01　北校门与街道
 
-| 3.0 | 3.2 |
+| 3.0 | 3.2.1 |
 | --- | --- |
 | ![北校门与街道修改前](../compare/frames/01-a.webp) | ![北校门与街道修改后](../compare/frames/01-b.webp) |
 
@@ -31,7 +31,7 @@
 
 ### 02　相连的门卫室
 
-| 3.0 | 3.2 |
+| 3.0 | 3.2.1 |
 | --- | --- |
 | ![相连的门卫室修改前](../compare/frames/02-a.webp) | ![相连的门卫室修改后](../compare/frames/02-b.webp) |
 
@@ -46,7 +46,7 @@
 
 ### 03　出北门的陡坡
 
-| 3.0 | 3.2 |
+| 3.0 | 3.2.1 |
 | --- | --- |
 | ![出北门的陡坡修改前](../compare/frames/03-a.webp) | ![出北门的陡坡修改后](../compare/frames/03-b.webp) |
 
@@ -60,7 +60,7 @@
 
 ### 04　立石与林间小道
 
-| 3.0 | 3.2 |
+| 3.0 | 3.2.1 |
 | --- | --- |
 | ![立石与林间小道修改前](../compare/frames/04-a.webp) | ![立石与林间小道修改后](../compare/frames/04-b.webp) |
 
@@ -75,7 +75,7 @@
 
 ### 05　立石前后的坡向
 
-| 3.0 | 3.2 |
+| 3.0 | 3.2.1 |
 | --- | --- |
 | ![立石前后的坡向修改前](../compare/frames/05-a.webp) | ![立石前后的坡向修改后](../compare/frames/05-b.webp) |
 
@@ -90,7 +90,7 @@
 
 ### 06　双向车道与中栏
 
-| 3.0 | 3.2 |
+| 3.0 | 3.2.1 |
 | --- | --- |
 | ![双向车道与中栏修改前](../compare/frames/06-a.webp) | ![双向车道与中栏修改后](../compare/frames/06-b.webp) |
 
@@ -105,7 +105,7 @@
 
 ### 07　树隙里的高三楼
 
-| 3.0 | 3.2 |
+| 3.0 | 3.2.1 |
 | --- | --- |
 | ![树隙里的高三楼修改前](../compare/frames/07-a.webp) | ![树隙里的高三楼修改后](../compare/frames/07-b.webp) |
 
@@ -120,7 +120,7 @@
 
 ### 08　右侧挡墙和树林
 
-| 3.0 | 3.2 |
+| 3.0 | 3.2.1 |
 | --- | --- |
 | ![右侧挡墙和树林修改前](../compare/frames/08-a.webp) | ![右侧挡墙和树林修改后](../compare/frames/08-b.webp) |
 
@@ -138,7 +138,7 @@
 
 ### 09　高三部双入口
 
-| 3.0 | 3.2 |
+| 3.0 | 3.2.1 |
 | --- | --- |
 | ![高三部双入口修改前](../compare/frames/09-a.webp) | ![高三部双入口修改后](../compare/frames/09-b.webp) |
 
@@ -153,7 +153,7 @@
 
 ### 10　篮球场入口和倒计时
 
-| 3.0 | 3.2 |
+| 3.0 | 3.2.1 |
 | --- | --- |
 | ![篮球场入口和倒计时修改前](../compare/frames/10-a.webp) | ![篮球场入口和倒计时修改后](../compare/frames/10-b.webp) |
 
@@ -168,7 +168,7 @@
 
 ### 11　秋实园食堂和报告厅
 
-| 3.0 | 3.2 |
+| 3.0 | 3.2.1 |
 | --- | --- |
 | ![秋实园食堂和报告厅修改前](../compare/frames/11-a.webp) | ![秋实园食堂和报告厅修改后](../compare/frames/11-b.webp) |
 
@@ -184,7 +184,7 @@
 
 ### 12　楼间网球场
 
-| 3.0 | 3.2 |
+| 3.0 | 3.2.1 |
 | --- | --- |
 | ![楼间网球场修改前](../compare/frames/12-a.webp) | ![楼间网球场修改后](../compare/frames/12-b.webp) |
 
@@ -204,7 +204,7 @@
 
 ### 13　体育馆玻璃连廊
 
-| 3.0 | 3.2 |
+| 3.0 | 3.2.1 |
 | --- | --- |
 | ![体育馆玻璃连廊修改前](../compare/frames/13-a.webp) | ![体育馆玻璃连廊修改后](../compare/frames/13-b.webp) |
 
@@ -219,7 +219,7 @@
 
 ### 14　乒乓球馆和侧道
 
-| 3.0 | 3.2 |
+| 3.0 | 3.2.1 |
 | --- | --- |
 | ![乒乓球馆和侧道修改前](../compare/frames/14-a.webp) | ![乒乓球馆和侧道修改后](../compare/frames/14-b.webp) |
 
@@ -235,7 +235,7 @@
 
 ### 15　高一楼后花园
 
-| 3.0 | 3.2 |
+| 3.0 | 3.2.1 |
 | --- | --- |
 | ![高一楼后花园修改前](../compare/frames/15-a.webp) | ![高一楼后花园修改后](../compare/frames/15-b.webp) |
 
@@ -254,7 +254,7 @@
 
 ### 16　小鱼塘和推拉门
 
-| 3.0 | 3.2 |
+| 3.0 | 3.2.1 |
 | --- | --- |
 | ![小鱼塘和推拉门修改前](../compare/frames/16-a.webp) | ![小鱼塘和推拉门修改后](../compare/frames/16-b.webp) |
 
@@ -272,7 +272,7 @@
 
 ### 17　教学楼一侧的围栏
 
-| 3.0 | 3.2 |
+| 3.0 | 3.2.1 |
 | --- | --- |
 | ![教学楼一侧的围栏修改前](../compare/frames/17-a.webp) | ![教学楼一侧的围栏修改后](../compare/frames/17-b.webp) |
 
@@ -291,7 +291,7 @@
 
 ### 18　弯道旧楼和公告栏
 
-| 3.0 | 3.2 |
+| 3.0 | 3.2.1 |
 | --- | --- |
 | ![弯道旧楼和公告栏修改前](../compare/frames/18-a.webp) | ![弯道旧楼和公告栏修改后](../compare/frames/18-b.webp) |
 
@@ -307,7 +307,7 @@
 
 ### 19　教学楼之间的小花园
 
-| 3.0 | 3.2 |
+| 3.0 | 3.2.1 |
 | --- | --- |
 | ![教学楼之间的小花园修改前](../compare/frames/19-a.webp) | ![教学楼之间的小花园修改后](../compare/frames/19-b.webp) |
 
@@ -321,7 +321,7 @@
 
 ### 20　体育馆背后的山林
 
-| 3.0 | 3.2 |
+| 3.0 | 3.2.1 |
 | --- | --- |
 | ![体育馆背后的山林修改前](../compare/frames/20-a.webp) | ![体育馆背后的山林修改后](../compare/frames/20-b.webp) |
 
@@ -336,7 +336,7 @@
 
 ### 21　生活区小卖部棚子
 
-| 3.0 | 3.2 |
+| 3.0 | 3.2.1 |
 | --- | --- |
 | ![生活区小卖部棚子修改前](../compare/frames/21-a.webp) | ![生活区小卖部棚子修改后](../compare/frames/21-b.webp) |
 
@@ -350,7 +350,7 @@
 
 ### 22　春华园食堂出口梯
 
-| 3.0 | 3.2 |
+| 3.0 | 3.2.1 |
 | --- | --- |
 | ![春华园食堂出口梯修改前](../compare/frames/22-a.webp) | ![春华园食堂出口梯修改后](../compare/frames/22-b.webp) |
 
@@ -365,15 +365,15 @@
 
 ### 23　体育中心地下车库
 
-| 3.1 | 3.2 |
+| 3.1 | 3.2.1 |
 | --- | --- |
 | ![体育中心地下车库修改前](../compare/frames/23-a.webp) | ![体育中心地下车库修改后](../compare/frames/23-b.webp) |
 
-在坡道护栏边看向屋顶球场。3.1 曾把车位排在墙外，3.2 打开球场下方的实墙，把车位、车辆与挡轮器移到楼板下。前场与跑道侧台阶仍然相通。人在入口处能看见下行车道，空气墙将漫游限制在室外。
+3.1 把车位排在墙外，3.2 打开球场下方的实墙，把车位、车辆与挡轮器移到楼板下。3.2.1 接着移除车道边的栏杆、挡墙和路缘，重做下坡。原来五个并列的开口收成一个，柱列、车位和照明向内延伸。沿车道可以直接走到库口，空气墙只设在洞口。跑道侧台阶仍通往前场。
 
-**还原依据**　工程报道提到停车场和地下配套。校友指出地下车库开口在球场下方的临坡侧。开间、纵深、照明、转向和车位排列只作示意。
+**还原依据**　工程报道提到停车场和地下配套。校友确认球场下方有车库，临路坡道没有栏杆。单洞宽度、车道坡度、库内纵深与陈设均为模型示意。
 
-[同机位拖动比较](https://attention-transformer.github.io/Shiyan-No1-Campus/compare/#23)　·　[站在护栏旁](https://attention-transformer.github.io/Shiyan-No1-Campus/#match=23)　·　[直接看车库入口](https://attention-transformer.github.io/Shiyan-No1-Campus/#place=75)　·　[从坡道走到车库](https://attention-transformer.github.io/Shiyan-No1-Campus/#walk=28)　·　[从跑道上台阶](https://attention-transformer.github.io/Shiyan-No1-Campus/#walk=29)
+[同机位拖动比较](https://attention-transformer.github.io/Shiyan-No1-Campus/compare/#23)　·　[站在坡道原机位](https://attention-transformer.github.io/Shiyan-No1-Campus/#match=23)　·　[直接看车库入口](https://attention-transformer.github.io/Shiyan-No1-Campus/#place=75)　·　[从坡道走到车库](https://attention-transformer.github.io/Shiyan-No1-Campus/#walk=28)　·　[从跑道上台阶](https://attention-transformer.github.io/Shiyan-No1-Campus/#walk=29)
 
 - [一期工程及地下配套 · 十堰广电 2025 年 7 月 10 日](https://www.syiptv.com/article/show/299338)
 - [道路与新场馆之间的场地 · 2026 年校方视频 01:20.50](<http://syyz.shiyan.gov.cn/xyzx/xysp/202610/t20261026_5020653.shtml>)

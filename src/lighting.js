@@ -305,6 +305,14 @@ ${plazaGLSL}
      float dashed=1.-smoothstep(.804-dashAA,.804+dashAA,period);
      mark*=mix(1.,dashed,climb);
      paint*=1.+climb*.176;
+     // An open turn-in to the underground garage replaces the continuous
+     // outside edge stripe. Keep the marking on the opposite uphill side.
+     if(w.x> -136.&&w.x< -90.){
+       float innerSide=mix(42.7,50.1,clamp((w.x+140.)/22.,0.,1.))
+                    +4.25*clamp((w.x+118.)/15.,0.,1.)
+                    +1.65*clamp((w.x+103.)/13.,0.,1.);
+       if(w.y>innerSide-6.2&&w.y<innerSide-1.)border=0.;
+     }
      float stencil=.78+.22*detail;
     paint=mix(paint,vec3(.863,.623,.197)*stencil,mark);
     paint=mix(paint,mix(vec3(.77,.76,.69),vec3(.947,.546,.071),climb)*stencil,border);

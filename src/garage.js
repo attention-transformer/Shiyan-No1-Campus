@@ -7,17 +7,20 @@ import {random,H,PI} from './site.js'
 import {pen,paint,mesh,textureGrain,metal,stone,stucco} from './geometry.js'
 import {sedan} from './parking.js'
 import {lotLevel as D,lotStartZ} from './lot-plan.js'
-import {garage,garageFloor,garageBarrier,bayAxes,facePosts,floorProfile} from './garage-plan.js'
+import {garage,garageFloor,garageBarrier,bayAxes,facePosts,floorProfile,portal,jambs} from './garage-plan.js'
 import {lampRows,insideConcrete as cement,paintMetal as steel,tireRubber,litStrip,insideCar,coveredFinish} from './garage-light.js'
 
 const {west,east,mid,front,back,deck,soffit}=garage
 const white='#e2dfd3',edge='#b7b6ac',teal='#327477',dark='#303a3c',yellow='#edb637'
 const rng=random(3245),bayWidth=2.67
+const supportRows=[33.04,26.01,17.22,8.21,-.93,-9.84,-19.37]
 const rows=[
  // Offset the parked cars between the side aisles and the central drive.
- {z:29.05,cols:[0,1,3],stock:['#75808d',null,'#bab9b6',null,'#4c5a6c','#d6d8d4','#d8d6d2','#293b44',null]},
- {z:14.08,cols:[0,3,4],stock:['#353f45','#e4e1da',null,'#d7dee3',null,'#8d9ba0','#813f3a','#f2f1e9',null]},
- {z:8.95,cols:[0,4],stock:[null,'#708492','#46484b','#617087','#b7b7b8',null]}
+ {z:28.73,cols:[1,3],stock:['#75808d','#4c5a6c','#d6d8d4','#c2c8c9','#323f4a',null]},
+ {z:13.93,cols:[1,3],stock:[null,'#ccd1ca','#46717a','#a1a9af',null,'#8d9ba0']},
+ {z:4.39,cols:[1,3],stock:['#57616c',null,'#c9c6c0','#515961','#757e8c',null]},
+ {z:-6.16,cols:[1,3],stock:['#353f45','#e4e1da',null,'#d7dee3',null,'#8d9ba0']},
+ {z:-15.59,cols:[0,4],stock:[null,'#708492','#46484b','#617087',null,null]}
 ]
 const slots=rows.flatMap(({cols,z,stock})=>cols.flatMap((k,i)=>[-1,0,1].map((j)=>{
  const index=i*3+j+1
@@ -25,7 +28,7 @@ const slots=rows.flatMap(({cols,z,stock})=>cols.flatMap((k,i)=>[-1,0,1].map((j)=
 })))
 function floor(){
  const breadth=east-west,depth=lotStartZ-back
- const map=paint(2048,1280,(c,w,h)=>{
+ const map=paint(1536,1792,(c,w,h)=>{
    c.fillStyle='#838887';c.fillRect(0,0,w,h)
    c.save();c.scale(w/breadth,h/depth);c.translate(-west,-back)
    function pool(x,z,rx,rz,color){
@@ -37,32 +40,25 @@ function floor(){
    for(let i=0;i<430;i++)pool(west+rng()*breadth,back+rng()*depth,1.65*rng()+.08,.7+rng(),i%2?'#cdd5d416':'#222c2e14')
    c.fillStyle='#343a3b51'
    for(const x of facePosts)c.fillRect(x-.023,back,.046,depth)
-   for(let k=0;k<6;k++)c.fillRect(west,back+5.18*k,breadth,.034)
-   for(const k of [2,4]){
-     const x=bayAxes[k]
-     c.fillStyle='#c8a560';c.fillRect(x-.044,16.82,.088,16.48)
-     for(const side of [-1,1]){
-       c.fillStyle='#e3e3d5';c.fillRect(x+3.52*side,16.82,.11,16.48)
-       for(const z of [20.62,30.4]){
-         c.save();c.translate(x+side*1.76,z);c.rotate(side<0?PI:0)
-         c.fillRect(-.115,-.42,.23,1.72);c.beginPath()
-         c.moveTo(-.52,-.27);c.lineTo(0,-1.36);c.lineTo(.52,-.27);c.fill();c.restore()
-       }
-       for(const t of [-.75,.75])pool(x+1.79*side+t,26.07,.25,9.06,'#161c1d42')
+   for(let k=0;k<11;k++)c.fillRect(west,back+5.18*k,breadth,.034)
+   // Only the painted central aisle reaches the street. Break the side
+   // lines at the cross aisles so the ramps read as part of a car park.
+   c.fillStyle='#d5ae5c';c.fillRect(mid-.051,-9.58,.102,42.98)
+   for(const side of [-1,1]){
+     c.fillStyle='#e3e3d5'
+     for(const [z,size] of [[26.21,7.12],[10.59,7.55],[.04,6.76],[-10.1,6.4]])
+        c.fillRect(mid+3.52*side-.055,z,.11,size)
+     for(const z of [-5.15,6.22,18.55,30.24]){
+       c.save();c.translate(mid+side*1.76,z);c.rotate(side<0?PI:0)
+       c.fillRect(-.115,-.42,.23,1.72);c.beginPath()
+       c.moveTo(-.52,-.27);c.lineTo(0,-1.36);c.lineTo(.52,-.27);c.fill();c.restore()
      }
+     for(const t of [-.75,.75])for(const u of [26.07,12.63,-2.08])pool(mid+1.79*side+t,u,.27,9.06,'#161c1d42')
    }
-   // The visible lane descends behind a return. Do not paint a row
-   // of dead-end parking spaces directly across its continuation.
    c.strokeStyle='#c3ac69';c.lineWidth=.099
-   c.beginPath();c.moveTo(mid,16.85);c.lineTo(mid,15.83)
-   c.bezierCurveTo(mid,9.39,mid-2.37,9.04,mid-9.3,9.04)
-   c.lineTo(mid-15.7,9.04);c.stroke()
-   for(let i=0;i<2;i++){
-     c.save();c.translate(mid+1.57,14.17+i*1.21)
-     c.fillStyle='#d9d9c9';c.beginPath()
-     c.moveTo(-1,.42);c.lineTo(.09,-.43);c.lineTo(1,.42);c.lineTo(.9,.64);c.lineTo(.09,-.12);c.lineTo(-.87,.64);c.fill()
-     c.restore()
-   }
+   c.beginPath();c.moveTo(mid,-9.55)
+   c.bezierCurveTo(mid,-16.39,mid-2.37,-16.94,mid-9.3,-16.94)
+   c.lineTo(mid-15.7,-16.94);c.stroke()
    // A flush transverse joint and grooved concrete on the internal decline.
    for(let n=0;n<37;n++){
      const z=18.15+n*.212
@@ -77,7 +73,7 @@ function floor(){
        for(const side of [-1,1])for(const end of [-1,1])pool(x+.81*side,z+1.4*end,.36,.5,'#0a0c0c')
      }
    }
-   for(const x of facePosts)for(const z of [33.04,26.01,17.22,8.21])pool(x,z,1.33,1.59,'#11171afa')
+   for(const x of facePosts)for(const z of supportRows)pool(x,z,1.33,1.59,'#11171afa')
    c.restore();textureGrain(c,w,h,18)
  })
  const positions=[],uv=[],index=[]
@@ -114,12 +110,13 @@ async function vehicles(){
  }
 }
 
-// The stepped capitals frame several openings: the eye sees past the first
-// line of supports, then across the drive into staggered bays and returns.
+// A single pair of exposed jambs frames the drop. The other piers start
+// behind the two solid wings, in progressively darker pools of light.
 function columns(){
- for(const x of facePosts)for(const z of [33.04,26.01,17.22,8.21]){
+ for(const x of facePosts)for(const z of supportRows){
    const y=garageFloor(z),q=pen.at(x,z,0,y),outer=z>32
-   const h=deck-y,w=outer?.86:.68,d=outer?1.02:.76
+   if(outer&&!jambs.includes(x))continue
+   const h=deck-y,w=outer?garage.pier:.68,d=outer?1.02:.76
    q.box(0,h*.5-.045,0,w,h+.11,d,outer?'#d4cbbb':'#c4c9c7',outer?stucco:cement)
    q.box(0,h-.614,0,w+.74,.46,d+.78,edge,cement)
    q.box(0,h-.938,0,w+.34,.221,d+.37,white,cement)
@@ -149,7 +146,7 @@ function core(){
  pen.box(mid,4.72,back+.147,width,.774,.038,teal,cement,false)
  // Partial return walls stop sight lines, rather than drawing a plan of
  // the unobserved building. The stair and driveway remain outside.
- for(const [x,z,w,d] of [[-126.12,14.05,.49,5.43],[-121.86,11.927,8.34,.756],[-104.98,8.31,5.41,4.53],[-130.48,23.33,5.44,.93],[-98.67,20.81,.52,6.69]]){
+ for(const [x,z,w,d] of [[-127.16,-13.41,.49,5.84],[-123.45,-10.88,7.35,.756],[-104.33,-15.65,5.29,6.81],[-130.48,23.33,5.44,.93],[-98.67,20.81,.52,6.69]]){
    const h=garageFloor(z+d*.5)
    pen.box(x,6.12,z,w,6.63,d,'#b0b5b2',cement)
    pen.box(x,h+1.367,z,w+.03,.716,d+.031,teal,cement,false)
@@ -158,7 +155,7 @@ function core(){
  for(const x of facePosts){
    pen.box(x,deck-.412,z,.661,.724,depth,'#b8b6ac',cement)
  }
- for(const u of [33.04,26.01,17.22,8.21]){
+ for(const u of supportRows){
    pen.box(mid,deck-.486,u,width,.948,.634,'#b7bab7',cement)
  }
 }
@@ -183,9 +180,9 @@ function services(){
    }
  }
  for(const x of [mid-12.022,mid+6.1,mid+13.04]){
-   const end=32.13,depth=end-back,z=(back+end)*.5
+   const end=31.58,depth=end-back,z=(back+end)*.5
    pen.box(x,7.874,z,1.061,.403,depth,'#9ba6a2',steel,false)
-   for(let v=7.95;v<end;v+=2.166)pen.box(x,7.874,v,1.088,.427,.058,'#616d6c',steel,false)
+   for(let v=back+1.82;v<end;v+=2.166)pen.box(x,7.874,v,1.088,.427,.058,'#616d6c',steel,false)
    pen.box(x,7.874,end+.005,.995,.352,.026,'#212829',tireRubber,false)
    for(let k=-2;k<=2;k++)pen.box(x,7.872+k*.064,end+.027,.98,.026,.068,'#637273',steel,false)
  }
@@ -199,33 +196,53 @@ function frontage(){
  for(const x of facePosts){
    pen.box(x,soffit+h*.5,front+.044,.03,h-.127,.026,'#969387',stone,false)
  }
- // Low contrast edge strips keep the deck visually continuous with the
- // existing sports centre. The parking icon is a wayfinding illustration.
- for(const i of [0,5]){
-   const q=pen.at(facePosts[i]+(i?.26:-.26),front+.123,0,D)
-   q.cyl(0,2.914,0,.068,5.835,'#9c9d98',metal)
+ // Two continuously tiled wings meet the falling grade. Keep all vertical
+ // pipes and expansion joints outside the aperture, including their feet.
+ for(const side of [-1,1]){
+   const l=side<0?west:jambs[1],r=side<0?jambs[0]:east
+   const wing=pen.at((l+r)*.5,front,0,D)
+   const height=soffit-D
+   wing.box(0,height*.5-.315,-.338,r-l,height+.632,.692,'#d9d2c2',stucco)
+   wing.box(0,height-.131,.013,r-l,.26,.041,'#c9c4b7',stone)
+   for(let i=1;i<4;i++){
+     const x=(r-l)*(i/4-.5)
+     wing.box(x,height*.5,.018,.023,height,.025,'#a6a497',stone,false)
+   }
+   // Shallow returns lead from sunlight to the first row of parked cars.
+   const cheek=pen.at(mid+side*(portal.width*.5+.39),front-1.86,0,D)
+   cheek.box(0,2.36,0,.74,4.89,2.814,'#c4c7c4',cement)
+   cheek.box(0,1.186,0,.755,.792,2.823,teal,cement,false)
+   cheek.box(0,1.706,0,.759,.085,2.825,teal,cement,false)
+   cheek.box(0,.123,0,.764,.248,2.826,dark,cement,false)
+   const pipeX=mid+side*14.38
+   const q=pen.at(pipeX,front+.129,0,D)
+   q.cyl(0,2.914,0,.068,5.835,'#aca99f',metal)
    for(let k=0;k<4;k++)q.box(0,1.094+1.339*k,0,.177,.043,.187,'#7d827e',metal,false)
-   q.beam([0,.421,0],[0,.097,.289],.068,'#929997',metal,false)
+   if(side===1)q.beam([0,.421,0],[0,.097,.289],.068,'#929997',metal,false)
  }
- const grate=pen.at(mid,33.767,0,D)
- grate.box(0,.004,0,width,.007,.262,'#3c4343',stone,false)
- for(let i=0;i<295;i++)grate.box(-width*.5+(i+.5)*width/295,.012,0,.048,.013,.241,'#767b78',metal,false)
- for(let s of [-1,1])grate.box(0,.011,s*.139,width,.021,.029,'#8a8d83',metal,false)
+ // Short lintel and shadow reveal, confined to the single opening.
+ top.box(0,-.139,-.377,garage.pitch-.06,.316,.933,'#b5b4a9',stone)
+ top.box(0,-.31,-.393,portal.width,.047,.978,'#454c4b',metal,false)
+ const span=portal.width,grate=pen.at(mid,33.767,0,D)
+ grate.box(0,.004,0,span,.007,.262,'#3c4343',stone,false)
+ const bars=Math.round(span/.144)
+ for(let i=0;i<bars;i++)grate.box(-span*.5+(i+.5)*span/bars,.012,0,.048,.013,.241,'#767b78',metal,false)
+ for(const s of [-1,1])grate.box(0,.011,s*.139,span,.021,.029,'#8a8d83',metal,false)
 }
 
 function bends(){
  // A short run of reflectors and a deck beam at the bend break the
  // sight line. Everything past the last visible return stays closed.
- const q=pen.at(mid,10.35,0,7.15)
+ const q=pen.at(mid,back+4.55,0,7.15)
  q.box(0,1.55,0,10.042,1.98,.67,'#969b97',cement,false)
  q.box(0,.49,.21,9.361,.166,.572,'#545e61',steel,false)
  for(const x of [-3.84,-1.51,1.51,3.84])q.box(x,1.214,.316,.172,1.251,.23,'#787e7a',steel,false)
  for(let i=-2;i<=2;i++){
-   const p=pen.at(mid+i*.893,6.087,0,4.955)
+   const p=pen.at(mid+i*.893,back+.259,0,4.955)
    p.box(0,0,0,.781,.846,.072,'#263235',tireRubber,false)
    for(const s of [-1,1])p.box(0,.154*s,.043,.47,.134,.017,'#dba538',cement,false,0,0,.755*s)
  }
- const hang=pen.at(mid,21.68,0,7.236)
+ const hang=pen.at(mid,-5.3,0,7.236)
  hang.box(0,0,0,2.031,.497,.158,'#233a46',steel,false)
  for(const s of [-1,1])hang.cyl(.727*s,1.305,0,.016,2.184,'#495451',steel,false)
  hang.box(-.44,0,.082,.55,.062,.012,'#92aeac',litStrip,false)

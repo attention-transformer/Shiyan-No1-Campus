@@ -34,7 +34,7 @@ if '--reference' in sys.argv:
 for k,s in sources.items():
     if 'viewKey' in s:assert 'view-'+s['viewKey'] in images
     s.pop('crop',None);s.pop('file',None)
-main='十堰一中·四季漫游 3.2.html'
+main='十堰一中·四季漫游 3.2.1.html'
 out=dist/'十堰一中·逐项对照.html'
 if '--links-only' in sys.argv:out=root/'qa'/'review'/out.name
 if '--pages' in sys.argv:

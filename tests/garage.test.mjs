@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {PerspectiveCamera} from 'three'
-import {garage,garageFloor,garageBarrier,sheltered,bayAxes,facePosts} from '../src/garage-plan.js'
+import {garage,garageFloor,garageBarrier,sheltered,bayAxes,facePosts,portal,onPortal} from '../src/garage-plan.js'
 import {lotLevel,lotStartZ} from '../src/lot-plan.js'
 import {base,block,levelAt,H,obstacle,indexWalls} from '../src/site.js'
 import {area,createNavigator,stops} from '../src/navigation.js'
@@ -28,19 +28,23 @@ test('球场下车库与前场接平，库内向下，雨雪只避开顶板下�
  assert.ok(deck<H&&!sheltered(mid,lotLevel+1,stop))
  assert.ok(!sheltered(east+1,lotLevel+1,front-1))
 })
-test('车库透明边界覆盖所有开间及边角，外侧留出连续通道',()=>{
+test('单个入口设空气墙，两边实墙封闭，外侧通道连续',()=>{
  assert.ok(stop>front)
  assert.equal(facePosts.length,bayAxes.length+1)
+ assert.ok(portal.width>6.5&&portal.width<9.2)
+ assert.equal(onPortal(mid),true)
+ assert.equal(bayAxes.filter(onPortal).length,1)
+ assert.ok(front-back>=50)
  for(let x=west;x<=east;x+=.05){
    for(const h of [lotLevel,lotLevel+.5,lotLevel+2,garage.soffit]){
-     assert.equal(obstacle(x,stop,h,0)?.type,'garage')
+     assert.equal(obstacle(x,stop,h,0)?.type,onPortal(x)?'garage':'garage-wall')
    }
    assert.equal(obstacle(x,stop,H),undefined)
    assert.equal(obstacle(x,stop+.65,lotLevel),undefined)
  }
 })
 for(const fps of [30,60,144]){
- test('五处开间跑、跳、蹲行均止于排水沟外 · '+fps+'fps',()=>{
+ test('入口及两侧墙体五点跑、跳、蹲行都不能穿越 · '+fps+'fps',()=>{
    const nav=makeNav()
    for(const x of bayAxes)for(const action of ['sprint','jump','crouch']){
      assert.ok(nav.land(x,stop+1.47,0))
@@ -71,10 +75,11 @@ test('低空大步长、斜飞和滚轮不会越界，升到球场之上可通�
    assert.ok(nav.s.y>H&&nav.s.z<front-5)
  }
 })
-test('区分坡道护栏、门外通道、车库边界与上方球场',()=>{
+test('区分临街坡道、门外通道、车库边界与上方球场',()=>{
  assert.match(area(-123.47,44.616),/车库旁坡道/)
  assert.match(area(mid,38.8),/车库前场/)
  assert.match(area(mid,stop+.45),/入口止步/)
+ assert.match(area(mid+7,stop+.45),/车库前场/)
  assert.match(area(mid,31.2),/屋顶篮球场/)
  assert.equal(area(-67,37),'蓝色跑道')
 })

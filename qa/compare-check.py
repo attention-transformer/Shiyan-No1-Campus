@@ -7,7 +7,7 @@ report=home/'qa'/'review'
 report.mkdir(parents=True,exist_ok=True)
 dist=Path(os.environ.get('CAMPUS_DIST') or home/'dist').resolve()
 file=dist/'十堰一中·逐项对照.html'
-game=dist/'十堰一中·四季漫游 3.2.html'
+game=dist/'十堰一中·四季漫游 3.2.1.html'
 data=json.loads((home/'compare'/'guide.json').read_text(encoding='utf8'))
 target=os.environ.get('CHECK_URL') or file.as_uri()
 summary={'sha256':hashlib.sha256(file.read_bytes()).hexdigest(),'game':hashlib.sha256(game.read_bytes()).hexdigest(),'pages':[],'errors':[]}
@@ -67,7 +67,7 @@ with sync_playwright() as pw:
       before='3.1' if i==23 else '3.0'
       assert p.locator('.tag-a').text_content()==p.locator('button[data-mode="a"]').text_content()==before
       assert before in p.locator('#slider').get_attribute('aria-valuetext')
-      assert p.locator('.tag-b').text_content()=='3.2'
+      assert p.locator('.tag-b').text_content()=='3.2.1'
       assert p.locator('#how').text_content()==('本次调整' if not r['figure'] else '本次调整　图 '+str(r['figure']))
       assert p.locator('#match').get_attribute('href').endswith('#match='+str(i))
       assert p.locator('#land').get_attribute('href').endswith('#place='+str(r['stops'][0]))

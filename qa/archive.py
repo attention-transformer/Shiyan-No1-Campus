@@ -7,9 +7,9 @@ root=Path(__file__).resolve().parents[1]
 dist=root/'dist'
 qa=root/'qa'
 log=qa/'review'
-source=dist/'十堰一中·3.2源文件.zip'
-portable=dist/'十堰一中·3.2离线包.zip'
-page=dist/'十堰一中·四季漫游 3.2.html'
+source=dist/'十堰一中·3.2.1源文件.zip'
+portable=dist/'十堰一中·3.2.1离线包.zip'
+page=dist/'十堰一中·四季漫游 3.2.1.html'
 companion=dist/'十堰一中·逐项对照.html'
 def digest(p):
     with p.open('rb') as f:

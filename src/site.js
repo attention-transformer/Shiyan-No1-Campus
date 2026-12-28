@@ -1,6 +1,6 @@
 import living from '../assets/living.json' with {type:'json'}
 import layout from '../assets/layout.json' with {type:'json'}
-import {inLot,lotSurface} from './lot-plan.js'
+import {inLot,lotSurface,lotWest,lip,aisle} from './lot-plan.js'
 import {ridgePlan} from './ridge-plan.js'
 import {gymTerrain} from './gym-plan.js'
 import {thresholdRise,apronRise,northGround,roadRise,tieT} from './north-profile.js'
@@ -216,6 +216,13 @@ function evaluateSite(x,z){
      y=mix(y,S,k)
    }
  }
+ // The old cut under the elevated court used to meet the west side of
+ // the apron below grade. Share its exact outer points with the road grid.
+ if(x>=lotWest-2&&x<=lotWest&&z>=32&&z<40){
+    const corner=lip(lotWest),edge=corner+(topography(lotWest,40)-corner)*Math.max(0,z-aisle)/(40-aisle)
+    if(x===lotWest)y=edge
+    else y=mix((edge+topography(lotWest-4,z))*.5,y,smooth(36.5,40,z))
+ }
  if(x>49&&x<111&&z>54&&z<148)y=gymTerrain(...gym.back(x,z),y,S,u,v)
  return y
 }
@@ -250,7 +257,7 @@ export function onRoad(x,z,extra=0,campusOnly=false){
 }
 // The painted 2026 parking bays reach z=52.50. Run the walking line
 // between their ends and the exclusion hatching, clear of bumpers.
-road(8,[[87,51.15,0],[19.3,55.263,0],[-35,55,0],[-66,56,1.8],[-90,56,4.4],[-103,54.35,5.86],[-118,50.1,7.78],[-140,42.7,H],[-157.69,36.66,H],[-175,30.79,H],[-199.09,23.09,H],[-209.2,19.44,H],[-220.38,12.06,H],[-237.61,-5.91,H],[-255.41,-23.23,H],[-270.25,-39.87,H],[-278.84,-54.03,H],[-286.66,-69.92,H],[-290.66,-80.36,H],[-293.56,-94.89,H],[-296.03,-110.55,H],[-298.03,-119.29,H],[-300.93,-125.01,H],[-305.22,-130.32,H],[-310.71,-134.54,H],[-315.76,-136.37,H],[-320.39,-135.8,H],[-325.04,-132.7,H],[-327.53,-126.45,H],[-330.81,-112.42,H]])
+road(8,[[87,51.15,0],[19.3,55.263,0],[-35,55,0],[-66,56,1.8],[-90,56,4.545],[-103,54.35,4.792],[-118,50.1,5.906],[-140,42.7,9.084],[-157.69,36.66,H],[-175,30.79,H],[-199.09,23.09,H],[-209.2,19.44,H],[-220.38,12.06,H],[-237.61,-5.91,H],[-255.41,-23.23,H],[-270.25,-39.87,H],[-278.84,-54.03,H],[-286.66,-69.92,H],[-290.66,-80.36,H],[-293.56,-94.89,H],[-296.03,-110.55,H],[-298.03,-119.29,H],[-300.93,-125.01,H],[-305.22,-130.32,H],[-310.71,-134.54,H],[-315.76,-136.37,H],[-320.39,-135.8,H],[-325.04,-132.7,H],[-327.53,-126.45,H],[-330.81,-112.42,H]])
 // Retain construction stations for the wall, lights and deck. Add two
 // intermediate points for the S bend between the gym stair and the
 // parking bays. The old straight segment grazed the first riser.

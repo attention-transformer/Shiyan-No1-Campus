@@ -1,7 +1,7 @@
 """Inspect the actual single-file release, including independent floor samples."""
 from harness import *
 from hashlib import sha256
-target_file=next((root/'dist').glob('*四季漫游*3.2.html'))
+target_file=next((root/'dist').glob('*四季漫游*3.2.1.html'))
 summary={'sha256':sha256(target_file.read_bytes()).hexdigest(),'length':target_file.stat().st_size}
 with sync_playwright() as v:
  b,pg=start(v,960,540)

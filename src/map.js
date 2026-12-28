@@ -1,7 +1,7 @@
 import {drawBase} from './ground.js'
 import {drawWisdomPond,poolOrigin} from './wisdom-plan.js'
 import {buildings,trees,PI,TAU,south,entry,northGate,gym,clamp,walkable,safePoint,levelAt} from './site.js'
-import {garage,facePosts} from './garage-plan.js'
+import {garage,portal,jambs} from './garage-plan.js'
 import {lotRim} from './lot-plan.js'
 import {area,stops} from './navigation.js'
 const $=id=>document.getElementById(id)
@@ -25,9 +25,10 @@ function drawSite(){
  g.fillStyle='#386b83';g.fillRect(-6.91,-6.08,2.88,5.22);g.restore()
  g.fillStyle='#c9c5bc';g.strokeStyle='#aa9d88';g.beginPath()
  g.moveTo(-136,33.5);for(const [x,z] of lotRim)g.lineTo(x,z)
- g.lineTo(-88,33.5);g.closePath();g.fill();g.stroke()
- g.fillStyle='#476971';g.fillRect(garage.west,garage.front,garage.east-garage.west,1.06)
- g.fillStyle='#efe8d5';for(const x of facePosts)g.fillRect(x-.43,garage.front,.86,1.08)
+ g.lineTo(-88,33.5);g.closePath();g.fill()
+ g.fillStyle='#efe8d5';g.fillRect(garage.west,garage.front,garage.east-garage.west,.7)
+ g.fillStyle='#315462';g.fillRect(portal.left,garage.front,portal.width,1.48)
+ g.fillStyle='#d1bf9d';for(const x of jambs)g.fillRect(x-garage.pier/2,garage.front,garage.pier,1.51)
  g.save();g.translate(...gym());g.rotate(gym.a);g.fillStyle='#559b9f'
  g.fillStyle='#ebe0c8';g.fillRect(-26.93,-21.98,2.241,41.03);g.fillRect(-26.91,16.93,7.968,2.146);g.fillRect(-21.148,18.94,2.185,14.68);g.fillRect(-18.974,31.567,4.049,15.81);g.fillRect(19.23,-30.57,3.836,86.11)
  drawWisdomPond(g);g.restore()

@@ -98,7 +98,7 @@ function arcWall(m,hedgerow){
 }
 function blackFence(hedgerow){
  const torus=new T.TorusGeometry(.047,.008,5,13)
- for(const [start,end,kind] of [[-88.64,-79.477,2],[-75.486,-32.912,2],[-32.912,-29.2,1],[-25.698,-23.553,1]]){
+ for(const [start,end,kind] of [[-88.07,-79.477,2],[-75.486,-32.912,2],[-32.912,-29.2,1],[-25.698,-23.553,1]]){
   const n=Math.ceil((end-start)/1.824),step=(end-start)/n
   const along=x=>51.449+1.185*smooth(-27,-60,x)-.317*smooth(-78,-89,x)
   const pos=x=>[x,ground(x,along(x)),along(x)]
