@@ -1,0 +1,393 @@
+{
+ "ng": {
+  "title": "北校门正面",
+  "when": "2025 年校方视频 02:00.48",
+  "url": "http://syyz.shiyan.gov.cn/xyzx/xysp/202503/t20250310_4709800.shtml",
+  "file": "v4709800_120.48.jpg",
+  "crop": [
+   0,
+   0,
+   1440,
+   594
+  ]
+ },
+ "booth": {
+  "title": "左门柱、门房与小门",
+  "when": "2025 年校方视频 02:00.48",
+  "url": "http://syyz.shiyan.gov.cn/xyzx/xysp/202503/t20250310_4709800.shtml",
+  "file": "v4709800_120.48.jpg",
+  "crop": [
+   381,
+   123,
+   709,
+   559
+  ]
+ },
+ "stone": {
+  "title": "门房后方立石与林缘",
+  "when": "2025 年校方视频 02:00.48",
+  "url": "http://syyz.shiyan.gov.cn/xyzx/xysp/202503/t20250310_4709800.shtml",
+  "file": "v4709800_120.48.jpg",
+  "crop": [
+   566,
+   167,
+   962,
+   397
+  ]
+ },
+ "panorama": {
+  "title": "长坡与高三楼群",
+  "when": "2026 年 8 月校园风光 第 5 张",
+  "url": "http://syyz.shiyan.gov.cn/xxgk/xyfg/202609/t20260901_4993715.shtml",
+  "file": "cal-M46.jpg",
+  "crop": [
+   0,
+   480,
+   1126,
+   986
+  ]
+ },
+ "northroad": {
+  "title": "林带、弯道与教学楼",
+  "when": "2026 年 8 月校园风光 第 5 张",
+  "url": "http://syyz.shiyan.gov.cn/xxgk/xyfg/202609/t20260901_4993715.shtml",
+  "file": "cal-M46.jpg",
+  "crop": [
+   0,
+   482,
+   615,
+   834
+  ]
+ },
+ "pitch": {
+  "title": "屋顶球场与楼间场地",
+  "when": "2026 年 8 月校园风光 第 5 张",
+  "url": "http://syyz.shiyan.gov.cn/xxgk/xyfg/202609/t20260901_4993715.shtml",
+  "file": "cal-M46.jpg",
+  "crop": [
+   450,
+   536,
+   1046,
+   894
+  ]
+ },
+ "yard": {
+  "title": "改造前的院落和道路",
+  "when": "2024 年校方视频 01:23.56",
+  "url": "http://syyz.shiyan.gov.cn/xyzx/xysp/202405/t20240522_4531185.shtml",
+  "file": "v4531185_83.56.jpg",
+  "crop": [
+   0,
+   39,
+   1298,
+   718
+  ]
+ },
+ "stairs": {
+  "title": "玻璃挑檐与室外梯",
+  "when": "2024 年校方视频 00:03.52",
+  "url": "http://syyz.shiyan.gov.cn/xyzx/xysp/202405/t20240522_4531185.shtml",
+  "file": "v4531185_3.52.jpg",
+  "crop": [
+   0,
+   0,
+   383,
+   407
+  ]
+ },
+ "lamp": {
+  "title": "餐厅侧的球形灯、楼梯和树池",
+  "when": "校园植物图鉴 朴树",
+  "url": "https://qr61.cn/oX8Wdw/qLtHjOV",
+  "file": "plant30.jpg",
+  "crop": [
+   229,
+   1373,
+   1071,
+   2086
+  ]
+ },
+ "hall": {
+  "title": "秋实园三楼报告厅",
+  "when": "2026 年校方招生信息",
+  "url": "http://syyz.shiyan.gov.cn/xyzx/yzzs/202607/t20260701_4953771.shtml"
+ },
+ "tennis": {
+  "title": "网球标线与中网尺寸",
+  "when": "国际网联 2026 年规则 第 5 页",
+  "url": "https://www.itftennis.com/media/7221/2026-rules-of-tennis-english.pdf#page=5"
+ },
+ "arena": {
+  "title": "体育场馆与屋顶球场用途",
+  "when": "2025 年省交易平台招标公告",
+  "url": "https://www.hbbidcloud.cn/hubei/jyxx/004002/004002001/20250609/ae5ac874-cfdf-47ce-ac7b-74b5626bacf8.html"
+ },
+ "glass": {
+  "title": "原体育馆的玻璃立面",
+  "when": "2023 年第 49 届运动会",
+  "url": "http://syyz.shiyan.gov.cn/xxgk/xyfg/202405/t20240515_4527348.shtml",
+  "file": "cal-M2162.jpg",
+  "crop": [
+   400,
+   0,
+   5996,
+   1640
+  ]
+ },
+ "gymhill": {
+  "title": "原体育馆、花园与两侧山体",
+  "when": "2018 年历史全景",
+  "url": "http://syyz.shiyan.gov.cn/xxgk/xyfg/202404/t20240426_4518455.shtml",
+  "file": "cal-M356.jpg",
+  "crop": [
+   225,
+   115,
+   6045,
+   2398
+  ]
+ },
+ "ping": {
+  "title": "乒乓球台的轮架与配色",
+  "when": "2026 年教职工运动会",
+  "url": "http://syyz.shiyan.gov.cn/xyzx/yzxw/202611/t20261117_5029238.shtml",
+  "file": "cal-M767.jpg",
+  "crop": [
+   893,
+   1181,
+   1505,
+   1787
+  ]
+ },
+ "court": {
+  "title": "树池、地砖与石柱",
+  "when": "2026 年招生简章",
+  "url": "http://syyz.shiyan.gov.cn/xyzx/yzzs/202603/t20260307_4907722.shtml",
+  "file": "cal-M1238.png",
+  "crop": [
+   0,
+   0,
+   800,
+   533
+  ]
+ },
+ "pond": {
+  "title": "修缮中的弧形池沿与叠石",
+  "when": "2025 年 8 月校方维修记录",
+  "url": "http://syyz.shiyan.gov.cn/xyzx/yzxw/202508/t20250824_4802991.shtml",
+  "file": "cal-X245.jpg",
+  "crop": [
+   0,
+   0,
+   1278,
+   586
+  ],
+  "viewKey": "x245j"
+ },
+ "pool": {
+  "title": "池底马赛克与管线",
+  "when": "2025 年 8 月校方维修记录",
+  "url": "http://syyz.shiyan.gov.cn/xyzx/yzxw/202508/t20250824_4802991.shtml",
+  "file": "cal-X245.jpg",
+  "crop": [
+   0,
+   873,
+   1278,
+   1459
+  ]
+ },
+ "fence": {
+  "title": "林荫路右侧的院墙和入口",
+  "when": "2024 年校方视频 04:04.60",
+  "url": "http://syyz.shiyan.gov.cn/xyzx/xysp/202412/t20241205_4653857.shtml",
+  "file": "v4653857_244.6.jpg",
+  "crop": [
+   0,
+   102,
+   1440,
+   782
+  ]
+ },
+ "sunny": {
+  "title": "原体育馆前面的小花园",
+  "when": "2024 年校方视频 04:06.10",
+  "url": "http://syyz.shiyan.gov.cn/xyzx/xysp/202412/t20241205_4653857.shtml",
+  "file": "v4653857_246.1.jpg",
+  "crop": [
+   0,
+   139,
+   1440,
+   766
+  ]
+ },
+ "flats": {
+  "title": "路弯处的老楼和树冠",
+  "when": "2024 年校方视频 03:56.51",
+  "url": "http://syyz.shiyan.gov.cn/xyzx/xysp/202412/t20241205_4653857.shtml",
+  "file": "v4653857_236.51.jpg",
+  "crop": [
+   0,
+   0,
+   1194,
+   706
+  ]
+ },
+ "house": {
+  "title": "老楼的阳台和窗格",
+  "when": "2026 年校方视频 00:23.91",
+  "url": "http://syyz.shiyan.gov.cn/xyzx/xysp/202609/t20260910_4997701.shtml",
+  "file": "v4997701_23.91.jpg",
+  "crop": [
+   107,
+   0,
+   690,
+   321
+  ]
+ },
+ "notice": {
+  "title": "公告栏的蓝边和顶檐",
+  "when": "2025 年新生报到照片",
+  "url": "http://syyz.shiyan.gov.cn/xyzx/yzxw/202508/t20250823_4802933.shtml",
+  "file": "cal-M1340.jpg",
+  "crop": [
+   0,
+   1324,
+   1016,
+   1640
+  ]
+ },
+ "bed": {
+  "title": "校内花坛的植栽配色",
+  "when": "2024 年校方报道",
+  "url": "http://syyz.shiyan.gov.cn/jspd/jsfc/202408/t20240804_4574864.shtml"
+ },
+ "slope": {
+  "title": "体育馆背后的山脊",
+  "when": "2025 年春季开学典礼",
+  "url": "http://syyz.shiyan.gov.cn/xyzx/yzxw/202502/t20250211_4696684.shtml",
+  "file": "cal-M1433.jpg",
+  "crop": [
+   0,
+   190,
+   956,
+   438
+  ]
+ },
+ "south": {
+  "title": "南区教学楼和食堂的相对位置",
+  "when": "2026 年 8 月校园风光 第 6 张",
+  "url": "http://syyz.shiyan.gov.cn/xxgk/xyfg/202609/t20260901_4993715.shtml",
+  "file": "cal-M47.jpg",
+  "crop": [
+   115,
+   282,
+   1643,
+   704
+  ]
+ },
+ "redroof": {
+  "title": "春华园的玻璃幕墙和正门",
+  "when": "校园植物图鉴 松树",
+  "url": "https://qr61.cn/oX8Wdw/qqICU2s",
+  "file": "plant35.jpg",
+  "crop": [
+   171,
+   570,
+   762,
+   1333
+  ]
+ },
+ "base": {
+  "title": "运动场尽头的平台和墙体",
+  "when": "2026 年 8 月校园风光 第 2 张",
+  "url": "http://syyz.shiyan.gov.cn/xxgk/xyfg/202609/t20260901_4993715.shtml",
+  "file": "cal-M43.jpg",
+  "crop": [
+   0,
+   716,
+   676,
+   1023
+  ]
+ },
+ "lot": {
+  "title": "道路与新场馆之间的场地",
+  "when": "2026 年校方视频 01:20.50",
+  "url": "http://syyz.shiyan.gov.cn/xyzx/xysp/202610/t20261026_5020653.shtml",
+  "file": "v5020653_80.5.jpg",
+  "crop": [
+   0,
+   39,
+   1346,
+   635
+  ]
+ },
+ "plan": {
+  "title": "校园扩建总平面规划",
+  "when": "2025 年自然资源部门公示",
+  "url": "https://gtzy.shiyan.gov.cn/sgtzyj/sfgwgkml/ghjh_979/data9/202503/t20250324_4715131.shtml"
+ },
+ "twinbank": {
+  "title": "两段弧形池岸、瀑布与喷水口",
+  "when": "2016 年历史侧面照",
+  "url": "http://syyz.shiyan.gov.cn/xyzx/yzxw/202403/t20240331_4469291.shtml",
+  "file": "cal-D7.jpg",
+  "crop": [
+   0,
+   0,
+   1000,
+   562
+  ],
+  "viewKey": "d7d"
+ },
+ "nearstep": {
+  "title": "假山、体育馆左侧平台与下行台阶",
+  "when": "2018 年历史全景局部",
+  "url": "http://syyz.shiyan.gov.cn/xxgk/xyfg/202404/t20240426_4518455.shtml",
+  "file": "cal-M356.jpg",
+  "crop": [
+   1256,
+   1291,
+   4302,
+   2474
+  ],
+  "viewKey": "m356d"
+ },
+ "endpalm": {
+  "title": "弧形池沿向苏铁和台阶延伸",
+  "when": "2025 年 8 月维修照局部",
+  "url": "http://syyz.shiyan.gov.cn/xyzx/yzxw/202508/t20250824_4802991.shtml",
+  "file": "cal-X245.jpg",
+  "crop": [
+   76,
+   858,
+   1278,
+   1416
+  ],
+  "viewKey": "x245f"
+ },
+ "frontstep": {
+  "title": "标语墙下的两侧转角和主楼梯",
+  "when": "2024 年《穿越一中》03:40 左右",
+  "url": "http://syyz.shiyan.gov.cn/xyzx/xysp/202409/t20240902_4590276.shtml",
+  "file": "study-4590276-215-016.jpg",
+  "crop": [
+   275,
+   250,
+   1381,
+   705
+  ],
+  "viewKey": "s459b"
+ },
+ "bankTrees": {
+  "title": "车道、林带和原体育馆左侧平台",
+  "when": "2018 年历史全景左侧",
+  "url": "http://syyz.shiyan.gov.cn/xxgk/xyfg/202404/t20240426_4518455.shtml",
+  "file": "cal-M356.jpg",
+  "crop": [
+   0,
+   700,
+   3386,
+   2475
+  ],
+  "viewKey": "m356f"
+ }
+}

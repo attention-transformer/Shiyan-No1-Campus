@@ -1,0 +1,37 @@
+# Reproducible builds and archives
+node_modules/
+/dist/
+*.zip
+*.pending
+*.log
+__pycache__/
+*.py[cod]
+
+# Local research and browser captures
+/qa/*/
+!/qa/review/
+/qa/review/*
+!/qa/review/garden-flat.json
+!/qa/review/compare-local.json
+!/qa/review/compare-web.json
+/references/
+/research/
+/screenshots/
+/test-results/
+/playwright-report/
+codex-clipboard-*
+*.mp4
+*.mov
+*.webm
+*.mkv
+
+# Machine-specific files
+.env
+.env.*
+*.pem
+*.key
+.npmrc
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

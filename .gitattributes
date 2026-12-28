@@ -1,0 +1,9 @@
+* text=auto eol=lf
+# Preserve the original serialized scene data and QA snapshots byte for byte.
+*.json -text
+*.webp binary
+*.png binary
+*.jpg binary
+*.hdr binary
+*.glb binary
+*.sculta -text -diff

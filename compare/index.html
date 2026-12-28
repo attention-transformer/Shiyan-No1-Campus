@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="逐处对照十堰一中校园漫游 3.0 与 3.1 的 23 项变化、沿途视角和公开资料。">
+<meta name="referrer" content="no-referrer">
+<title>十堰一中校园对照</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<a class="skip" href="#viewer">跳到对照区</a>
+<div class="cap"><header>
+  <div class="identity"><span class="mark"><!--TOWER--></span><span>十堰一中</span><span class="label">校园对照</span></div>
+  <div class="steps">
+    <span id="count" aria-live="polite"></span>
+    <button id="prev" aria-label="上一处" title="上一处"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+    <button id="next" aria-label="下一处" title="下一处"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
+  </div>
+</header></div>
+<noscript>请启用 JavaScript 查看拖动对照。下方可直接进入各处。<!--FALLBACK--></noscript>
+<div class="layout" id="app" hidden>
+    <nav aria-label="23 处修订" id="index"></nav>
+    <label class="mini"><span>选择地点</span><select id="picker" aria-label="选择地点"></select></label>
+  <main>
+    <div class="heading">
+      <h1 id="topic" tabindex="-1"></h1>
+      <div class="actions">
+        <a id="land" class="primary" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="14" cy="4" r="1.6"/><path d="m5 13 2-4 5-2 3 4 4 1m-7-5-2 7 5 3 1 5m-6-8-1 4-4 3"/></svg>从这里走</a>
+        <a id="tour" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></svg>跟随路线</a>
+      </div>
+    </div>
+    <div class="body-grid">
+      <section class="compare" id="viewer" tabindex="-1" aria-label="照片和模型查看器">
+        <div class="modes" role="group" aria-label="查看方式">
+          <button data-mode="split" aria-pressed="true">拖动对照</button>
+          <button data-mode="a" aria-pressed="false" aria-label="仅看 3.0 模型">3.0</button>
+          <button data-mode="b" aria-pressed="false" aria-label="仅看 3.1 模型">3.1</button>
+          <button data-mode="foot" aria-pressed="false">步行近景</button>
+          <button data-mode="ref" aria-pressed="false">实景参考</button>
+          <button data-mode="grade" aria-pressed="false">坡道剖面</button>
+        </div>
+        <figure>
+          <div id="scene" data-mode="split">
+            <div id="marks" hidden><i class="red"></i><i class="yellow"></i></div>
+            <div class="curtain" id="split">
+              <span class="tag tag-a">3.0</span><span class="tag tag-b">3.1</span>
+              <span class="seam" aria-hidden="true"><span><svg aria-hidden="true" viewBox="0 0 36 24"><path d="m12 7-5 5 5 5m12-10 5 5-5 5"/></svg></span></span>
+              <input type="range" id="slider" min="0" max="100" step="1" value="37" aria-label="左边 3.0 模型所占比例">
+            </div>
+            <p id="no-image" role="alert" hidden>画面读取失败。可以选择下方的场景链接直接进入校园。</p>
+          </div>
+          <figcaption><span id="caption"></span><a id="match" target="_blank" rel="noopener">同机位查看</a></figcaption>
+        </figure>
+        <div id="detail" role="group" aria-label="对照辅助" hidden>
+          <button id="pair" aria-pressed="false" hidden>并排看模型</button>
+          <button id="ink" aria-pressed="false" hidden>显示红黄圈位置</button>
+        </div>
+        <div id="variants" role="group" aria-label="切换画面" hidden></div>
+        <section id="profile" aria-label="北门路线地面高程" hidden>
+          <div class="trip-switch" role="group" aria-label="行进方向">
+            <button data-trip="in">进校</button><button data-trip="out">出校</button>
+            <output id="height" for="scrub"></output>
+          </div>
+          <div class="graph">
+            <svg aria-hidden="true" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true">
+              <path class="area" id="area"></path>
+              <path id="trace"></path>
+              <path id="hair"></path>
+            </svg>
+            <i id="marker"></i>
+            <input id="scrub" type="range" min="0" max="1000" aria-label="沿坡道移动">
+          </div>
+          <div class="axis" aria-hidden="true"><span id="left"></span><span id="right"></span></div>
+          <p>拖动剖面切换沿途视角。高三楼底层为零点，纵向已放大。数字取自模型，现场坡度尚未测量。</p>
+        </section>
+      </section>
+      <section class="notes" aria-label="本处改动与参考">
+        <div class="copy"><h2 id="how">本次调整</h2><p id="change"></p></div>
+        <div class="copy"><h2>核对依据</h2><p id="basis"></p></div>
+        <div class="sources">
+          <button id="photo" title="放大实景参考" aria-label="放大实景参考"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></span></button>
+          <ul id="refs" aria-label="公开资料，联网查看原文"></ul>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<div id="status" role="status">正在载入对照图</div>
+<script type="application/json" id="data"><!--DATA--></script>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

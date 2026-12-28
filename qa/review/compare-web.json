@@ -1,0 +1,17 @@
+{
+  "sha256": "e472ec5683fccfb07978b04718bc68ca926c09e67f74d281b2faf3718d4fedfc",
+  "game": "840bd7465c4122f7017f44e5f3baed83fd72362f9b57e3e1061d507f7048eea5",
+  "pages": [
+    {
+      "touch": false,
+      "items": 23,
+      "references": true
+    },
+    {
+      "touch": true,
+      "items": 23,
+      "references": true
+    }
+  ],
+  "errors": []
+}

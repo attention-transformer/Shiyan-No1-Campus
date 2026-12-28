@@ -1,0 +1,6 @@
+_rim = pipe(1.152,1.092,.085,segs=88) | rot(90,0,0)
+_equator = pipe(1.276,1.204,.103,segs=96)
+_ecliptic = pipe(1.084,1.014,.083,segs=88) | rot(-29.2,0,0)
+_diurnal = pipe(1.031,.967,.067,segs=80) | rot(58.3,18,21)
+_polar = pipe(.984,.93,.048,segs=80) | rot(58.3,-34.7,-64)
+armillary = _equator | add(_rim) | add(_ecliptic) | add(_diurnal) | add(_polar) | add(cyl(.031,2.53,axis=x)) | add(pipe(1.065,1.015,.081,segs=80) | rot(90,0,90)) | add(cyl(.034,2.63,axis=y)) | add(cyl(.032,2.51,axis=z)) | add(sphere(.126)) | smooth(angle=36) | mat("cast bronze",color=(.28,.19,.12),metallic=.64,roughness=.34)

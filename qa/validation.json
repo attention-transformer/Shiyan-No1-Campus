@@ -1,0 +1,3060 @@
+{
+ "errors": [],
+ "climates": [
+  [
+   "spring_dawn_clear",
+   395,
+   {
+    "mean": 120.8,
+    "sd": 65.4,
+    "peak": 254
+   }
+  ],
+  [
+   "spring_dawn_partly",
+   395,
+   {
+    "mean": 144.6,
+    "sd": 52.2,
+    "peak": 250
+   }
+  ],
+  [
+   "spring_dawn_cloudy",
+   395,
+   {
+    "mean": 174.7,
+    "sd": 33.1,
+    "peak": 242
+   }
+  ],
+  [
+   "spring_dawn_fog",
+   395,
+   {
+    "mean": 177.7,
+    "sd": 33.8,
+    "peak": 247
+   }
+  ],
+  [
+   "spring_dawn_rain",
+   395,
+   {
+    "mean": 177,
+    "sd": 31.8,
+    "peak": 220
+   }
+  ],
+  [
+   "spring_dawn_snow",
+   395,
+   {
+    "mean": 188.3,
+    "sd": 19,
+    "peak": 229
+   }
+  ],
+  [
+   "spring_morning_clear",
+   536,
+   {
+    "mean": 140.8,
+    "sd": 50.5,
+    "peak": 235
+   }
+  ],
+  [
+   "spring_morning_partly",
+   536,
+   {
+    "mean": 161,
+    "sd": 44.1,
+    "peak": 229
+   }
+  ],
+  [
+   "spring_morning_cloudy",
+   536,
+   {
+    "mean": 184.6,
+    "sd": 29.5,
+    "peak": 219
+   }
+  ],
+  [
+   "spring_morning_fog",
+   536,
+   {
+    "mean": 184.4,
+    "sd": 30.3,
+    "peak": 219
+   }
+  ],
+  [
+   "spring_morning_rain",
+   536,
+   {
+    "mean": 184.7,
+    "sd": 28.8,
+    "peak": 220
+   }
+  ],
+  [
+   "spring_morning_snow",
+   536,
+   {
+    "mean": 196.6,
+    "sd": 17.8,
+    "peak": 224
+   }
+  ],
+  [
+   "spring_noon_clear",
+   763,
+   {
+    "mean": 146.3,
+    "sd": 45,
+    "peak": 248
+   }
+  ],
+  [
+   "spring_noon_partly",
+   763,
+   {
+    "mean": 158.1,
+    "sd": 40.7,
+    "peak": 242
+   }
+  ],
+  [
+   "spring_noon_cloudy",
+   763,
+   {
+    "mean": 179.6,
+    "sd": 28.9,
+    "peak": 216
+   }
+  ],
+  [
+   "spring_noon_fog",
+   763,
+   {
+    "mean": 184.4,
+    "sd": 29.4,
+    "peak": 228
+   }
+  ],
+  [
+   "spring_noon_rain",
+   763,
+   {
+    "mean": 182.4,
+    "sd": 28.7,
+    "peak": 219
+   }
+  ],
+  [
+   "spring_noon_snow",
+   763,
+   {
+    "mean": 196.1,
+    "sd": 18,
+    "peak": 225
+   }
+  ],
+  [
+   "spring_afternoon_clear",
+   947,
+   {
+    "mean": 149.5,
+    "sd": 56.1,
+    "peak": 246
+   }
+  ],
+  [
+   "spring_afternoon_partly",
+   947,
+   {
+    "mean": 167.1,
+    "sd": 46.9,
+    "peak": 241
+   }
+  ],
+  [
+   "spring_afternoon_cloudy",
+   947,
+   {
+    "mean": 187.9,
+    "sd": 30.3,
+    "peak": 222
+   }
+  ],
+  [
+   "spring_afternoon_fog",
+   947,
+   {
+    "mean": 185.9,
+    "sd": 31.7,
+    "peak": 227
+   }
+  ],
+  [
+   "spring_afternoon_rain",
+   947,
+   {
+    "mean": 185.1,
+    "sd": 29.6,
+    "peak": 220
+   }
+  ],
+  [
+   "spring_afternoon_snow",
+   947,
+   {
+    "mean": 198.6,
+    "sd": 18,
+    "peak": 224
+   }
+  ],
+  [
+   "spring_dusk_clear",
+   1125,
+   {
+    "mean": 108.8,
+    "sd": 57.2,
+    "peak": 211
+   }
+  ],
+  [
+   "spring_dusk_partly",
+   1125,
+   {
+    "mean": 133,
+    "sd": 49.6,
+    "peak": 207
+   }
+  ],
+  [
+   "spring_dusk_cloudy",
+   1125,
+   {
+    "mean": 165.8,
+    "sd": 33.5,
+    "peak": 204
+   }
+  ],
+  [
+   "spring_dusk_fog",
+   1125,
+   {
+    "mean": 170.8,
+    "sd": 34.2,
+    "peak": 207
+   }
+  ],
+  [
+   "spring_dusk_rain",
+   1125,
+   {
+    "mean": 170.7,
+    "sd": 32.6,
+    "peak": 215
+   }
+  ],
+  [
+   "spring_dusk_snow",
+   1125,
+   {
+    "mean": 182.3,
+    "sd": 19.1,
+    "peak": 215
+   }
+  ],
+  [
+   "spring_night_clear",
+   1260,
+   {
+    "mean": 47.3,
+    "sd": 29.3,
+    "peak": 206
+   }
+  ],
+  [
+   "spring_night_partly",
+   1260,
+   {
+    "mean": 46.6,
+    "sd": 23.7,
+    "peak": 201
+   }
+  ],
+  [
+   "spring_night_cloudy",
+   1260,
+   {
+    "mean": 38.3,
+    "sd": 18.9,
+    "peak": 193
+   }
+  ],
+  [
+   "spring_night_fog",
+   1260,
+   {
+    "mean": 36.6,
+    "sd": 14.9,
+    "peak": 178
+   }
+  ],
+  [
+   "spring_night_rain",
+   1260,
+   {
+    "mean": 33.2,
+    "sd": 22.8,
+    "peak": 193
+   }
+  ],
+  [
+   "spring_night_snow",
+   1260,
+   {
+    "mean": 56.3,
+    "sd": 30.8,
+    "peak": 194
+   }
+  ],
+  [
+   "summer_dawn_clear",
+   365,
+   {
+    "mean": 113.7,
+    "sd": 68.2,
+    "peak": 254
+   }
+  ],
+  [
+   "summer_dawn_partly",
+   365,
+   {
+    "mean": 139.9,
+    "sd": 55.6,
+    "peak": 252
+   }
+  ],
+  [
+   "summer_dawn_cloudy",
+   365,
+   {
+    "mean": 172.3,
+    "sd": 35.6,
+    "peak": 249
+   }
+  ],
+  [
+   "summer_dawn_fog",
+   365,
+   {
+    "mean": 175.3,
+    "sd": 36.5,
+    "peak": 251
+   }
+  ],
+  [
+   "summer_dawn_rain",
+   365,
+   {
+    "mean": 174.5,
+    "sd": 34.4,
+    "peak": 217
+   }
+  ],
+  [
+   "summer_dawn_snow",
+   365,
+   {
+    "mean": 186.7,
+    "sd": 19.7,
+    "peak": 227
+   }
+  ],
+  [
+   "summer_morning_clear",
+   536,
+   {
+    "mean": 133.6,
+    "sd": 56.3,
+    "peak": 244
+   }
+  ],
+  [
+   "summer_morning_partly",
+   536,
+   {
+    "mean": 155.7,
+    "sd": 49.3,
+    "peak": 238
+   }
+  ],
+  [
+   "summer_morning_cloudy",
+   536,
+   {
+    "mean": 182.6,
+    "sd": 33,
+    "peak": 220
+   }
+  ],
+  [
+   "summer_morning_fog",
+   536,
+   {
+    "mean": 182,
+    "sd": 34.4,
+    "peak": 224
+   }
+  ],
+  [
+   "summer_morning_rain",
+   536,
+   {
+    "mean": 182.5,
+    "sd": 31.8,
+    "peak": 220
+   }
+  ],
+  [
+   "summer_morning_snow",
+   536,
+   {
+    "mean": 196.2,
+    "sd": 18.6,
+    "peak": 224
+   }
+  ],
+  [
+   "summer_noon_clear",
+   763,
+   {
+    "mean": 137.6,
+    "sd": 48.3,
+    "peak": 248
+   }
+  ],
+  [
+   "summer_noon_partly",
+   763,
+   {
+    "mean": 151.9,
+    "sd": 44.7,
+    "peak": 242
+   }
+  ],
+  [
+   "summer_noon_cloudy",
+   763,
+   {
+    "mean": 177.3,
+    "sd": 32.3,
+    "peak": 217
+   }
+  ],
+  [
+   "summer_noon_fog",
+   763,
+   {
+    "mean": 181.8,
+    "sd": 33.3,
+    "peak": 227
+   }
+  ],
+  [
+   "summer_noon_rain",
+   763,
+   {
+    "mean": 180.5,
+    "sd": 31.7,
+    "peak": 219
+   }
+  ],
+  [
+   "summer_noon_snow",
+   763,
+   {
+    "mean": 195.5,
+    "sd": 18.7,
+    "peak": 225
+   }
+  ],
+  [
+   "summer_afternoon_clear",
+   947,
+   {
+    "mean": 142.3,
+    "sd": 60.9,
+    "peak": 248
+   }
+  ],
+  [
+   "summer_afternoon_partly",
+   947,
+   {
+    "mean": 162.1,
+    "sd": 51.4,
+    "peak": 242
+   }
+  ],
+  [
+   "summer_afternoon_cloudy",
+   947,
+   {
+    "mean": 186.2,
+    "sd": 33.5,
+    "peak": 223
+   }
+  ],
+  [
+   "summer_afternoon_fog",
+   947,
+   {
+    "mean": 183.7,
+    "sd": 35.5,
+    "peak": 227
+   }
+  ],
+  [
+   "summer_afternoon_rain",
+   947,
+   {
+    "mean": 183.3,
+    "sd": 32.3,
+    "peak": 220
+   }
+  ],
+  [
+   "summer_afternoon_snow",
+   947,
+   {
+    "mean": 198.3,
+    "sd": 18.6,
+    "peak": 224
+   }
+  ],
+  [
+   "summer_dusk_clear",
+   1155,
+   {
+    "mean": 101.9,
+    "sd": 59.5,
+    "peak": 206
+   }
+  ],
+  [
+   "summer_dusk_partly",
+   1155,
+   {
+    "mean": 128.6,
+    "sd": 52.8,
+    "peak": 203
+   }
+  ],
+  [
+   "summer_dusk_cloudy",
+   1155,
+   {
+    "mean": 163.6,
+    "sd": 36,
+    "peak": 203
+   }
+  ],
+  [
+   "summer_dusk_fog",
+   1155,
+   {
+    "mean": 168.5,
+    "sd": 36.8,
+    "peak": 206
+   }
+  ],
+  [
+   "summer_dusk_rain",
+   1155,
+   {
+    "mean": 168.2,
+    "sd": 34.9,
+    "peak": 214
+   }
+  ],
+  [
+   "summer_dusk_snow",
+   1155,
+   {
+    "mean": 180.8,
+    "sd": 19.6,
+    "peak": 215
+   }
+  ],
+  [
+   "summer_night_clear",
+   1260,
+   {
+    "mean": 45,
+    "sd": 31.9,
+    "peak": 206
+   }
+  ],
+  [
+   "summer_night_partly",
+   1260,
+   {
+    "mean": 44.9,
+    "sd": 26,
+    "peak": 201
+   }
+  ],
+  [
+   "summer_night_cloudy",
+   1260,
+   {
+    "mean": 37,
+    "sd": 20.4,
+    "peak": 193
+   }
+  ],
+  [
+   "summer_night_fog",
+   1260,
+   {
+    "mean": 35.5,
+    "sd": 16.5,
+    "peak": 178
+   }
+  ],
+  [
+   "summer_night_rain",
+   1260,
+   {
+    "mean": 31,
+    "sd": 23.1,
+    "peak": 193
+   }
+  ],
+  [
+   "summer_night_snow",
+   1260,
+   {
+    "mean": 55.6,
+    "sd": 29.7,
+    "peak": 194
+   }
+  ],
+  [
+   "autumn_dawn_clear",
+   445,
+   {
+    "mean": 116.4,
+    "sd": 69.3,
+    "peak": 252
+   }
+  ],
+  [
+   "autumn_dawn_partly",
+   445,
+   {
+    "mean": 141.6,
+    "sd": 55.8,
+    "peak": 250
+   }
+  ],
+  [
+   "autumn_dawn_cloudy",
+   445,
+   {
+    "mean": 173.5,
+    "sd": 35.5,
+    "peak": 242
+   }
+  ],
+  [
+   "autumn_dawn_fog",
+   445,
+   {
+    "mean": 176.8,
+    "sd": 36.4,
+    "peak": 247
+   }
+  ],
+  [
+   "autumn_dawn_rain",
+   445,
+   {
+    "mean": 175.8,
+    "sd": 34.1,
+    "peak": 218
+   }
+  ],
+  [
+   "autumn_dawn_snow",
+   445,
+   {
+    "mean": 188,
+    "sd": 19.6,
+    "peak": 228
+   }
+  ],
+  [
+   "autumn_morning_clear",
+   536,
+   {
+    "mean": 133.6,
+    "sd": 58.6,
+    "peak": 235
+   }
+  ],
+  [
+   "autumn_morning_partly",
+   536,
+   {
+    "mean": 157.7,
+    "sd": 49.2,
+    "peak": 228
+   }
+  ],
+  [
+   "autumn_morning_cloudy",
+   536,
+   {
+    "mean": 183.6,
+    "sd": 32.4,
+    "peak": 218
+   }
+  ],
+  [
+   "autumn_morning_fog",
+   536,
+   {
+    "mean": 183.6,
+    "sd": 33.3,
+    "peak": 220
+   }
+  ],
+  [
+   "autumn_morning_rain",
+   536,
+   {
+    "mean": 184.2,
+    "sd": 31.8,
+    "peak": 233
+   }
+  ],
+  [
+   "autumn_morning_snow",
+   536,
+   {
+    "mean": 195.6,
+    "sd": 18.4,
+    "peak": 223
+   }
+  ],
+  [
+   "autumn_noon_clear",
+   763,
+   {
+    "mean": 133.2,
+    "sd": 53,
+    "peak": 249
+   }
+  ],
+  [
+   "autumn_noon_partly",
+   763,
+   {
+    "mean": 149.1,
+    "sd": 47.8,
+    "peak": 243
+   }
+  ],
+  [
+   "autumn_noon_cloudy",
+   763,
+   {
+    "mean": 176.3,
+    "sd": 33.4,
+    "peak": 215
+   }
+  ],
+  [
+   "autumn_noon_fog",
+   763,
+   {
+    "mean": 180.6,
+    "sd": 34.7,
+    "peak": 231
+   }
+  ],
+  [
+   "autumn_noon_rain",
+   763,
+   {
+    "mean": 180.2,
+    "sd": 32.1,
+    "peak": 219
+   }
+  ],
+  [
+   "autumn_noon_snow",
+   763,
+   {
+    "mean": 194.6,
+    "sd": 18.6,
+    "peak": 225
+   }
+  ],
+  [
+   "autumn_afternoon_clear",
+   947,
+   {
+    "mean": 139.7,
+    "sd": 61.3,
+    "peak": 245
+   }
+  ],
+  [
+   "autumn_afternoon_partly",
+   947,
+   {
+    "mean": 161.6,
+    "sd": 50.8,
+    "peak": 240
+   }
+  ],
+  [
+   "autumn_afternoon_cloudy",
+   947,
+   {
+    "mean": 186.1,
+    "sd": 33.1,
+    "peak": 221
+   }
+  ],
+  [
+   "autumn_afternoon_fog",
+   947,
+   {
+    "mean": 184.1,
+    "sd": 34.4,
+    "peak": 228
+   }
+  ],
+  [
+   "autumn_afternoon_rain",
+   947,
+   {
+    "mean": 183.2,
+    "sd": 32.5,
+    "peak": 220
+   }
+  ],
+  [
+   "autumn_afternoon_snow",
+   947,
+   {
+    "mean": 197.3,
+    "sd": 18.7,
+    "peak": 221
+   }
+  ],
+  [
+   "autumn_dusk_clear",
+   1075,
+   {
+    "mean": 103.3,
+    "sd": 59.1,
+    "peak": 206
+   }
+  ],
+  [
+   "autumn_dusk_partly",
+   1075,
+   {
+    "mean": 129.8,
+    "sd": 52.6,
+    "peak": 203
+   }
+  ],
+  [
+   "autumn_dusk_cloudy",
+   1075,
+   {
+    "mean": 164.8,
+    "sd": 35.9,
+    "peak": 204
+   }
+  ],
+  [
+   "autumn_dusk_fog",
+   1075,
+   {
+    "mean": 170,
+    "sd": 36.6,
+    "peak": 207
+   }
+  ],
+  [
+   "autumn_dusk_rain",
+   1075,
+   {
+    "mean": 169.8,
+    "sd": 34.8,
+    "peak": 215
+   }
+  ],
+  [
+   "autumn_dusk_snow",
+   1075,
+   {
+    "mean": 182.2,
+    "sd": 19.7,
+    "peak": 215
+   }
+  ],
+  [
+   "autumn_night_clear",
+   1260,
+   {
+    "mean": 45.4,
+    "sd": 30.1,
+    "peak": 206
+   }
+  ],
+  [
+   "autumn_night_partly",
+   1260,
+   {
+    "mean": 44.9,
+    "sd": 24.6,
+    "peak": 201
+   }
+  ],
+  [
+   "autumn_night_cloudy",
+   1260,
+   {
+    "mean": 36.7,
+    "sd": 19.7,
+    "peak": 193
+   }
+  ],
+  [
+   "autumn_night_fog",
+   1260,
+   {
+    "mean": 35.1,
+    "sd": 15.5,
+    "peak": 178
+   }
+  ],
+  [
+   "autumn_night_rain",
+   1260,
+   {
+    "mean": 30.4,
+    "sd": 22.9,
+    "peak": 193
+   }
+  ],
+  [
+   "autumn_night_snow",
+   1260,
+   {
+    "mean": 55.7,
+    "sd": 30.7,
+    "peak": 195
+   }
+  ],
+  [
+   "winter_dawn_clear",
+   478,
+   {
+    "mean": 112.1,
+    "sd": 71.7,
+    "peak": 254
+   }
+  ],
+  [
+   "winter_dawn_partly",
+   478,
+   {
+    "mean": 138.5,
+    "sd": 57.9,
+    "peak": 251
+   }
+  ],
+  [
+   "winter_dawn_cloudy",
+   478,
+   {
+    "mean": 177.4,
+    "sd": 30.1,
+    "peak": 243
+   }
+  ],
+  [
+   "winter_dawn_fog",
+   478,
+   {
+    "mean": 174.9,
+    "sd": 38.1,
+    "peak": 248
+   }
+  ],
+  [
+   "winter_dawn_rain",
+   478,
+   {
+    "mean": 174,
+    "sd": 35.6,
+    "peak": 222
+   }
+  ],
+  [
+   "winter_dawn_snow",
+   478,
+   {
+    "mean": 186.5,
+    "sd": 20.2,
+    "peak": 230
+   }
+  ],
+  [
+   "winter_morning_clear",
+   536,
+   {
+    "mean": 129.6,
+    "sd": 69.5,
+    "peak": 245
+   }
+  ],
+  [
+   "winter_morning_partly",
+   536,
+   {
+    "mean": 155.6,
+    "sd": 55,
+    "peak": 240
+   }
+  ],
+  [
+   "winter_morning_cloudy",
+   536,
+   {
+    "mean": 188.5,
+    "sd": 27.8,
+    "peak": 228
+   }
+  ],
+  [
+   "winter_morning_fog",
+   536,
+   {
+    "mean": 182.7,
+    "sd": 35.7,
+    "peak": 234
+   }
+  ],
+  [
+   "winter_morning_rain",
+   536,
+   {
+    "mean": 182.1,
+    "sd": 33.8,
+    "peak": 228
+   }
+  ],
+  [
+   "winter_morning_snow",
+   536,
+   {
+    "mean": 194.7,
+    "sd": 19.2,
+    "peak": 221
+   }
+  ],
+  [
+   "winter_noon_clear",
+   763,
+   {
+    "mean": 124.2,
+    "sd": 59,
+    "peak": 246
+   }
+  ],
+  [
+   "winter_noon_partly",
+   763,
+   {
+    "mean": 143.7,
+    "sd": 52.3,
+    "peak": 240
+   }
+  ],
+  [
+   "winter_noon_cloudy",
+   763,
+   {
+    "mean": 182,
+    "sd": 27.5,
+    "peak": 214
+   }
+  ],
+  [
+   "winter_noon_fog",
+   763,
+   {
+    "mean": 178.4,
+    "sd": 37.1,
+    "peak": 226
+   }
+  ],
+  [
+   "winter_noon_rain",
+   763,
+   {
+    "mean": 178.7,
+    "sd": 34.3,
+    "peak": 219
+   }
+  ],
+  [
+   "winter_noon_snow",
+   763,
+   {
+    "mean": 193.2,
+    "sd": 19.3,
+    "peak": 224
+   }
+  ],
+  [
+   "winter_afternoon_clear",
+   947,
+   {
+    "mean": 134.2,
+    "sd": 67.9,
+    "peak": 234
+   }
+  ],
+  [
+   "winter_afternoon_partly",
+   947,
+   {
+    "mean": 159.5,
+    "sd": 54.5,
+    "peak": 229
+   }
+  ],
+  [
+   "winter_afternoon_cloudy",
+   947,
+   {
+    "mean": 191,
+    "sd": 27.8,
+    "peak": 221
+   }
+  ],
+  [
+   "winter_afternoon_fog",
+   947,
+   {
+    "mean": 183.2,
+    "sd": 35.9,
+    "peak": 217
+   }
+  ],
+  [
+   "winter_afternoon_rain",
+   947,
+   {
+    "mean": 182.2,
+    "sd": 34.4,
+    "peak": 220
+   }
+  ],
+  [
+   "winter_afternoon_snow",
+   947,
+   {
+    "mean": 196.2,
+    "sd": 19.5,
+    "peak": 222
+   }
+  ],
+  [
+   "winter_dusk_clear",
+   1042,
+   {
+    "mean": 99.4,
+    "sd": 61.9,
+    "peak": 208
+   }
+  ],
+  [
+   "winter_dusk_partly",
+   1042,
+   {
+    "mean": 126.3,
+    "sd": 54.3,
+    "peak": 202
+   }
+  ],
+  [
+   "winter_dusk_cloudy",
+   1042,
+   {
+    "mean": 168.7,
+    "sd": 29.9,
+    "peak": 204
+   }
+  ],
+  [
+   "winter_dusk_fog",
+   1042,
+   {
+    "mean": 167.8,
+    "sd": 38,
+    "peak": 206
+   }
+  ],
+  [
+   "winter_dusk_rain",
+   1042,
+   {
+    "mean": 167.8,
+    "sd": 36.3,
+    "peak": 214
+   }
+  ],
+  [
+   "winter_dusk_snow",
+   1042,
+   {
+    "mean": 180.6,
+    "sd": 20.2,
+    "peak": 215
+   }
+  ],
+  [
+   "winter_night_clear",
+   1260,
+   {
+    "mean": 44.6,
+    "sd": 30.9,
+    "peak": 206
+   }
+  ],
+  [
+   "winter_night_partly",
+   1260,
+   {
+    "mean": 43.9,
+    "sd": 25.5,
+    "peak": 201
+   }
+  ],
+  [
+   "winter_night_cloudy",
+   1260,
+   {
+    "mean": 45.7,
+    "sd": 16.6,
+    "peak": 193
+   }
+  ],
+  [
+   "winter_night_fog",
+   1260,
+   {
+    "mean": 34.4,
+    "sd": 16.2,
+    "peak": 178
+   }
+  ],
+  [
+   "winter_night_rain",
+   1260,
+   {
+    "mean": 29.3,
+    "sd": 23.4,
+    "peak": 193
+   }
+  ],
+  [
+   "winter_night_snow",
+   1260,
+   {
+    "mean": 55.7,
+    "sd": 30.8,
+    "peak": 195
+   }
+  ]
+ ],
+ "minutes": [
+  [
+   0,
+   {
+    "mean": 45.5,
+    "sd": 30.4,
+    "peak": 206
+   }
+  ],
+  [
+   1,
+   {
+    "mean": 45.5,
+    "sd": 30.4,
+    "peak": 206
+   }
+  ],
+  [
+   296,
+   {
+    "mean": 47,
+    "sd": 32.5,
+    "peak": 207
+   }
+  ],
+  [
+   333,
+   {
+    "mean": 46.7,
+    "sd": 32.9,
+    "peak": 208
+   }
+  ],
+  [
+   435,
+   {
+    "mean": 67.9,
+    "sd": 47.3,
+    "peak": 209
+   }
+  ],
+  [
+   672,
+   {
+    "mean": 125,
+    "sd": 59.5,
+    "peak": 244
+   }
+  ],
+  [
+   760,
+   {
+    "mean": 124.1,
+    "sd": 59,
+    "peak": 246
+   }
+  ],
+  [
+   1094,
+   {
+    "mean": 49.2,
+    "sd": 38,
+    "peak": 236
+   }
+  ],
+  [
+   1136,
+   {
+    "mean": 44.4,
+    "sd": 33.4,
+    "peak": 206
+   }
+  ],
+  [
+   1158,
+   {
+    "mean": 44.5,
+    "sd": 33,
+    "peak": 206
+   }
+  ],
+  [
+   1439,
+   {
+    "mean": 45.5,
+    "sd": 30.4,
+    "peak": 206
+   }
+  ]
+ ],
+ "stops": [
+  [
+   "南校门",
+   {
+    "mean": 100.5,
+    "sd": 44.3,
+    "peak": 245
+   }
+  ],
+  [
+   "校门内侧",
+   {
+    "mean": 114.4,
+    "sd": 43.8,
+    "peak": 245
+   }
+  ],
+  [
+   "雕塑广场",
+   {
+    "mean": 141.5,
+    "sd": 52.9,
+    "peak": 245
+   }
+  ],
+  [
+   "弧形楼前",
+   {
+    "mean": 121.3,
+    "sd": 41.6,
+    "peak": 245
+   }
+  ],
+  [
+   "尖顶楼",
+   {
+    "mean": 124.8,
+    "sd": 44,
+    "peak": 245
+   }
+  ],
+  [
+   "南区教学广场",
+   {
+    "mean": 128.9,
+    "sd": 43.9,
+    "peak": 245
+   }
+  ],
+  [
+   "科技楼",
+   {
+    "mean": 120.8,
+    "sd": 44.2,
+    "peak": 244
+   }
+  ],
+  [
+   "西侧教学楼",
+   {
+    "mean": 123.1,
+    "sd": 44.9,
+    "peak": 246
+   }
+  ],
+  [
+   "东侧教学楼",
+   {
+    "mean": 114.8,
+    "sd": 52.1,
+    "peak": 244
+   }
+  ],
+  [
+   "南区食堂",
+   {
+    "mean": 111.1,
+    "sd": 57.7,
+    "peak": 245
+   }
+  ],
+  [
+   "园中水池",
+   {
+    "mean": 133.4,
+    "sd": 59.5,
+    "peak": 248
+   }
+  ],
+  [
+   "南区生活区",
+   {
+    "mean": 113.6,
+    "sd": 46.8,
+    "peak": 248
+   }
+  ],
+  [
+   "原体育馆",
+   {
+    "mean": 113.2,
+    "sd": 48.2,
+    "peak": 244
+   }
+  ],
+  [
+   "林荫坡道",
+   {
+    "mean": 90,
+    "sd": 48.1,
+    "peak": 245
+   }
+  ],
+  [
+   "林中红顶",
+   {
+    "mean": 134,
+    "sd": 59.6,
+    "peak": 248
+   }
+  ],
+  [
+   "蓝色跑道",
+   {
+    "mean": 109,
+    "sd": 33.6,
+    "peak": 242
+   }
+  ],
+  [
+   "足球场中圈",
+   {
+    "mean": 115.3,
+    "sd": 35,
+    "peak": 245
+   }
+  ],
+  [
+   "看台正面",
+   {
+    "mean": 110.1,
+    "sd": 36.5,
+    "peak": 245
+   }
+  ],
+  [
+   "看台侧阶梯",
+   {
+    "mean": 117.9,
+    "sd": 45.1,
+    "peak": 231
+   }
+  ],
+  [
+   "看台上层",
+   {
+    "mean": 148.1,
+    "sd": 55.2,
+    "peak": 248
+   }
+  ],
+  [
+   "体育中心",
+   {
+    "mean": 126.3,
+    "sd": 53.1,
+    "peak": 243
+   }
+  ],
+  [
+   "屋顶篮球场",
+   {
+    "mean": 120.9,
+    "sd": 33.2,
+    "peak": 245
+   }
+  ],
+  [
+   "屋顶小球场",
+   {
+    "mean": 122.8,
+    "sd": 43.8,
+    "peak": 248
+   }
+  ],
+  [
+   "楼间网球场",
+   {
+    "mean": 93.3,
+    "sd": 34.8,
+    "peak": 235
+   }
+  ],
+  [
+   "北区食堂",
+   {
+    "mean": 129.6,
+    "sd": 45.7,
+    "peak": 245
+   }
+  ],
+  [
+   "北区教学广场",
+   {
+    "mean": 114.6,
+    "sd": 38.5,
+    "peak": 245
+   }
+  ],
+  [
+   "北区教学楼",
+   {
+    "mean": 116.7,
+    "sd": 37.3,
+    "peak": 244
+   }
+  ],
+  [
+   "北区连廊",
+   {
+    "mean": 105.9,
+    "sd": 45,
+    "peak": 245
+   }
+  ],
+  [
+   "北校门",
+   {
+    "mean": 112.3,
+    "sd": 49.5,
+    "peak": 248
+   }
+  ],
+  [
+   "圆窗花廊",
+   {
+    "mean": 142.5,
+    "sd": 49.7,
+    "peak": 225
+   }
+  ],
+  [
+   "林下小亭",
+   {
+    "mean": 107.6,
+    "sd": 58.7,
+    "peak": 248
+   }
+  ],
+  [
+   "习善楼",
+   {
+    "mean": 119.4,
+    "sd": 42.5,
+    "peak": 240
+   }
+  ],
+  [
+   "体育馆大台阶",
+   {
+    "mean": 119.5,
+    "sd": 50.6,
+    "peak": 248
+   }
+  ],
+  [
+   "源苑题石",
+   {
+    "mean": 93,
+    "sd": 47,
+    "peak": 245
+   }
+  ],
+  [
+   "智苑题石",
+   {
+    "mean": 131,
+    "sd": 56.1,
+    "peak": 229
+   }
+  ],
+  [
+   "梦苑题石",
+   {
+    "mean": 108.4,
+    "sd": 45,
+    "peak": 222
+   }
+  ],
+  [
+   "文华楼",
+   {
+    "mean": 109.4,
+    "sd": 47.1,
+    "peak": 239
+   }
+  ],
+  [
+   "习德楼台阶",
+   {
+    "mean": 128.2,
+    "sd": 62.9,
+    "peak": 227
+   }
+  ],
+  [
+   "教学内院",
+   {
+    "mean": 127.1,
+    "sd": 41.6,
+    "peak": 217
+   }
+  ],
+  [
+   "北区六角亭",
+   {
+    "mean": 104.6,
+    "sd": 48.8,
+    "peak": 246
+   }
+  ],
+  [
+   "生活区高台",
+   {
+    "mean": 94,
+    "sd": 44.1,
+    "peak": 240
+   }
+  ],
+  [
+   "高三部鱼池",
+   {
+    "mean": 114,
+    "sd": 54.7,
+    "peak": 242
+   }
+  ],
+  [
+   "鱼池旁银杏园",
+   {
+    "mean": 90.1,
+    "sd": 58.4,
+    "peak": 226
+   }
+  ],
+  [
+   "智苑环形仪器",
+   {
+    "mean": 115.2,
+    "sd": 55,
+    "peak": 224
+   }
+  ],
+  [
+   "智苑日晷",
+   {
+    "mean": 108.2,
+    "sd": 54.9,
+    "peak": 213
+   }
+  ],
+  [
+   "池畔题石",
+   {
+    "mean": 147.1,
+    "sd": 36.6,
+    "peak": 225
+   }
+  ],
+  [
+   "鱼池花阶",
+   {
+    "mean": 100.4,
+    "sd": 55.5,
+    "peak": 226
+   }
+  ],
+  [
+   "天道酬勤石",
+   {
+    "mean": 120.7,
+    "sd": 42.7,
+    "peak": 231
+   }
+  ],
+  [
+   "坡下转弯处",
+   {
+    "mean": 91.5,
+    "sd": 47.8,
+    "peak": 232
+   }
+  ],
+  [
+   "北门门卫室",
+   {
+    "mean": 111.3,
+    "sd": 51.6,
+    "peak": 243
+   }
+  ],
+  [
+   "北门立石",
+   {
+    "mean": 118.8,
+    "sd": 67.6,
+    "peak": 229
+   }
+  ],
+  [
+   "北门长下坡",
+   {
+    "mean": 95.1,
+    "sd": 55.6,
+    "peak": 247
+   }
+  ],
+  [
+   "林间望高三楼",
+   {
+    "mean": 90.5,
+    "sd": 46,
+    "peak": 248
+   }
+  ],
+  [
+   "北门外下坡",
+   {
+    "mean": 121.8,
+    "sd": 46.7,
+    "peak": 247
+   }
+  ],
+  [
+   "高三部侧入口",
+   {
+    "mean": 144.8,
+    "sd": 55.5,
+    "peak": 232
+   }
+  ],
+  [
+   "高三部球场入口",
+   {
+    "mean": 141.9,
+    "sd": 52.3,
+    "peak": 237
+   }
+  ],
+  [
+   "高三部正入口",
+   {
+    "mean": 131.7,
+    "sd": 43.5,
+    "peak": 245
+   }
+  ],
+  [
+   "秋实园餐厅",
+   {
+    "mean": 97.7,
+    "sd": 43.9,
+    "peak": 240
+   }
+  ],
+  [
+   "秋实园楼梯",
+   {
+    "mean": 101.7,
+    "sd": 46.1,
+    "peak": 229
+   }
+  ],
+  [
+   "楼上小卖部",
+   {
+    "mean": 79.2,
+    "sd": 47,
+    "peak": 227
+   }
+  ],
+  [
+   "体育馆玻璃连廊",
+   {
+    "mean": 93.6,
+    "sd": 52.8,
+    "peak": 225
+   }
+  ],
+  [
+   "连廊下行",
+   {
+    "mean": 72.8,
+    "sd": 53.3,
+    "peak": 226
+   }
+  ],
+  [
+   "乒乓球馆",
+   {
+    "mean": 85.1,
+    "sd": 53.7,
+    "peak": 228
+   }
+  ],
+  [
+   "乒乓球台",
+   {
+    "mean": 67.5,
+    "sd": 27.6,
+    "peak": 153
+   }
+  ],
+  [
+   "体育馆侧道",
+   {
+    "mean": 100,
+    "sd": 54.4,
+    "peak": 242
+   }
+  ],
+  [
+   "高一楼后花园",
+   {
+    "mean": 98.5,
+    "sd": 57.3,
+    "peak": 218
+   }
+  ],
+  [
+   "智苑小鱼塘",
+   {
+    "mean": 91.1,
+    "sd": 53,
+    "peak": 244
+   }
+  ],
+  [
+   "智苑推拉门",
+   {
+    "mean": 103.4,
+    "sd": 58,
+    "peak": 247
+   }
+  ],
+  [
+   "旧楼公告栏",
+   {
+    "mean": 120,
+    "sd": 55.3,
+    "peak": 248
+   }
+  ],
+  [
+   "坡下旧楼",
+   {
+    "mean": 113.7,
+    "sd": 43.9,
+    "peak": 226
+   }
+  ],
+  [
+   "楼间小花园",
+   {
+    "mean": 124.2,
+    "sd": 43,
+    "peak": 232
+   }
+  ],
+  [
+   "体育馆山侧",
+   {
+    "mean": 68.6,
+    "sd": 41.1,
+    "peak": 224
+   }
+  ],
+  [
+   "生活区小卖部",
+   {
+    "mean": 104.2,
+    "sd": 44.8,
+    "peak": 232
+   }
+  ],
+  [
+   "春华园侧梯",
+   {
+    "mean": 109.5,
+    "sd": 50.9,
+    "peak": 248
+   }
+  ],
+  [
+   "春华园楼上出口",
+   {
+    "mean": 102.8,
+    "sd": 51.5,
+    "peak": 244
+   }
+  ],
+  [
+   "体育中心停车场",
+   {
+    "mean": 128.7,
+    "sd": 53.5,
+    "peak": 237
+   }
+  ],
+  [
+   "跑道边台阶",
+   {
+    "mean": 130.7,
+    "sd": 45.3,
+    "peak": 236
+   }
+  ]
+ ],
+ "tour": [
+  [
+   "南校门",
+   0,
+   {
+    "mean": 93.8,
+    "sd": 44.3,
+    "peak": 245
+   }
+  ],
+  [
+   "南校门",
+   0.5,
+   {
+    "mean": 98.2,
+    "sd": 44.6,
+    "peak": 245
+   }
+  ],
+  [
+   "南校门",
+   0.995,
+   {
+    "mean": 99.8,
+    "sd": 43.4,
+    "peak": 245
+   }
+  ],
+  [
+   "雕塑广场",
+   0,
+   {
+    "mean": 150.9,
+    "sd": 51.5,
+    "peak": 237
+   }
+  ],
+  [
+   "雕塑广场",
+   0.5,
+   {
+    "mean": 147.8,
+    "sd": 43,
+    "peak": 231
+   }
+  ],
+  [
+   "雕塑广场",
+   0.995,
+   {
+    "mean": 142.5,
+    "sd": 52,
+    "peak": 244
+   }
+  ],
+  [
+   "教学广场",
+   0,
+   {
+    "mean": 126.5,
+    "sd": 41.7,
+    "peak": 245
+   }
+  ],
+  [
+   "教学广场",
+   0.5,
+   {
+    "mean": 125.6,
+    "sd": 42.7,
+    "peak": 245
+   }
+  ],
+  [
+   "教学广场",
+   0.995,
+   {
+    "mean": 128.3,
+    "sd": 48.3,
+    "peak": 246
+   }
+  ],
+  [
+   "尖顶与圆顶",
+   0,
+   {
+    "mean": 128.1,
+    "sd": 44.2,
+    "peak": 235
+   }
+  ],
+  [
+   "尖顶与圆顶",
+   0.5,
+   {
+    "mean": 128.4,
+    "sd": 42.9,
+    "peak": 236
+   }
+  ],
+  [
+   "尖顶与圆顶",
+   0.995,
+   {
+    "mean": 131.4,
+    "sd": 43.2,
+    "peak": 236
+   }
+  ],
+  [
+   "山间体育馆",
+   0,
+   {
+    "mean": 120.7,
+    "sd": 45.6,
+    "peak": 245
+   }
+  ],
+  [
+   "山间体育馆",
+   0.5,
+   {
+    "mean": 118.3,
+    "sd": 46.7,
+    "peak": 239
+   }
+  ],
+  [
+   "山间体育馆",
+   0.995,
+   {
+    "mean": 114.6,
+    "sd": 47.7,
+    "peak": 244
+   }
+  ],
+  [
+   "穿过林荫坡道",
+   0,
+   {
+    "mean": 85,
+    "sd": 47.8,
+    "peak": 244
+   }
+  ],
+  [
+   "穿过林荫坡道",
+   0.5,
+   {
+    "mean": 86.1,
+    "sd": 49.9,
+    "peak": 245
+   }
+  ],
+  [
+   "穿过林荫坡道",
+   0.995,
+   {
+    "mean": 96,
+    "sd": 49.7,
+    "peak": 245
+   }
+  ],
+  [
+   "天道酬勤",
+   0,
+   {
+    "mean": 120.6,
+    "sd": 47.8,
+    "peak": 243
+   }
+  ],
+  [
+   "天道酬勤",
+   0.5,
+   {
+    "mean": 120.6,
+    "sd": 44.4,
+    "peak": 225
+   }
+  ],
+  [
+   "天道酬勤",
+   0.995,
+   {
+    "mean": 119.9,
+    "sd": 43.7,
+    "peak": 227
+   }
+  ],
+  [
+   "蓝色跑道",
+   0,
+   {
+    "mean": 110.7,
+    "sd": 34.5,
+    "peak": 240
+   }
+  ],
+  [
+   "蓝色跑道",
+   0.5,
+   {
+    "mean": 113.7,
+    "sd": 36.5,
+    "peak": 238
+   }
+  ],
+  [
+   "蓝色跑道",
+   0.995,
+   {
+    "mean": 114.3,
+    "sd": 36,
+    "peak": 244
+   }
+  ],
+  [
+   "彩色看台",
+   0,
+   {
+    "mean": 109.9,
+    "sd": 38.6,
+    "peak": 245
+   }
+  ],
+  [
+   "彩色看台",
+   0.5,
+   {
+    "mean": 109.5,
+    "sd": 40.1,
+    "peak": 245
+   }
+  ],
+  [
+   "彩色看台",
+   0.995,
+   {
+    "mean": 110.2,
+    "sd": 38.9,
+    "peak": 245
+   }
+  ],
+  [
+   "体育中心",
+   0,
+   {
+    "mean": 116.8,
+    "sd": 39.5,
+    "peak": 244
+   }
+  ],
+  [
+   "体育中心",
+   0.5,
+   {
+    "mean": 114.2,
+    "sd": 41.8,
+    "peak": 243
+   }
+  ],
+  [
+   "体育中心",
+   0.995,
+   {
+    "mean": 113.4,
+    "sd": 43.9,
+    "peak": 238
+   }
+  ],
+  [
+   "屋顶球场",
+   0,
+   {
+    "mean": 123.4,
+    "sd": 43.3,
+    "peak": 241
+   }
+  ],
+  [
+   "屋顶球场",
+   0.5,
+   {
+    "mean": 121.4,
+    "sd": 42.8,
+    "peak": 242
+   }
+  ],
+  [
+   "屋顶球场",
+   0.995,
+   {
+    "mean": 123.3,
+    "sd": 40.5,
+    "peak": 245
+   }
+  ],
+  [
+   "北区教学广场",
+   0,
+   {
+    "mean": 123.5,
+    "sd": 35.3,
+    "peak": 242
+   }
+  ],
+  [
+   "北区教学广场",
+   0.5,
+   {
+    "mean": 125,
+    "sd": 38,
+    "peak": 245
+   }
+  ],
+  [
+   "北区教学广场",
+   0.995,
+   {
+    "mean": 124.5,
+    "sd": 38.1,
+    "peak": 245
+   }
+  ],
+  [
+   "高三部鱼池",
+   0,
+   {
+    "mean": 110.4,
+    "sd": 50.4,
+    "peak": 223
+   }
+  ],
+  [
+   "高三部鱼池",
+   0.5,
+   {
+    "mean": 112.5,
+    "sd": 50.7,
+    "peak": 230
+   }
+  ],
+  [
+   "高三部鱼池",
+   0.995,
+   {
+    "mean": 113.3,
+    "sd": 53,
+    "peak": 224
+   }
+  ],
+  [
+   "题石与倒影",
+   0,
+   {
+    "mean": 148.6,
+    "sd": 34.6,
+    "peak": 224
+   }
+  ],
+  [
+   "题石与倒影",
+   0.5,
+   {
+    "mean": 149.3,
+    "sd": 34.5,
+    "peak": 223
+   }
+  ],
+  [
+   "题石与倒影",
+   0.995,
+   {
+    "mean": 150.7,
+    "sd": 33.5,
+    "peak": 224
+   }
+  ],
+  [
+   "运动区全景",
+   0,
+   {
+    "mean": 124.6,
+    "sd": 48.1,
+    "peak": 247
+   }
+  ],
+  [
+   "运动区全景",
+   0.5,
+   {
+    "mean": 126.1,
+    "sd": 46.8,
+    "peak": 250
+   }
+  ],
+  [
+   "运动区全景",
+   0.995,
+   {
+    "mean": 127.9,
+    "sd": 45.5,
+    "peak": 246
+   }
+  ],
+  [
+   "南北校区全景",
+   0,
+   {
+    "mean": 124.5,
+    "sd": 47.6,
+    "peak": 241
+   }
+  ],
+  [
+   "南北校区全景",
+   0.5,
+   {
+    "mean": 123.9,
+    "sd": 47.9,
+    "peak": 240
+   }
+  ],
+  [
+   "南北校区全景",
+   0.995,
+   {
+    "mean": 124.4,
+    "sd": 47.6,
+    "peak": 241
+   }
+  ],
+  [
+   "林下水景",
+   0,
+   {
+    "mean": 127,
+    "sd": 56.5,
+    "peak": 248
+   }
+  ],
+  [
+   "林下水景",
+   0.5,
+   {
+    "mean": 126.1,
+    "sd": 57.2,
+    "peak": 248
+   }
+  ],
+  [
+   "林下水景",
+   0.995,
+   {
+    "mean": 126.6,
+    "sd": 58.5,
+    "peak": 248
+   }
+  ]
+ ],
+ "frames": [
+  {
+   "path": "穿过教学广场",
+   "progress": 0.4,
+   "still": {
+    "changed": 0,
+    "max": 0,
+    "over27": 0,
+    "ratio": 0,
+    "avg": 0
+   },
+   "moving": {
+    "changed": 98273,
+    "max": 75,
+    "over27": 134,
+    "ratio": 0.02585,
+    "avg": 0.25
+   }
+  },
+  {
+   "path": "圆窗花廊",
+   "progress": 0.49,
+   "still": {
+    "changed": 0,
+    "max": 0,
+    "over27": 0,
+    "ratio": 0,
+    "avg": 0
+   },
+   "moving": {
+    "changed": 127141,
+    "max": 153,
+    "over27": 509,
+    "ratio": 0.09819,
+    "avg": 0.35601
+   }
+  },
+  {
+   "path": "穿行林荫坡道",
+   "progress": 0.2,
+   "still": {
+    "changed": 0,
+    "max": 0,
+    "over27": 0,
+    "ratio": 0,
+    "avg": 0
+   },
+   "moving": {
+    "changed": 122910,
+    "max": 148,
+    "over27": 345,
+    "ratio": 0.06655,
+    "avg": 0.32349
+   }
+  },
+  {
+   "path": "穿行林荫坡道",
+   "progress": 0.41,
+   "still": {
+    "changed": 0,
+    "max": 0,
+    "over27": 0,
+    "ratio": 0,
+    "avg": 0
+   },
+   "moving": {
+    "changed": 153921,
+    "max": 147,
+    "over27": 635,
+    "ratio": 0.12249,
+    "avg": 0.47725
+   }
+  },
+  {
+   "path": "穿行林荫坡道",
+   "progress": 0.467,
+   "still": {
+    "changed": 0,
+    "max": 0,
+    "over27": 0,
+    "ratio": 0,
+    "avg": 0
+   },
+   "moving": {
+    "changed": 167198,
+    "max": 192,
+    "over27": 633,
+    "ratio": 0.12211,
+    "avg": 0.52803
+   }
+  },
+  {
+   "path": "穿行林荫坡道",
+   "progress": 0.52,
+   "still": {
+    "changed": 0,
+    "max": 0,
+    "over27": 0,
+    "ratio": 0,
+    "avg": 0
+   },
+   "moving": {
+    "changed": 176105,
+    "max": 132,
+    "over27": 307,
+    "ratio": 0.05922,
+    "avg": 0.50981
+   }
+  },
+  {
+   "path": "穿行林荫坡道",
+   "progress": 0.62,
+   "still": {
+    "changed": 0,
+    "max": 0,
+    "over27": 0,
+    "ratio": 0,
+    "avg": 0
+   },
+   "moving": {
+    "changed": 188540,
+    "max": 198,
+    "over27": 317,
+    "ratio": 0.06115,
+    "avg": 0.5187
+   }
+  },
+  {
+   "path": "穿行林荫坡道",
+   "progress": 0.95,
+   "still": {
+    "changed": 0,
+    "max": 0,
+    "over27": 0,
+    "ratio": 0,
+    "avg": 0
+   },
+   "moving": {
+    "changed": 114051,
+    "max": 110,
+    "over27": 301,
+    "ratio": 0.05806,
+    "avg": 0.35196
+   }
+  },
+  {
+   "path": "原体育馆上行",
+   "progress": 0.27,
+   "still": {
+    "changed": 0,
+    "max": 0,
+    "over27": 0,
+    "ratio": 0,
+    "avg": 0
+   },
+   "moving": {
+    "changed": 278072,
+    "max": 168,
+    "over27": 1322,
+    "ratio": 0.25502,
+    "avg": 0.90984
+   }
+  },
+  {
+   "path": "原体育馆上行",
+   "progress": 0.51,
+   "still": {
+    "changed": 0,
+    "max": 0,
+    "over27": 0,
+    "ratio": 0,
+    "avg": 0
+   },
+   "moving": {
+    "changed": 326264,
+    "max": 192,
+    "over27": 5401,
+    "ratio": 1.04186,
+    "avg": 2.09649
+   }
+  },
+  {
+   "path": "原体育馆上行",
+   "progress": 0.82,
+   "still": {
+    "changed": 0,
+    "max": 0,
+    "over27": 0,
+    "ratio": 0,
+    "avg": 0
+   },
+   "moving": {
+    "changed": 80165,
+    "max": 116,
+    "over27": 478,
+    "ratio": 0.09221,
+    "avg": 0.2404
+   }
+  },
+  {
+   "path": "场边至屋顶球场",
+   "progress": 0.22,
+   "still": {
+    "changed": 0,
+    "max": 0,
+    "over27": 0,
+    "ratio": 0,
+    "avg": 0
+   },
+   "moving": {
+    "changed": 81500,
+    "max": 182,
+    "over27": 178,
+    "ratio": 0.03434,
+    "avg": 0.23646
+   }
+  },
+  {
+   "path": "场边至屋顶球场",
+   "progress": 0.49,
+   "still": {
+    "changed": 0,
+    "max": 0,
+    "over27": 0,
+    "ratio": 0,
+    "avg": 0
+   },
+   "moving": {
+    "changed": 87447,
+    "max": 134,
+    "over27": 196,
+    "ratio": 0.03781,
+    "avg": 0.21608
+   }
+  },
+  {
+   "path": "场边至屋顶球场",
+   "progress": 0.68,
+   "still": {
+    "changed": 0,
+    "max": 0,
+    "over27": 0,
+    "ratio": 0,
+    "avg": 0
+   },
+   "moving": {
+    "changed": 76705,
+    "max": 153,
+    "over27": 197,
+    "ratio": 0.038,
+    "avg": 0.19851
+   }
+  },
+  {
+   "path": "登上彩色看台",
+   "progress": 0.6,
+   "still": {
+    "changed": 0,
+    "max": 0,
+    "over27": 0,
+    "ratio": 0,
+    "avg": 0
+   },
+   "moving": {
+    "changed": 59698,
+    "max": 141,
+    "over27": 205,
+    "ratio": 0.03954,
+    "avg": 0.15527
+   }
+  },
+  {
+   "path": "运动场至北区",
+   "progress": 0.53,
+   "still": {
+    "changed": 0,
+    "max": 0,
+    "over27": 0,
+    "ratio": 0,
+    "avg": 0
+   },
+   "moving": {
+    "changed": 174848,
+    "max": 131,
+    "over27": 807,
+    "ratio": 0.15567,
+    "avg": 0.58842
+   }
+  },
+  {
+   "path": "北门进校下坡",
+   "progress": 0.13,
+   "still": {
+    "changed": 0,
+    "max": 0,
+    "over27": 0,
+    "ratio": 0,
+    "avg": 0
+   },
+   "moving": {
+    "changed": 143083,
+    "max": 185,
+    "over27": 568,
+    "ratio": 0.10957,
+    "avg": 0.45696
+   }
+  },
+  {
+   "path": "北门进校下坡",
+   "progress": 0.71,
+   "still": {
+    "changed": 0,
+    "max": 0,
+    "over27": 0,
+    "ratio": 0,
+    "avg": 0
+   },
+   "moving": {
+    "changed": 129209,
+    "max": 130,
+    "over27": 224,
+    "ratio": 0.04321,
+    "avg": 0.34121
+   }
+  },
+  {
+   "path": "沿高三鱼池散步",
+   "progress": 0.121,
+   "still": {
+    "changed": 0,
+    "max": 0,
+    "over27": 0,
+    "ratio": 0,
+    "avg": 0
+   },
+   "moving": {
+    "changed": 139958,
+    "max": 214,
+    "over27": 545,
+    "ratio": 0.10513,
+    "avg": 0.4396
+   }
+  },
+  {
+   "path": "沿高三鱼池散步",
+   "progress": 0.469,
+   "still": {
+    "changed": 0,
+    "max": 0,
+    "over27": 0,
+    "ratio": 0,
+    "avg": 0
+   },
+   "moving": {
+    "changed": 176810,
+    "max": 129,
+    "over27": 598,
+    "ratio": 0.11535,
+    "avg": 0.56094
+   }
+  },
+  {
+   "path": "沿高三鱼池散步",
+   "progress": 0.745,
+   "still": {
+    "changed": 0,
+    "max": 0,
+    "over27": 0,
+    "ratio": 0,
+    "avg": 0
+   },
+   "moving": {
+    "changed": 142343,
+    "max": 177,
+    "over27": 465,
+    "ratio": 0.0897,
+    "avg": 0.43333
+   }
+  },
+  {
+   "path": "沿高三鱼池散步",
+   "progress": 0.922,
+   "still": {
+    "changed": 0,
+    "max": 0,
+    "over27": 0,
+    "ratio": 0,
+    "avg": 0
+   },
+   "moving": {
+    "changed": 0,
+    "max": 0,
+    "over27": 0,
+    "ratio": 0,
+    "avg": 0
+   }
+  }
+ ],
+ "screen": [
+  960,
+  540
+ ],
+ "steps": {
+  "residence": {
+   "count": 260,
+   "steps": 28,
+   "worst": 0.177,
+   "fails": []
+  },
+  "archway": {
+   "count": 370,
+   "steps": 12,
+   "worst": 0.136,
+   "fails": []
+  },
+  "pitchGym": {
+   "count": 647,
+   "steps": 40,
+   "worst": 0.172,
+   "fails": []
+  },
+  "oldGym": {
+   "count": 777,
+   "steps": 75,
+   "worst": 0.18,
+   "fails": []
+  },
+  "oldGymLeft": {
+   "count": 785,
+   "steps": 75,
+   "worst": 0.18,
+   "fails": []
+  },
+  "gallery": {
+   "count": 1086,
+   "steps": 58,
+   "worst": 0.18,
+   "fails": []
+  },
+  "seats": {
+   "count": 678,
+   "steps": 35,
+   "worst": 0.27,
+   "fails": []
+  },
+  "front": {
+   "count": 217,
+   "steps": 18,
+   "worst": 0.18,
+   "fails": []
+  },
+  "gate": {
+   "count": 546,
+   "steps": 0,
+   "worst": 0.009,
+   "fails": []
+  },
+  "slope": {
+   "count": 2577,
+   "steps": 0,
+   "worst": 0.013,
+   "fails": []
+  },
+  "approach": {
+   "count": 3574,
+   "steps": 0,
+   "worst": 0.01,
+   "fails": []
+  },
+  "upper": {
+   "count": 4185,
+   "steps": 0,
+   "worst": 0.014,
+   "fails": []
+  },
+  "exit": {
+   "count": 3174,
+   "steps": 0,
+   "worst": 0.014,
+   "fails": []
+  },
+  "woodland": {
+   "count": 503,
+   "steps": 0,
+   "worst": 0.019,
+   "fails": []
+  },
+  "sideEntrance": {
+   "count": 1393,
+   "steps": 0,
+   "worst": 0.012,
+   "fails": []
+  },
+  "court": {
+   "count": 487,
+   "steps": 0,
+   "worst": 0,
+   "fails": []
+  },
+  "autumn": {
+   "count": 340,
+   "steps": 26,
+   "worst": 0.165,
+   "fails": []
+  },
+  "glass": {
+   "count": 1470,
+   "steps": 80,
+   "worst": 0.173,
+   "fails": []
+  },
+  "pingPong": {
+   "count": 448,
+   "steps": 0,
+   "worst": 0.076,
+   "fails": []
+  },
+  "path": {
+   "count": 1537,
+   "steps": 45,
+   "worst": 0.18,
+   "fails": []
+  },
+  "sliding": {
+   "count": 330,
+   "steps": 0,
+   "worst": 0,
+   "fails": []
+  },
+  "wisdom": {
+   "count": 269,
+   "steps": 0,
+   "worst": 0,
+   "fails": []
+  },
+  "flowers": {
+   "count": 689,
+   "steps": 0,
+   "worst": 0,
+   "fails": []
+  },
+  "shelter": {
+   "count": 491,
+   "steps": 0,
+   "worst": 0,
+   "fails": []
+  },
+  "spring": {
+   "count": 612,
+   "steps": 52,
+   "worst": 0.174,
+   "fails": []
+  },
+  "lot": {
+   "count": 596,
+   "steps": 0,
+   "worst": 0.01,
+   "fails": []
+  },
+  "terrace": {
+   "count": 549,
+   "steps": 24,
+   "worst": 0.179,
+   "fails": []
+  },
+  "deckToField": {
+   "count": 177,
+   "steps": 24,
+   "worst": 0.179,
+   "fails": []
+  },
+  "canopyCrossing": {
+   "count": 244,
+   "steps": 0,
+   "worst": 0,
+   "fails": []
+  },
+  "roof": {
+   "count": 361,
+   "steps": 0,
+   "worst": 0,
+   "fails": []
+  },
+  "square": {
+   "count": 826,
+   "steps": 0,
+   "worst": 0,
+   "fails": []
+  }
+ }
+}

@@ -1,0 +1,10 @@
+popUpCanopy = sheet([
+ [ (i*0.18,j*0.148,
+   3.376 - 0.793*(0.5*(abs(i)/12+abs(j)/10+abs(abs(i)/12-abs(j)/10)))
+   - 0.089*sin(pi*(0.5*(abs(i)/12+abs(j)/10+abs(abs(i)/12-abs(j)/10))))
+   + 0.012*sin(1.791*i+0.73*j)*cos(0.42*i-1.17*j)
+   - 0.057*(abs(j)/10)*cos(pi*i/24)
+   - 0.046*(abs(i)/12)*cos(pi*j/20)) for i in range(-12,13)]
+ for j in range(-10,11)],t=0.016)
+ | mat("woven blue fabric",color=(0.064,0.261,0.411),roughness=0.863)
+ | smooth(angle=28)
