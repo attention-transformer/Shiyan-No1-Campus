@@ -1,8 +1,8 @@
 # 十堰一中 · 四季漫游
 
-从北校门进来，过了立石，沿右侧车道下坡。左手边的树隙里，高三教学楼一层层露出来。你可以沿着熟悉的路走回教室楼下，也可以飞到运动场上空，看一场十堰的日落。
+**[在线漫游 · 无需下载](https://attention-transformer.github.io/Shiyan-No1-Campus/)**　·　[从北校门出发](https://attention-transformer.github.io/Shiyan-No1-Campus/#place=28)　·　[直达智苑鱼塘](https://attention-transformer.github.io/Shiyan-No1-Campus/#place=66)　·　[在线对照 23 处改动](https://attention-transformer.github.io/Shiyan-No1-Campus/compare/)
 
-**[下载单文件，直接漫游](<https://github.com/attention-transformer/Shiyan-No1-Campus/releases/download/v3.1.0/Shiyan-No1-Campus-v3.1.0.html>)**　·　**[下载完整离线包](<https://github.com/attention-transformer/Shiyan-No1-Campus/releases/download/v3.1.0/Shiyan-No1-Campus-v3.1.0-offline.zip>)**　·　[查看 23 处修改前后对照](docs/changes.md)　·　[版本与校验文件](https://github.com/attention-transformer/Shiyan-No1-Campus/releases/tag/v3.1.0)
+从北校门进来，过了立石，沿右侧车道下坡。左手边的树隙里，高三教学楼一层层露出来。你可以沿着熟悉的路走回教室楼下，也可以飞到运动场上空，看一场十堰的日落。
 
 ![十堰一中三维校园全景。近处是蓝色跑道和运动场，左侧是屋顶球场和教学楼，北门坡道藏在树林里。](assets/overview.webp)
 
@@ -10,12 +10,15 @@
 
 ## 第一次来，怎么走
 
-| 想怎么体验 | 下载与打开 |
+| 想怎么体验 | 打开方式 |
 | --- | --- |
-| 马上走一圈 | 下载 [单文件 HTML](https://github.com/attention-transformer/Shiyan-No1-Campus/releases/download/v3.1.0/Shiyan-No1-Campus-v3.1.0.html)（约 11.9 MB），用支持 WebGL 2 的桌面版 Chrome 或 Edge 打开。无需安装，下载后可断网使用。 |
+| 在线逛校园 | [打开网页版](https://attention-transformer.github.io/Shiyan-No1-Campus/)，浏览器会自动加载场景，无需登录。想直接看长下坡，点[北门进校导览](https://attention-transformer.github.io/Shiyan-No1-Campus/#walk=9)。 |
+| 离线自由漫游 | 下载 [单文件 HTML](https://github.com/attention-transformer/Shiyan-No1-Campus/releases/download/v3.1.0/Shiyan-No1-Campus-v3.1.0.html)（约 11.9 MB），用支持 WebGL 2 的桌面版 Chrome 或 Edge 打开。下载后可断网使用。 |
 | 带去宣讲，或核对改动 | 解压 [完整离线包](https://github.com/attention-transformer/Shiyan-No1-Campus/releases/download/v3.1.0/Shiyan-No1-Campus-v3.1.0-offline.zip)（约 70.1 MB），双击 **十堰一中·四季漫游 3.1.html**。同目录的 **十堰一中·逐项对照.html** 可拖动分隔线比较两版，再跳进对应位置。请保留两个网页的文件名和相对位置。 |
 
-首页点「北校门」，按 `V` 进入第一人称。点击画面后光标隐藏，移动鼠标即可转头，按 `W A S D` 行走。按 `Esc` 释放鼠标。如果浏览器没有锁定光标，可以按住鼠标拖动或用方向键环视。
+首页点「北校门」即可进入第一人称。在全景中也可以按 `V` 切换。点击画面后光标隐藏，移动鼠标即可转头，按 `W A S D` 行走。按 `Esc` 释放鼠标。如果浏览器没有锁定光标，可以按住鼠标拖动或用方向键环视。
+
+[离线版本与校验文件](https://github.com/attention-transformer/Shiyan-No1-Campus/releases/tag/v3.1.0)　·　[修改前后对照图册](docs/changes.md)
 
 ## 从北门到智苑
 

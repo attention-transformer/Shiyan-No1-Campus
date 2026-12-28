@@ -1,12 +1,12 @@
 # 从北校门到智苑 · 23 处改动
 
-[返回项目首页](../README.md)　·　[下载可交互的逐项对照页和漫游网页](https://github.com/attention-transformer/Shiyan-No1-Campus/releases/download/v3.1.0/Shiyan-No1-Campus-v3.1.0-offline.zip)　·　[资料来源](../CREDITS.md)
+[在线逐项对照](https://attention-transformer.github.io/Shiyan-No1-Campus/compare/)　·　[直接漫游](https://attention-transformer.github.io/Shiyan-No1-Campus/)　·　[下载完整离线包](https://github.com/attention-transformer/Shiyan-No1-Campus/releases/download/v3.1.0/Shiyan-No1-Campus-v3.1.0-offline.zip)　·　[资料来源](../CREDITS.md)　·　[返回项目首页](../README.md)
 
 每一对画面都取自三维模型。左边为 3.0，右边为 3.1。点开图片可放大查看，原始影像请通过条目下方的校方或其他公开链接查阅。校友提供的旧版截图仅用于指出位置。
 
 **定位**　[北校门与长下坡](#gate)　·　[高三部与楼间球场](#senior)　·　[体育馆与智苑](#garden)　·　[教学区、生活区与停车场](#south)　·　[直接看智苑鱼塘](#pond)
 
-解压离线包后打开「十堰一中·逐项对照.html」，按本页编号选取条目。也可以将各项的 `#match=编号` 加到漫游网页地址末尾。
+在[网页版](https://attention-transformer.github.io/Shiyan-No1-Campus/compare/)按本页编号选取条目，拖动分隔线观察变化，再点「同机位查看」进入校园。也可以直接打开[第 16 项 · 智苑鱼塘与推拉门](https://attention-transformer.github.io/Shiyan-No1-Campus/compare/#16)。离线时解压完整离线包，打开「十堰一中·逐项对照.html」。
 
 公开资料的拍摄时间不同，部分只能确认周边位置。第 19 项的草坪弯路与第 21 项的棚子主要依据校友描述。文中所有尺寸均为模型内数值。
 
