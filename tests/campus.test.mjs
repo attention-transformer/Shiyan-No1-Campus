@@ -165,3 +165,24 @@ test('四季每天 1440 分钟的太阳高度和光照插值均有效',()=>{
    }
  }
 })
+
+test('高三部鱼池整圈、池心和题石处都露出水面，坡道仍走上层',()=>{
+ const terrace=(u,v)=>{
+  const [x,z]=fish(u,v)
+  assert.ok(Math.abs(ground(x,z)-H)<1e-6,'池底被坡地遮住 '+[u,v])
+ }
+ terrace(-3.37,-4.15)
+ for(const [u,v] of rim){
+   for(let i=1;i<=12;i++)terrace(u*i/12,v*i/12)
+ }
+ let rows=0
+ for(const s of ridge.sections){
+   if(s.t<256||s.t>298)continue
+   rows++
+   for(const d of [-5,0,2,5]){
+     const [x,y,z]=s.point(d)
+     assert.ok(Math.abs(ground(x,z)-y)<1e-6&&y>H+3)
+   }
+ }
+ assert.ok(rows>10)
+})

@@ -1,3 +1,5 @@
+import {pondSpan} from './fish-plan.js'
+
 // Heights relative to the senior school's plaza, in metres. Aerial alignment
 // from the 2025 exhibit. The school's film 4709800, 120.48 s, constrains
 // the rising forecourt and bend. The grade magnitudes are estimates.
@@ -69,6 +71,15 @@ export function northGround(x,z,old,p,H,ridge){
     // the deck plus the full footprint of a 2 m grid triangle. The
     // abutments use the true datum so neither end inherits a lip.
     if(d>=-5.92&&d<7.981)y=Math.min(y,r.y-bury*fade(188,195,t))
+    // The pond belongs to the level school terrace. A former road blend
+    // raised the mesh through the tiles, right over the inscribed stone.
+    // Protect one 2 m lattice cell at either end. The crossfall finishes
+    // underneath the deck, behind its existing continuous retaining face.
+    if(d>1.5){
+     const [lo,hi]=pondSpan
+     const bench=fade(lo-10,lo-2,t)*fade(hi+10,hi+2,t)*fade(1.5,2.3,d)
+     y-=Math.max(0,y-H)*bench
+    }
    }
  }
  return y

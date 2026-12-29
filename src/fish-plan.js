@@ -1,4 +1,4 @@
-import {frame,PI} from './site.js'
+import {frame,PI} from './coordinates.js'
 // North fishpond, close to the rear of the canteen. u points along the
 // pond towards the six-storey teaching block, v towards the square.
 // Relative shape digitized from film 4531185, 78.42 s and 81.15 s. The
@@ -18,6 +18,10 @@ export const rim=poolControl.flatMap((b,i,list)=>{
  const a=list[(i+list.length-1)%list.length],c=list[(i+1)%list.length],d=list[(i+2)%list.length]
  return Array.from({length:4},(_,n)=>[0,1].map(j=>cubic(a[j],b[j],c[j],d[j],n*.25)))
 })
+// t increases uphill along the north road. The masonry already supports
+// the elevated deck here. Its interpolated bedding must end behind the wall.
+const along=rim.map(([u,v])=>{const [x,z]=fish(u,v);return -x-z})
+export const pondSpan=[Math.min(...along),Math.max(...along)]
 export const ginkgoGrove=[[-16.98,6.89,7.463],[-18.16,8.93,8.58],[-16.376,11.26,6.02],[-19.97,12.94,7.21],[-18.98,15.74,8.149],[-21.95,15.192,9.41],[-22.66,12.28,7.52],[-24.79,13.832,9.38]]
 export function paintPond(g,map){
  g.save();g.translate(fish.x,fish.z);g.rotate(fish.a)
