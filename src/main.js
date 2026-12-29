@@ -126,7 +126,7 @@ async function run(){
   nav.update(paused?0:dt)
   updateGardenDoor(camera)
   climate.update(camera,t,quality)
-  near(camera,quality)
+  near(camera,quality,sight.casters)
   const pending=reflectArt(renderer,camera,climate.state,quality,climate.sky,sight)
   sight.main(camera,renderer.shadowMap.needsUpdate)
   optics.draw(quality)

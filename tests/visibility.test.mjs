@@ -1,8 +1,9 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {BoxGeometry,InstancedMesh,Matrix4,Mesh,MeshBasicMaterial,PerspectiveCamera,Scene,Sphere,Vector3} from 'three'
+import {nearSun} from '../src/near-shadow.js'
 import {Placements} from '../src/instances.js'
-import {addSolid,barriers,visibility} from '../src/visibility.js'
+import {addSolid,barriers,castLayer,visibility} from '../src/visibility.js'
 import {frame,random} from '../src/coordinates.js'
 
 test('窗格、格栅、近裁面和小墙不能当作楼体遮挡物',()=>{
@@ -52,13 +53,16 @@ test('斜置楼体的两侧，同一个缓存范围内被裁掉的物体均无�
 test('转过墙角立即恢复物体，阴影、水面、推拉门以及雕塑反射彼此独立',()=>{
  const scene=new Scene(),walls=[],eye=new PerspectiveCamera(60,1.6,.15,2500)
  const box=new BoxGeometry(),material=new MeshBasicMaterial()
- const o=new Mesh(box,material)
+ const o=new Mesh(box,material),caster=new Mesh(box,material)
+ caster.castShadow=true
  const door=new InstancedMesh(box,material,1)
  door.setMatrixAt(0,new Matrix4())
- o.position.z=door.position.z=-14
- scene.add(o,door)
+ o.position.z=caster.position.z=door.position.z=-14
+ scene.add(o,caster,door)
  addSolid(walls,0,0,0,0,24,14,2)
- const sight=visibility(scene,walls,new Set([o]))
+ const sight=visibility(scene,walls,new Set([o,caster]))
+ assert.deepEqual(sight.casters,[caster])
+ assert.equal(caster.layers.isEnabled(castLayer),true)
  const probe=new PerspectiveCamera()
  probe.position.z=11
  eye.position.z=10
@@ -68,8 +72,17 @@ test('转过墙角立即恢复物体，阴影、水面、推拉门以及雕塑�
  assert.equal(o.layers.test(probe.layers),false)
  assert.equal(door.layers.test(eye.layers),true)
  assert.equal(o.layers.isEnabled(0),true)
+ assert.equal(caster.layers.test(eye.layers),false)
+ assert.equal(caster.layers.test(probe.layers),false)
  sight.main(eye,true)
- assert.equal(o.layers.test(eye.layers),true)
+ assert.equal(caster.layers.test(eye.layers),true)
+ assert.equal(o.layers.test(eye.layers),false)
+ assert.equal(caster.layers.test(probe.layers),false)
+ sight.probe(probe,true)
+ assert.equal(caster.layers.test(probe.layers),true)
+ assert.equal(o.layers.test(probe.layers),false)
+ sight.probe(probe,false)
+ assert.equal(caster.layers.test(probe.layers),false)
  eye.position.x=60
  sight.main(eye,false)
  assert.equal(o.layers.test(eye.layers),true)
@@ -80,6 +93,51 @@ test('转过墙角立即恢复物体，阴影、水面、推拉门以及雕塑�
  eye.near=1.3
  sight.main(eye,false)
  assert.equal(o.layers.test(eye.layers),true)
+})
+
+test('近景阴影复用投影物清单，绘制被打断时仍归还自定义材质和渲染目标',t=>{
+ const screen=Object.getOwnPropertyDescriptor(globalThis,'innerWidth')
+ Object.defineProperty(globalThis,'innerWidth',{value:1440,configurable:true})
+ t.after(()=>{
+  if(screen)Object.defineProperty(globalThis,'innerWidth',screen)
+  else delete globalThis.innerWidth
+ })
+ const scene=new Scene(),eye=new PerspectiveCamera()
+ const leaves=new Mesh(),wall=new Mesh(),water=new Mesh()
+ leaves.customDepthMaterial=new MeshBasicMaterial()
+ leaves.castShadow=wall.castShadow=true
+ scene.add(leaves,wall,water)
+ const normal=[leaves.material,wall.material,water.material]
+ const {casters}=visibility(scene,[],new Set([leaves,wall,water]))
+ const uniforms={night:{value:0},sunVector:{value:new Vector3(1,1,1).normalize()}}
+ const previous={}
+ let target=previous,attempts=0,observed
+ const renderer={
+  capabilities:{maxTextureSize:4096},shadowMap:{needsUpdate:true},clear(){},
+  getRenderTarget(){return target},setRenderTarget(x){target=x},
+  render(s,camera){
+   attempts++
+   observed={correct:s===scene&&!this.shadowMap.needsUpdate,
+    leaves:leaves.material===leaves.customDepthMaterial,wall:wall.material.isMeshDepthMaterial,
+    excluded:water.visible&&!water.layers.test(camera.layers)}
+   if(attempts===2)throw Error('test interruption')
+  }
+ }
+ const warning=t.mock.method(console,'warn',()=>{})
+ const near=nearSun(renderer,scene,uniforms)
+ near(eye,'high',casters)
+ assert.deepEqual(observed,{correct:true,leaves:true,wall:true,excluded:true})
+ assert.equal(attempts,1)
+ near(eye,'high',casters)
+ assert.equal(attempts,1)
+ eye.position.x+=20
+ near(eye,'high',casters)
+ assert.equal(attempts,2)
+ assert.equal(warning.mock.callCount(),1)
+ assert.equal(uniforms.walkPitch.value.y,0)
+ assert.ok(renderer.shadowMap.needsUpdate)
+ assert.equal(target,previous)
+ for(const [index,o] of [leaves,wall,water].entries())assert.equal(o.material,normal[index])
 })
 
 test('常驻建筑的矩阵只计算一次，太阳和开门的世界矩阵逐帧更新',()=>{

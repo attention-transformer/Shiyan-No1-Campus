@@ -37,10 +37,12 @@ export function barriers(walls,eye,radius,near){
  }
 }
 
-// Layer zero stays complete for the two shadow passes and all water
-// reflections. The walking camera and the sculpture probe are independent.
+// Layer zero remains complete for reflections and references. The eye
+// and sculpture layers share the exact set of shadow casters, even when
+// a caster itself is hidden on the far side of an opaque wall.
+export const castLayer=3
 export function visibility(scene,walls,fixed){
- const objects=[],anchor=new Vector3(),radius=2.35
+ const objects=[],casters=[],anchor=new Vector3(),radius=2.35
  let valid=false,prepared=false
  scene.updateMatrixWorld()
  // Construction is complete. Preserve the engine's transform pass for
@@ -52,6 +54,7 @@ export function visibility(scene,walls,fixed){
   if(o.layers.isEnabled(0)){
    o.layers.enable(1)
    o.layers.enable(2)
+   if(o.isMesh&&o.castShadow){o.layers.enable(castLayer);casters.push(o)}
   }
  })
  for(const root of scene.children)if(fixed.has(root))root.traverse(o=>{
@@ -76,20 +79,21 @@ export function visibility(scene,walls,fixed){
  function main(camera,shadows){
   const eye=camera.position
   const extent=Math.tan(camera.fov*Math.PI/360)*Math.hypot(1,camera.aspect)
-  if(shadows||eye.y>48||camera.near*Math.hypot(1,extent)>1)return camera.layers.set(0)
+  if(eye.y>48||camera.near*Math.hypot(1,extent)>1)return camera.layers.set(0)
   if(!valid||eye.distanceToSquared(anchor)>radius*radius){
    select(1,anchor.copy(eye),radius,1)
    valid=true
   }
   camera.layers.set(1)
+  if(shadows)camera.layers.enable(castLayer)
  }
  function probe(camera,shadows){
-  if(shadows)return camera.layers.set(0)
   if(!prepared){
    select(2,camera.position,0,.2)
    prepared=true
   }
   camera.layers.set(2)
+  if(shadows)camera.layers.enable(castLayer)
  }
- return {main,probe}
+ return {main,probe,casters}
 }

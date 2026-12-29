@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {castLayer} from './visibility.js'
 import {levelAt} from './site.js'
 
 // A second, world-aligned shadow cascade for the player's immediate surroundings.
@@ -40,13 +41,15 @@ export function nearSun(renderer,scene,u){
  const prior=renderer.getRenderTarget()
  renderer.setRenderTarget(target);renderer.clear();renderer.setRenderTarget(prior)
  const cam=new T.OrthographicCamera(-half,half,half,-half,.25,1000.25)
+ cam.layers.set(castLayer)
+ const saved=[]
  const material=new T.MeshDepthMaterial({colorWrite:false,side:T.DoubleSide})
  const projection=new T.Matrix4(),pitch=new T.Vector2(1/size,0)
  Object.assign(u,{walkingShadow:{value:map},walkProject:{value:projection},walkPitch:{value:pitch}})
  const previous=new T.Vector3(0,0,0),last=new T.Vector3(1e5,1e5,1e5)
  const row=new T.Vector3(),tex=half*2/size
  let disabled=false
- return function near(camera,quality){
+ return function near(camera,quality,casters){
    const eye=camera.position,sun=u.sunVector.value
    pitch.y=0
    if(disabled||quality==='eco'||u.night.value>.83||eye.y-levelAt(eye.x,eye.z)>39)return
@@ -60,24 +63,23 @@ export function nearSun(renderer,scene,u){
    cam.position.add(row)
    cam.updateMatrixWorld()
    projection.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse)
-   const hidden=[],materialCache=[],shadow=renderer.shadowMap.needsUpdate
+   const shadow=renderer.shadowMap.needsUpdate
    const dest=renderer.getRenderTarget()
    try{
-    scene.traverse(o=>{
-      if(!o.visible||!o.isMesh&&!o.isSprite&&!o.isPoints&&!o.isLine)return
-      if(o.castShadow&&o.isMesh){
-        materialCache.push([o,o.material])
-        o.material=o.customDepthMaterial||material
-      }else{o.visible=false;hidden.push(o)}
-    })
+    // Keep all visibility gates live. Only casters can enter this view.
+    // Reuse storage even during a continuous change of sunlight.
+    for(let i=0;i<casters.length;i++){
+      const o=casters[i]
+      saved[i]=o.material
+      o.material=o.customDepthMaterial||material
+    }
     renderer.shadowMap.needsUpdate=false
     renderer.setRenderTarget(target);renderer.render(scene,cam)
    }catch(e){
     console.warn('近景阴影已降级',e);pitch.y=0;disabled=true
    }finally{
     renderer.setRenderTarget(dest)
-    for(const [o,m] of materialCache)o.material=m
-    hidden.forEach(o=>o.visible=true)
+    for(let i=0;i<saved.length;i++)casters[i].material=saved[i]
     renderer.shadowMap.needsUpdate=shadow
    }
  }
