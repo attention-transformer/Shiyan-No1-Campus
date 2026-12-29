@@ -1,16 +1,22 @@
 {
-  "sha256": "d0fd65262c21ba97bdf9acbfb3b4feb3c0cc02c8d40d86ad3a6649408092946b",
-  "game": "d41198f2150b81042acda10e868e2f12656861a6911a9eb217cf2591e25b8495",
+  "sha256": "5fa80bfde98306720202351ace984d9c9fd4fb8098fa62257acaa24611efbb91",
+  "game": "c05dd61dd37875617f2dd00bd1e4f5573e041eeb82e4561cb7a110a579a9f47f",
   "pages": [
     {
       "touch": false,
       "items": 23,
-      "references": false
+      "references": false,
+      "history": true,
+      "delayed_decode": true,
+      "retry": true
     },
     {
       "touch": true,
       "items": 23,
-      "references": false
+      "references": false,
+      "history": true,
+      "delayed_decode": true,
+      "retry": true
     }
   ],
   "errors": []

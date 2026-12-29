@@ -1,0 +1,23 @@
+{
+  "sha256": "420354e7fb0ed990685c479f9e8d082c7a15ce43fe62878aba55cc6fcf5f867b",
+  "game": "c05dd61dd37875617f2dd00bd1e4f5573e041eeb82e4561cb7a110a579a9f47f",
+  "pages": [
+    {
+      "touch": false,
+      "items": 23,
+      "references": false,
+      "history": true,
+      "delayed_decode": true,
+      "retry": true
+    },
+    {
+      "touch": true,
+      "items": 23,
+      "references": false,
+      "history": true,
+      "delayed_decode": true,
+      "retry": true
+    }
+  ],
+  "errors": []
+}
