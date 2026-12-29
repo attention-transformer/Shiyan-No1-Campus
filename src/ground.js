@@ -263,9 +263,16 @@ export async function terrain(yieldFrame){
   drawBase(g);g.restore()
  })
  await yieldFrame()
+ // Compute the independent mesh while the browser rasterizes the map.
+ const geo=terrainGeometry()
+ await yieldFrame()
  const a=tex.image
  textureGrain(a.getContext('2d'),a.width,a.height,15)
- await yieldFrame()
+ const m=groundMat(tex);m.userData.paving=true
+ mesh(geo,m,false,true).name='主地形'
+ pen.box(0,-88.6,80,5000,4,5000,'#48694c',greenery,false)
+}
+function terrainGeometry(){
  // Keep full precision until the parking apron is cut. Only the
  // small seams need growing index lists. Trim the final buffer once.
  const cols=360,rows=terrainZ.length-1,total=(cols+1)*(rows+1)
@@ -321,9 +328,7 @@ export async function terrain(yieldFrame){
  grid.set(idx,offset)
  geo.setIndex(new T.BufferAttribute(grid.slice(0,offset+idx.length),1))
  geo.computeVertexNormals()
- const m=groundMat(tex);m.userData.paving=true
- mesh(geo,m,false,true).name='主地形'
- pen.box(0,-88.6,80,5000,4,5000,'#48694c',greenery,false)
+ return geo
 }
 import {buildCity,border} from './city.js'
 export function hills(){
