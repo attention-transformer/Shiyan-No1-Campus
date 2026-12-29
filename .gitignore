@@ -8,6 +8,7 @@ __pycache__/
 *.py[cod]
 
 # Local research and browser captures
+/compare/.hallmark/shots/
 /qa/*/
 /qa/chrome-*.png
 /qa/msedge-*.png
@@ -17,6 +18,7 @@ __pycache__/
 !/qa/review/garden-flat.json
 !/qa/review/compare-local.json
 !/qa/review/compare-web.json
+!/qa/review/compare-stream.json
 /references/
 /research/
 /screenshots/
