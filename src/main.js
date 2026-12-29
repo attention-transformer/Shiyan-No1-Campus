@@ -37,12 +37,26 @@ const compareURL=location.protocol==='file:'?'./十堰一中·逐项对照.html'
 $('compareLink').href=$('compareGuide').href=compareURL
 function fallback(msg){
  document.querySelector('dialog[open]')?.close()
- $('world').inert=true
+ $('world').inert=$('ui').inert=true
  $('restore').hidden=$('restoreTip').hidden=true
  $('recovery').hidden=false
  $('retry').onclick=()=>location.reload()
  $('ui').hidden=true;$('loading').hidden=false;$('loading').querySelector('progress').hidden=true
  $('loading').querySelector('span').textContent=msg
+}
+// A submitted scene may still be waiting on the driver. Keep the UI
+// responsive while finishing the first frame. Never stall the CPU with
+// a blocking readback or wait forever on a mobile compositor.
+async function firstFrame(gl){
+ const marker=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
+ if(!marker)return
+ const until=performance.now()+1600
+ try{
+  gl.flush()
+  while(performance.now()<until&&!gl.isContextLost()&&
+        gl.clientWaitSync(marker,0,0)===gl.TIMEOUT_EXPIRED)
+   await new Promise(ok=>setTimeout(ok,12))
+ }finally{gl.deleteSync(marker)}
 }
 async function run(){
  const start=performance.now()
@@ -170,6 +184,15 @@ async function run(){
  draw(0);ui.update()
  checkpoint('draw')
  if(lost)return
+ // Lay out the HUD under the loading photo while the GPU finishes.
+ // Keep both the controls and the canvas inert until they can be used.
+ const hud=$('ui'),gl=renderer.getContext()
+ hud.inert=true;hud.hidden=false
+ bar.value=4.86
+ await firstFrame(gl)
+ // The context may already be lost before its event is delivered.
+ if(lost||gl.isContextLost())return
+ checkpoint('frame')
  const app={renderer,camera,scene,site,drawLib,nav,climate,atlas:ui.atlas,ui,choices,stops,tour,trails,draw,resize,loadTimes,
    freeze:loop.freeze,tick(d){t+=d;draw(d);ui.update()},
    metrics(){return {...adaptive.output,quality,loop:loop.stats,dpr:renderer.getPixelRatio(),elapsed:performance.now()-start,...renderer.info.render}},
@@ -179,7 +202,7 @@ async function run(){
  }
  bar.value=bar.max
  canvas.inert=false
- $('loading').hidden=true;$('ui').hidden=false
+ $('loading').hidden=true;hud.inert=false
  window.campus=app
  loop.start()
 }

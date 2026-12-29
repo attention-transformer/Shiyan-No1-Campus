@@ -1,7 +1,7 @@
 """Replay actions on the actual offline or hosted player, including interrupted states.
 
 python -X utf8 qa/experience.py output_folder [--url ...] [--channel msedge]
-Optional --only desktop touch fallback recovery stress share to repeat a subset.
+Optional --only desktop touch fallback recovery stress share startup to repeat a subset.
 """
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -12,7 +12,7 @@ tool=argparse.ArgumentParser(description=__doc__)
 tool.add_argument('directory',type=Path)
 tool.add_argument('--url',default=(Path(__file__).resolve().parents[1]/'dist'/game_file).as_uri())
 tool.add_argument('--channel',default='chrome')
-tool.add_argument('--only',nargs='+',default=['desktop','touch','fallback','recovery','stress','share'])
+tool.add_argument('--only',nargs='+',default=['desktop','touch','fallback','recovery','stress','share','startup'])
 args=tool.parse_args()
 folder=args.directory
 folder.mkdir(parents=True,exist_ok=True)
@@ -295,6 +295,7 @@ def recovery(g):
         }""")
         g.wait_for_function("!document.querySelector('#recovery').hidden")
         assert '中断' in g.inner_text('#loading') and g.is_visible('#compareLink')
+        assert g.evaluate("document.querySelector('#ui').inert && document.querySelector('#world').inert")
         g.wait_for_timeout(550)
         with g.expect_navigation(timeout=42000):
             g.evaluate('testLoss.restoreContext()')
@@ -497,6 +498,74 @@ def stress(g):
     h=g.evaluate('campus.metrics()')
     assert h['quality']=='high' and h['factor']==1 and h['drops']==1
     passed('15-auto-protect-recover-and-high-hold',[low['factor'],high['factor'],h['factor']])
+# Simulate three driver behaviours on real WebGL pages. Override only the
+# presentation marker while the HUD and canvas are both inert. Leave normal
+# rendering and any unrelated client waits in Three.js unchanged.
+first_frame_script="""(()=>{
+ const driver=WebGL2RenderingContext.prototype
+ const {fenceSync,clientWaitSync,deleteSync}=driver
+ const mode=['late','lost','absent'][Number(sessionStorage.bootPass||0)]
+ sessionStorage.bootPass=String(Number(sessionStorage.bootPass||0)+1)
+ let marker
+ const state=window.initialDraw={mode,polls:0,deleted:0,ticks:0}
+ driver.fenceSync=function(...args){
+   const ui=document.getElementById('ui')
+   if(marker||!ui?.inert||ui.hidden||!document.getElementById('world').inert)
+    return fenceSync.apply(this,args)
+   state.at=performance.now()
+   if(mode==='absent')return null
+   marker=fenceSync.apply(this,args)
+   if(mode==='lost'){
+    window.bootLoss=this.getExtension('WEBGL_lose_context')
+    bootLoss.loseContext()
+   }
+   function tick(){
+    state.ticks++
+    if(!state.deleted)requestAnimationFrame(tick)
+   }
+   requestAnimationFrame(tick)
+   return marker
+ }
+ driver.clientWaitSync=function(item,...args){
+   if(marker&&item===marker&&mode==='late'){
+    state.polls++
+    return this.TIMEOUT_EXPIRED
+   }
+   return clientWaitSync.call(this,item,...args)
+ }
+ driver.deleteSync=function(item){
+   if(marker&&item===marker){
+    state.deleted++
+    state.elapsed=performance.now()-state.at
+   }
+   return deleteSync.call(this,item)
+ }
+})()"""
+
+def startup(g):
+    late=g.evaluate('initialDraw')
+    assert late['mode']=='late' and late['polls']>1 and late['ticks']>1,late
+    assert late['deleted']==1 and 1550<=late['elapsed']<6000,late
+    assert g.evaluate("!document.querySelector('#ui').inert && !document.querySelector('#world').inert")
+    g.click('#mini')
+    close(g,'atlas','mini')
+    g.reload(timeout=115000)
+    g.wait_for_function("!document.getElementById('recovery').hidden",timeout=65000)
+    # At the first recovery event the HUD can be in its exit transition.
+    # It must already be noninteractive, then finish leaving the layout.
+    assert g.evaluate("document.querySelector('#ui').inert && document.querySelector('#world').inert")
+    assert '中断' in g.inner_text('#loading') and g.is_visible('#retry')
+    g.locator('#ui').wait_for(state='hidden',timeout=2000)
+    assert g.evaluate("initialDraw.mode==='lost' && !window.campus && !!window.bootLoss")
+    g.wait_for_timeout(400)
+    with g.expect_navigation(timeout=60000):
+        g.evaluate('bootLoss.restoreContext()')
+    ready(g)
+    assert g.evaluate("initialDraw.mode==='absent' && initialDraw.at>0 && !initialDraw.deleted")
+    assert g.evaluate("!document.querySelector('#ui').inert && !document.querySelector('#world').inert")
+    assert state(g)['hash']=='#place=75'
+    passed('first-frame-timeout-loss-and-unavailable',late)
+
 def fallback(g):
     g.wait_for_function("!document.getElementById('recovery').hidden",timeout=25000)
     assert g.is_visible('#retry') and 'WebGL 2' in g.inner_text('#loading')
@@ -519,7 +588,8 @@ with sync_playwright() as p:
         g.on('pageerror',lambda e:errors.append(str(e)[:280]))
         g.on('console',lambda m:errors.append(m.text[:280]) if not disabled and (m.type=='error' or 'INVALID_' in m.text) else None)
         g.set_default_timeout(14000)
-        fragment={'desktop':'#walk=9','touch':'#place=75','recovery':'#walk=9','fallback':'','stress':'#place=66','share':'#walk=9'}[kind]
+        fragment={'desktop':'#walk=9','touch':'#place=75','recovery':'#walk=9','fallback':'','stress':'#place=66','share':'#walk=9','startup':'#place=75'}[kind]
+        if kind=='startup':g.add_init_script(first_frame_script)
         try:
             g.goto(args.url+fragment,timeout=115000)
             if not disabled:ready(g)
