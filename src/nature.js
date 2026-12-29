@@ -28,13 +28,17 @@ const colors=[
 const fineGroups=[],ranges=[],parts=new Map()
 const tmp=new T.Object3D()
 function sprig(geo,center,xyz,dim,rot,type,shade,shadows){
- const [X,Y,Z]=center
  const s=geo===fine?32:geo===coarse?72:130
- const key=[geo.id,Math.floor(X/s),Math.floor(Z/s),+shadows].join('-')
+ const key=geo.id+'-'+Math.floor(center[0]/s)+'-'+Math.floor(center[2]/s)+'-'+Number(shadows)
  if(!parts.has(key))parts.set(key,{geo,placements:new Placements(),crowns:[],pigments:[],shadows})
  const b=parts.get(key)
- tmp.position.fromArray(xyz);tmp.rotation.set(rot[1],rot[0],rot[2],'YXZ');tmp.scale.set(...dim,Math.min(dim[0],dim[1]))
- tmp.updateMatrix();b.placements.append(tmp.matrix);b.crowns.push(...center);b.pigments.push(type,shade)
+ tmp.position.fromArray(xyz)
+ tmp.rotation.set(rot[1],rot[0],rot[2],'YXZ')
+ tmp.scale.set(dim[0],dim[1],Math.min(dim[0],dim[1]))
+ tmp.updateMatrix()
+ b.placements.append(tmp.matrix)
+ b.crowns.push(center[0],center[1],center[2],center[3])
+ b.pigments.push(type,shade)
 }
 function finishGrove(){
  for(const {geo,placements,crowns,pigments,shadows} of parts.values()){

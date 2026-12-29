@@ -50,7 +50,7 @@ export async function trackMarker(asset){
   if(!o.isMesh)return
   const local=M.clone().multiply(o.matrixWorld),back=local.clone().invert()
   const shape=new TessellateModifier(.112,10).modify(o.geometry)
-  const pos=shape.attributes.position,t=[]
+  const pos=shape.attributes.position,uv=new T.BufferAttribute(new Float32Array(pos.count*2),2)
   for(let k=0;k<pos.count;k++){
    v.fromBufferAttribute(pos,k).applyMatrix4(local)
    const x=v.x,y=v.y,z=v.z
@@ -58,16 +58,16 @@ export async function trackMarker(asset){
    const face=z>.13&&Math.abs(x)<1.329&&y<1.529&&y>.547
    v.x+=deform*.55;v.z+=deform*(face?.438:1)
    v.y+=deform*Math.min(1,Math.abs(y-1.06)*1.12)
-   t.push(z>0?.515+v.x/3.758:.037+Math.abs(x)*.033,.048+v.y/2.414)
-   v.applyMatrix4(back);pos.setXYZ(k,...v)
+   uv.setXY(k,z>0?.515+v.x/3.758:.037+Math.abs(x)*.033,.048+v.y/2.414)
+   v.applyMatrix4(back);pos.setXYZ(k,v.x,v.y,v.z)
   }
-  shape.setAttribute('uv',new T.Float32BufferAttribute(t,2))
+  shape.setAttribute('uv',uv)
   const baseNormals=shape.attributes.normal.clone()
   shape.computeVertexNormals();shape.computeBoundingSphere()
-  const normals=shape.attributes.normal
+  const normals=shape.attributes.normal,c=new T.Vector3()
   for(let i=0;i<normals.count;i++){
-   const c=new T.Vector3().fromBufferAttribute(normals,i).lerp(v.fromBufferAttribute(baseNormals,i),.562).normalize()
-   normals.setXYZ(i,...c)
+   c.fromBufferAttribute(normals,i).lerp(v.fromBufferAttribute(baseNormals,i),.562).normalize()
+   normals.setXYZ(i,c.x,c.y,c.z)
   }
   o.geometry.dispose();o.geometry=shape;o.name='田径场弯道 · 天道酬勤'
  })

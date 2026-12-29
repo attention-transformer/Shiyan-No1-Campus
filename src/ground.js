@@ -266,17 +266,24 @@ export async function terrain(yieldFrame){
  const a=tex.image
  textureGrain(a.getContext('2d'),a.width,a.height,15)
  await yieldFrame()
- const pos=[],uv=[],idx=[]
- const cols=360,rows=terrainZ.length-1
+ // Keep full precision until the parking apron is cut. Only the
+ // small seams need growing index lists. Trim the final buffer once.
+ const cols=360,rows=terrainZ.length-1,total=(cols+1)*(rows+1)
+ const pos=new Array(total*3),uv=new Array(total*2)
+ const grid=new Uint32Array(rows*cols*6)
+ let offset=0
  for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){
   const x=2*j-360,z=terrainZ[i],k=i*(cols+1)+j
   const y=Math.abs(x)<=90&&z>=-52&&z<=48?0:topography(x,z)
-  pos.push(x,y,z);uv.push(j/cols,1-(z+240)/640)
+  pos[3*k]=x;pos[3*k+1]=y;pos[3*k+2]=z
+  uv[2*k]=j/cols;uv[2*k+1]=1-(z+240)/640
   if(i>=rows||j>=cols||x>=-90&&x<90&&z>=-52&&z<48)continue
   if(x>=lotWest&&x<lotEast&&z>=32&&z<52)continue
   if(x===16&&z>=136&&z<=146)continue
-  idx.push(k,k+cols+1,k+1,k+1,k+cols+1,k+cols+2)
+  grid[offset++]=k;grid[offset++]=k+cols+1;grid[offset++]=k+1
+  grid[offset++]=k+1;grid[offset++]=k+cols+1;grid[offset++]=k+cols+2
  }
+ const idx=[]
  // Stitch the garden breakline into the *same* terrain mesh. Split
  // the top and bottom boundary triangles as fans to avoid T junctions.
  let split=-1
@@ -310,7 +317,10 @@ export async function terrain(yieldFrame){
  }
  const geo=new T.BufferGeometry()
  geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
- geo.setIndex(idx);geo.computeVertexNormals()
+ // The omitted centre of the grid leaves room for both seams.
+ grid.set(idx,offset)
+ geo.setIndex(new T.BufferAttribute(grid.slice(0,offset+idx.length),1))
+ geo.computeVertexNormals()
  const m=groundMat(tex);m.userData.paving=true
  mesh(geo,m,false,true).name='主地形'
  pen.box(0,-88.6,80,5000,4,5000,'#48694c',greenery,false)

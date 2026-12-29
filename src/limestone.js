@@ -190,16 +190,34 @@ export function buildStones(q){
 // Share mineral response and contact darkening only. The two rock
 // groups have different profiles, colour samples and arrangement.
 export function drawFolds(q,stones,r,vertical=false){
- const positions=[],indices=[],colors=[],glyphs=[],normals=[]
- const templates=[new T.SphereGeometry(1,11,7),new T.SphereGeometry(1,19,13),new T.SphereGeometry(1,37,23)]
+ // The unit normals are sampled from the unmodified sphere. Keep
+ // one scratch surface per resolution and rewrite every vertex; only
+ // the final coloured mesh survives. No random samples in the size pass.
+ const shapes=[[11,7],[19,13],[37,23]].map(([w,h])=>{
+   const geo=new T.SphereGeometry(1,w,h)
+   return {geo,unit:geo.attributes.position.clone()}
+ })
+ function pick({key,w,d}){
+  if(key)return shapes[2]
+  return shapes[vertical||w>1.036&&d<2.58?1:0]
+ }
+ let count=0,length=0
+ for(const b of stones){
+   const {geo,unit}=pick(b)
+   count+=unit.count
+   length+=geo.index.count
+ }
+ const attr=()=>new T.BufferAttribute(new Float32Array(count*3),3)
+ const positions=attr(),normals=attr(),colors=attr(),glyphs=attr()
+ const indices=count>65535?new Uint32Array(length):new Uint16Array(length)
+ let offset=0,cursor=0
  const dir=new T.Vector3(),v3=new T.Vector3(),scaled=new T.Vector3()
  const ring=r=>Math.sqrt(r.w*r.w+r.h*r.h+r.d*r.d)*.5
  for(const b of stones){
   const {u,v,y,w,h,d,tint,tilt,key,k,twist}=b
   const keyAngle=key?-.531:twist
   const rot=new T.Euler(key?-.064:(vertical?.041:.152)*Math.cos(k),-keyAngle,tilt,'YXZ')
-  const model=templates[key?2:vertical||w>1.036&&d<2.58?1:0]
-  const g=model.clone(),p=g.attributes.position,offset=positions.length/3
+  const {geo:g,unit}=pick(b),p=g.attributes.position
   const exp=key?4.931:vertical?12.4+r()*10.43:2.109+r()*3.569
   const facets=[]
   if(!key)for(let j=0;j<(vertical?3:6);j++){
@@ -209,15 +227,15 @@ export function drawFolds(q,stones,r,vertical=false){
   const tone=color(vertical?tint:tints[tint]).clone().multiplyScalar(.881+r()*.186)
   const others=stones.filter(o=>o!==b&&Math.hypot(o.u-u,o.v-v,o.y-y)<(ring(o)+ring(b))*.97+.309)
   for(let j=0;j<p.count;j++){
-   dir.fromBufferAttribute(model.attributes.position,j)
+   dir.fromBufferAttribute(unit,j)
    const x=dir.x,z=dir.z,a=dir.y
    let radius=(Math.abs(x)**exp+Math.abs(z)**exp+Math.abs(a)**exp)**(-1/exp)
    const wobble=.044*Math.sin(4.3*x+3.9*a+2.35*z+k)+.04*Math.sin(2.34*x-6.7*z+k*.61)+.016*Math.cos(11.4*x-9*a+2.27*k+5*z)
    if(!key){
-    for(const [i,j,b,clip] of facets){
-     const q=(i*x+j*a+b*z)
+    for(const side of facets){
+     const q=side[0]*x+side[1]*a+side[2]*z
      if(q>.3){
-      const u=clip/q
+      const u=side[3]/q
       const d=Math.max(0,.114-Math.abs(u-radius))
       radius=Math.min(radius,u)-d*d/.456
      }
@@ -239,8 +257,8 @@ export function drawFolds(q,stones,r,vertical=false){
     v3.z-=.344*Math.max(0,a)
     v3.z-=.257*Math.max(0,-a-.219)
     v3.y-=Math.max(0,x-.18)*.239
-    glyphs.push(v3.x*1.247+.497,v3.y*1.247+.169,z)
-   }else glyphs.push(0,0,-k/TAU)
+    glyphs.setXYZ(offset+j,v3.x*1.247+.497,v3.y*1.247+.169,z)
+   }else glyphs.setXYZ(offset+j,0,0,-k/TAU)
    v3.x*=w*.5;v3.y*=h*.5;v3.z*=d*.5
    v3.applyEuler(rot)
    const X=u+v3.x,Z=v+v3.z,Y=y+v3.y
@@ -252,27 +270,31 @@ export function drawFolds(q,stones,r,vertical=false){
     if(square<2.62)ao=Math.min(ao,.345+.655*clamp((square-1.116)/1.26))
    }
    const lum=(key?.95+.05*ao:.061+.939*ao)*(.774+.226*clamp(.6+.84*a))*(.58+.42*clamp((Y-.167)*3.071))
-   colors.push(tone.r*lum,tone.g*lum,tone.b*lum)
-   positions.push(X,Y,Z)
+   colors.setXYZ(offset+j,tone.r*lum,tone.g*lum,tone.b*lum)
   }
+  positions.array.set(p.array,3*offset)
   g.computeVertexNormals()
   // Average split UV seams and blend out the tiny polar triangles.
   for(let j=0;j<p.count;j++){
    const nx=scaled.fromBufferAttribute(p,j)
    dir.set((nx.x-u)/(w*w),(nx.y-y)/(h*h),(nx.z-v)/(d*d)).normalize()
    v3.fromBufferAttribute(g.attributes.normal,j)
-   if(Math.abs(model.attributes.position.getY(j))>.989)v3.copy(dir)
-   v3.lerp(dir,vertical?.025:.116).normalize();normals.push(...v3)
+   if(Math.abs(unit.getY(j))>.989)v3.copy(dir)
+   v3.lerp(dir,vertical?.025:.116).normalize()
+   normals.setXYZ(offset+j,v3.x,v3.y,v3.z)
   }
-  for(const k of g.index.array)indices.push(k+offset)
-  g.dispose()
+  const index=g.index.array
+  for(let j=0;j<index.length;j++)indices[cursor++]=offset+index[j]
+  offset+=p.count
  }
- templates.forEach(g=>g.dispose())
+ for(const {geo} of shapes)geo.dispose()
  const geo=new T.BufferGeometry()
- for(const [name,data] of Object.entries({position:positions,normal:normals,color:colors,glyph:glyphs})){
-  geo.setAttribute(name,new T.Float32BufferAttribute(data,3))
- }
- geo.setIndex(indices);geo.computeBoundingSphere()
+ geo.setAttribute('position',positions)
+ geo.setAttribute('normal',normals)
+ geo.setAttribute('color',colors)
+ geo.setAttribute('glyph',glyphs)
+ geo.setIndex(new T.BufferAttribute(indices,1))
+ geo.computeBoundingSphere()
  // Steep limestone sheets keep their ledges. Smooth seams only within
  // each flank and keep the softer senior-pond material independently lit.
  const part=vertical?toCreasedNormals(geo,.717):geo

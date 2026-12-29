@@ -37,10 +37,10 @@ export function sightCrown(x,z,y,h){
  return mix(Math.min(h,Math.max(1.52,(light-y)*.794)),h,smooth(9,24,dx))
 }
 export const extension=[-139.8,-119.8,-110.6,-75]
-export const inside=(x,z,[l,r,b,t],m=0)=>x>l+m&&x<r-m&&z>b+m&&z<t-m
+export const inside=(x,z,box,m=0)=>x>box[0]+m&&x<box[1]-m&&z>box[2]+m&&z<box[3]-m
 const boxDist=(x,z,x0,x1,z0,z1)=>Math.max(x0-x,x-x1,z0-z,z-z1)
 export function rampZ(x){return x<0?55-5*smooth(-40,-90,x):55}
-const hills=[[-111,125,21,64,72],[-185,106,14,72,86],[-28,-139,32,74,104],[110,-130,22,84,85],[202,35,16,65,76],[270,151,21,60,87],[20,246,21,73,110]]
+const hills=[[-111,125,21,64,72],[-185,106,14,72,86],[-28,-139,32,74,104],[110,-130,22,84,85],[202,35,16,65,76],[270,151,21,60,87],[20,246,21,73,110]].map(([x,z,h,rx,rz])=>({x,z,h,rx,rz}))
 // The terrain is immutable once the site module has loaded. Cache the exact
 // lattice vertices in double precision, including the three half-grid rows.
 // Off-grid sample points (trees, retaining walls) keep their full precision.
@@ -58,13 +58,13 @@ export function topography(x,z){
 // structural decks and streets. Finish with the full-width road, the flat
 // garden threshold and garage apron. levelAt adds walkable layers separately.
 function evaluateSite(x,z){
- const [u,v]=south.back(x,z)
+ const local=south.back(x,z),u=local[0],v=local[1]
  const north=H*smooth(-91,-155,x)
  let y=north+(S-north)*smooth(56,143,z)
  const dens=Math.min(boxDist(x,z,-270,-78,-143,30),boxDist(x,z,-90,92,-75,55),boxDist(x,z,36,141,-89,35),boxDist(x,z,9,66,45,122),boxDist(u,v,-103,125,-56,115))
  let forest=0
  if(dens>0){
-   for(const [a,b,t,w,d] of hills)forest+=t*Math.exp(-(((a-x)/w)**2+((b-z)/d)**2))
+   for(const hill of hills)forest+=hill.h*Math.exp(-(((hill.x-x)/hill.rx)**2+((hill.z-z)/hill.rz)**2))
    y+=smooth(0,38,dens)*(forest+1.5*Math.cos(x*.11)*Math.sin(z*.15)+.6*Math.cos(z*.42+x*.23))
  }
  // Low wooded saddle behind the stands in the frontal and wide
@@ -238,12 +238,16 @@ function gradeByZ(r,z){
  }
  return r.pts.at(-1)[2]
 }
-function closest(r,x,z){
+// Read the current control points directly. A road can replace its
+// samples after construction. Iterating each tuple for every terrain
+// vertex also creates millions of temporary iterator objects.
+function closest({pts},x,z){
  let min=1e9,h=0
- for(let i=1;i<r.pts.length;i++){
-   let [a,b,c]=r.pts[i-1],[d,e,f]=r.pts[i],dx=d-a,dz=e-b,k=clamp(((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz))
-   let dist=(x-a-k*dx)**2+(z-b-k*dz)**2
-   if(dist<min){min=dist;h=c+(f-c)*k}
+ for(let i=1;i<pts.length;i++){
+   const a=pts[i-1],b=pts[i],dx=b[0]-a[0],dz=b[1]-a[1]
+   const u=x-a[0],v=z-a[1],k=clamp((u*dx+v*dz)/(dx*dx+dz*dz))
+   const dist=(u-k*dx)**2+(v-k*dz)**2
+   if(dist<min){min=dist;h=a[2]+(b[2]-a[2])*k}
  }
  return {d:Math.sqrt(min),h}
 }
