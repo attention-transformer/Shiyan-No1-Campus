@@ -4,7 +4,7 @@
  const $$=q=>Array.from(document.querySelectorAll(q))
  const text=(id,v)=>$(id).textContent=v
  const tag=(s,t)=>{const el=document.createElement(s);el.textContent=t;return el}
- const address=location.protocol==='file:'?'./'+encodeURIComponent('十堰一中·四季漫游 3.2.1.html'):new URL('../',location.href).href
+ const address=location.protocol==='file:'?'./'+encodeURIComponent('十堰一中·四季漫游 {{VERSION}}.html'):new URL('../',location.href).href
  const toward=(type,id)=>address+'#'+type+'='+id
  const pad=i=>String(i).padStart(2,'0')
  const img=i=>'data:image/webp;base64,'+images[i]
@@ -35,18 +35,137 @@
  }
  function go(n){
   if(n<1||n>rows.length)return
-  if(n===row.id){show('split');return}
+  if(n===numbered()){show('split');return}
   location.hash=String(n)
  }
+ // The document delivers complete pairs in reading order. A fast switch
+ // invalidates the old decode. Only the selected pair can change the page.
+ const waiting=new Map()
+ let revision=0,retry,scheduled=0
+ function receive(chunk){
+  for(const [key,data] of Object.entries(chunk)){
+   images[key]=data
+   waiting.get(key)?.resolve()
+   waiting.delete(key)
+  }
+ }
+ function ready(key){
+  if(images[key])return Promise.resolve()
+  if(!Object.hasOwn(images,key)||document.readyState!=='loading')return Promise.reject(Error('图片缺失'))
+  if(!waiting.has(key)){
+   const entry={}
+   entry.promise=new Promise((resolve,reject)=>Object.assign(entry,{resolve,reject}))
+   waiting.set(key,entry)
+  }
+  return waiting.get(key).promise
+ }
+ function stream(){
+  window.campusImages=receive
+  window.addEventListener('DOMContentLoaded',()=>{
+   delete window.campusImages
+   for(const task of waiting.values())task.reject(Error('图片未传送完整'))
+   waiting.clear()
+  },{once:true})
+ }
  function numbered(){
-   const id=Number(location.hash.slice(1))
-   if(Number.isInteger(id)&&id>0&&id<=rows.length)return id
-   return row?.id||1
+  const hash=location.hash
+  const id=Number(hash.slice(1))
+  if(!hash)return 1
+  if(hash==='#viewer')return row?.id||1
+  if(Number.isInteger(id)&&id>0&&id<=rows.length)return id
+  $('notice').hidden=false
+  return 1
  }
  function jump(){
-   const id=numbered()
-   if(row?.id===id)return
-   row=rows[id-1]
+  $('notice').hidden=true
+  const id=numbered()
+  request(rows[id-1],view,0)
+ }
+ function show(mode,sub=0){request(rows[numbered()-1],mode,sub)}
+ function firstDistance(id,direction){
+  return (direction==='out'?21:[0,12,21,20,31,38,55,81,132][id])*10
+ }
+ function frameKey(direction,distance){
+  const frames=trips[direction].frames
+  let best=0
+  for(let i=1;i<frames.length;i++)
+   if(Math.abs(frames[i].d-distance/10)<Math.abs(frames[best].d-distance/10))best=i
+  return direction+pad(best)
+ }
+ function modelKey(id,key){
+  const source=sources[key],local={2:49,4:50,11:58,13:60,14:63,16:66,17:67,18:68,21:72,22:73}
+  let near=local[id]
+  if(id===18&&key!=='notice')near=69
+  if(id===11&&key==='stairs')near=57
+  if(id===16&&key==='fence')near=67
+  return source.viewKey&&images['view-'+source.viewKey]?'view-'+source.viewKey:near?'p'+near:pad(id)+'-b'
+ }
+ function keysFor(item,mode,sub,direction,distance){
+  const id=item.id
+  if(mode==='foot')return {new:'p'+item.stops[sub]}
+  if(mode==='ref'){
+   const key=refs(item)[sub]
+   return sideBySide?{new:'r-'+key,old:modelKey(id,key)}:{new:'r-'+key}
+  }
+  if(mode==='grade')return {new:frameKey(direction,distance)}
+  const pair={}
+  if(mode!=='b')pair.old=pad(id)+'-a'
+  if(mode!=='a')pair.new=pad(id)+'-b'
+  return pair
+ }
+ async function swap(keys,commit){
+  const current=++revision
+  clearTimeout(scheduled)
+  $('no-image').hidden=true
+  $('scene').setAttribute('aria-busy','true')
+  scheduled=setTimeout(()=>$('pending').hidden=false,145)
+  try{
+   const pictures=await Promise.all(Object.entries(keys).map(async([id,key])=>{
+    if($(id).dataset.image===key)return null
+    await ready(key)
+    if(current!==revision)return null
+    const node=new Image()
+    node.id=id;node.draggable=false;node.dataset.image=key;node.alt=''
+    node.src=img(key)
+    if(node.decode)await node.decode()
+    else if(!node.complete)await new Promise((ok,fail)=>{node.onload=ok;node.onerror=fail})
+    if(!node.naturalWidth)throw Error('图片读取失败')
+    return node
+   }))
+   if(current!==revision)return
+   for(const picture of pictures)if(picture)$(picture.id).replaceWith(picture)
+   const retrying=document.activeElement===$('tryAgain')
+   commit()
+   if(retrying)$('topic').focus({preventScroll:true})
+   if(!$('scene').matches('[data-mode=grade]')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const overlay=$('dimmer')
+    overlay.getAnimations().forEach(a=>a.cancel())
+    overlay.animate([{opacity:.13},{opacity:0}],{duration:120,easing:'cubic-bezier(.2,.75,.25,1)'})
+   }
+  }catch{
+   if(current!==revision)return
+   retry=()=>swap(keys,commit)
+   $('no-image').hidden=false
+  }finally{
+   if(current===revision){
+    clearTimeout(scheduled)
+    $('pending').hidden=true
+    $('scene').setAttribute('aria-busy','false')
+   }
+  }
+ }
+ function request(item,mode,sub,direction=item===row?trip:item.id===3?'out':'in'){
+  if(mode==='grade'&&item.id>8||mode==='ref'&&!refs(item).length)mode='split'
+  const keys=keysFor(item,mode,sub,direction,firstDistance(item.id,direction))
+  swap(keys,()=>{
+   if(item!==row)selectRow(item)
+   trip=direction
+   display(mode,sub)
+  })
+ }
+ function selectRow(item){
+   row=item
+   const id=row.id
    const before=row.before||'3.0'
    const oldButton=document.querySelector('button[data-mode="a"]')
    oldButton.textContent=before
@@ -88,18 +207,15 @@
    trip=id===3?'out':'in'
    $('slider').value=({1:20,2:20,4:22,9:22,10:14,11:20,13:24,14:20,16:19,17:20,18:17,19:21,21:30,22:29,23:23})[id]||37
    annotation=false
-   const valid=(view!=='grade'||id<=8)&&(view!=='ref'||first)
-   show(valid?view:'split',0)
    const a=list[id-1],nav=$('index')
    if(a.offsetTop<nav.scrollTop+10)nav.scrollTop=Math.max(0,a.offsetTop-52)
    else if(a.offsetTop+a.offsetHeight>nav.scrollTop+nav.clientHeight-8)nav.scrollTop=a.offsetTop+a.offsetHeight-nav.clientHeight+24
    window.scrollTo(0,0)
  }
- function refs(){return row.refs.filter(key=>images['r-'+key])}
- function source(id,key,desc){
-   const el=$(id)
-   if(el.dataset.image!==key){el.src=img(key);el.dataset.image=key}
-   el.alt=desc
+ function refs(item=row){return item.refs.filter(key=>images['r-'+key])}
+ function source(id,key,description){
+   if($(id).dataset.image!==key)throw Error('画面与地点不一致')
+   $(id).alt=description
  }
  function split(){
    const pct=+$('slider').value
@@ -108,7 +224,7 @@
    document.querySelector('.tag-a').hidden=pct<13
    document.querySelector('.tag-b').hidden=pct>87
  }
- function show(v,sub=0){
+ function display(v,sub=0){
    view=v;choice=sub
    const {id,name,stops:places}=row
    const refkeys=refs()
@@ -148,15 +264,7 @@
    if(v==='ref'){
      const key=refkeys[sub],r=sources[key]
      source('new','r-'+key,r.title)
-     const local={2:49,4:50,11:58,13:60,14:63,16:66,17:67,18:68,21:72,22:73}
-     if(pair){
-       let near=local[id]
-       if(id===18&&key!=='notice')near=69
-       if(id===11&&key==='stairs')near=57
-       if(id===16&&key==='fence')near=67
-       const view=r.viewKey&&images['view-'+r.viewKey]?'view-'+r.viewKey:near?'p'+near:pad(id)+'-b'
-       source('old',view,name+'，3.2.1 模型')
-     }
+     if(pair)source('old',modelKey(id,key),name+'，3.2.1 模型')
      text('caption',(pair?'第一幅为实景，第二幅为 3.2.1 模型。'+(r.viewKey?'按相近视角取景。':'拍摄角度可能不同。'):'')+r.title+'。'+r.when+'。')
      link.href=r.url;link.textContent='查看原文'
    }
@@ -192,30 +300,31 @@
    $('area').setAttribute('d',d+'L1000 110 H0 Z')
    text('left',inside?'校门外':'立石旁')
    text('right',(inside?'高三楼旁':'校外道路')+'　'+(path.track.length-1)/10+' 米')
-   const x0=[0,12,21,20,31,38,55,81,132][row.id]
    $('scrub').max=path.track.length-1
-   $('scrub').value=(inside?(row.id===3?20:x0):21)*10
+   $('scrub').value=firstDistance(row.id,trip)
    $('match').textContent=inside?'自动进校':'自动出校'
    $('match').href=toward('walk',path.route)
-   scrub()
+   scrub(false)
  }
- function scrub(){
+ function scrub(input){
    const p=trips[trip],n=+$('scrub').value,d=n/10
-   let k=0
-   for(let j=1;j<p.frames.length;j++)if(Math.abs(p.frames[j].d-d)<Math.abs(p.frames[k].d-d))k=j
+   const snapshot=frameKey(trip,n),k=Number(snapshot.slice(trip.length))
    const [x,y]=plot(n,p),h=p.track[n],delta=7
    const a=Math.max(0,n-delta),b=Math.min(p.track.length-1,n+delta)
    const grade=(p.track[b]-p.track[a])*1000/(b-a)
    const note=Math.abs(grade)<.05?'平路':(grade>0?'上坡 ':'下坡 ')+Math.abs(grade).toFixed(1)+'%'
    const info='路程 '+d.toFixed(1)+' 米，高差 '+h.toFixed(2)+' 米，'+note
-   const snapshot=trip+pad(k)
-   source('new',snapshot,'3.2.1 '+(trip==='in'?'进校':'出校')+'，路线 '+p.frames[k].d+' 米处的实机画面')
    $('height').textContent=info
    $('scrub').setAttribute('aria-valuetext',info)
    $('hair').setAttribute('d','M'+x+' 0V110')
    $('marker').style.left=x/10+'%'
    $('marker').style.top=y/1.1+'%'
-   text('caption','模型沿途近景，每隔数米取一帧。当前画面在 '+p.frames[k].d+' 米处。')
+   const commit=()=>{
+    source('new',snapshot,'3.2.1 '+(trip==='in'?'进校':'出校')+'，路线 '+p.frames[k].d+' 米处的实机画面')
+    text('caption','模型沿途近景，每隔数米取一帧。当前画面在 '+p.frames[k].d+' 米处。')
+   }
+   if(input)swap({new:snapshot},commit)
+   else commit()
  }
  function init(){
    ;({rows,sources,stops,trips,images}=JSON.parse($('data').textContent))
@@ -225,23 +334,24 @@
       picture.id=id;picture.alt='';picture.draggable=false
       $(id==='thumb'?'photo':'scene').prepend(picture)
    }
-   navigation()
+   stream();navigation()
+   $('tryAgain').onclick=()=>retry?.()
    $('picker').addEventListener('change',e=>go(+e.target.value))
-   $('prev').addEventListener('click',()=>go(row.id-1))
-   $('next').addEventListener('click',()=>go(row.id+1))
+   $('prev').addEventListener('click',()=>go(numbered()-1))
+   $('next').addEventListener('click',()=>go(numbered()+1))
    $('photo').addEventListener('click',()=>{show('ref');$('scene').scrollIntoView({block:'nearest'})})
    $$('button[data-mode]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.mode)))
-   $$('[data-trip]').forEach(b=>b.addEventListener('click',()=>{trip=b.dataset.trip;drawGrade()}))
+   $$('[data-trip]').forEach(b=>b.addEventListener('click',()=>request(row,'grade',0,b.dataset.trip)))
    $('ink').addEventListener('click',()=>{annotation=!annotation;show(view,choice)})
    $('pair').addEventListener('click',()=>{sideBySide=!sideBySide;show(view,choice)})
    $('slider').addEventListener('input',split)
    $('scrub').addEventListener('input',scrub)
-   for(const id of ['old','new'])$(id).addEventListener('error',()=>{$('no-image').hidden=false})
+   document.querySelector('.skip').onclick=e=>{e.preventDefault();$('viewer').focus()}
    window.addEventListener('hashchange',jump)
    window.addEventListener('keydown',e=>{
     if(e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||e.target.matches('input,select'))return
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
-      e.preventDefault();go(row.id+(e.key==='ArrowRight'?1:-1))
+      e.preventDefault();go(numbered()+(e.key==='ArrowRight'?1:-1))
     }
    })
    $('app').hidden=false
@@ -252,7 +362,7 @@
     console.error(e)
     $('app').hidden=true
     hint.replaceChildren('无法载入对照图。')
-    const a=tag('a','打开 3.2.1 漫游')
+    const a=tag('a','打开 {{VERSION}} 漫游')
     a.href=toward('place',28);hint.append(a)
  }
 })()

@@ -31,6 +31,7 @@
         <a id="tour" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></svg>跟随路线</a>
       </div>
     </div>
+    <p role="status" id="notice" hidden>没有这个编号，已回到第 1 处。可在地点列表重新选择。</p>
     <div class="body-grid">
       <section class="compare" id="viewer" tabindex="-1" aria-label="照片和模型查看器">
         <div class="modes" role="group" aria-label="查看方式">
@@ -49,7 +50,9 @@
               <span class="seam" aria-hidden="true"><span><svg aria-hidden="true" viewBox="0 0 36 24"><path d="m12 7-5 5 5 5m12-10 5 5-5 5"/></svg></span></span>
               <input type="range" id="slider" min="0" max="100" step="1" value="37" aria-label="左边 3.0 模型所占比例">
             </div>
-            <p id="no-image" role="alert" hidden>画面读取失败。可以选择下方的场景链接直接进入校园。</p>
+            <div id="dimmer" aria-hidden="true"></div>
+            <span role="status" id="pending" hidden>正在读取画面…</span>
+            <div id="no-image" role="alert" hidden><span>这组画面读取失败，请重试或换一处。</span><button id="tryAgain">重新读取</button></div>
           </div>
           <figcaption><span id="caption"></span><a id="match" target="_blank" rel="noopener">同机位查看</a></figcaption>
         </figure>
@@ -90,5 +93,6 @@
 <div id="status" role="status">正在载入对照图</div>
 <script type="application/json" id="data"><!--DATA--></script>
 <script>/*SCRIPT*/</script>
+<!--STREAM-->
 </body>
 </html>

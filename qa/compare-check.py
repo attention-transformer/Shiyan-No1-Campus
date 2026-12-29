@@ -1,13 +1,15 @@
 """Check the actual pair of pages, with desktop and emulated touch viewports."""
+from version import game_file
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-import json,re,hashlib,sys,os
+import json,re,hashlib,sys,os,base64
+from urllib.parse import urlsplit
 home=Path(__file__).resolve().parents[1]
 report=home/'qa'/'review'
 report.mkdir(parents=True,exist_ok=True)
 dist=Path(os.environ.get('CAMPUS_DIST') or home/'dist').resolve()
 file=dist/'十堰一中·逐项对照.html'
-game=dist/'十堰一中·四季漫游 3.2.1.html'
+game=dist/game_file
 data=json.loads((home/'compare'/'guide.json').read_text(encoding='utf8'))
 target=os.environ.get('CHECK_URL') or file.as_uri()
 summary={'sha256':hashlib.sha256(file.read_bytes()).hexdigest(),'game':hashlib.sha256(game.read_bytes()).hexdigest(),'pages':[],'errors':[]}
@@ -15,8 +17,12 @@ errors=summary['errors']
 def mark(page):
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.on('console',lambda m:errors.append(m.text[:150]) if m.type=='error' else None)
-    page.on('request',lambda r:errors.append('External resource '+r.url[:128]) if r.url.startswith('http') and not r.url.startswith('http://127.0.0.1:') else None)
+    page.on('request',lambda r:errors.append('External resource '+r.url[:128]) if r.url.startswith('http') and urlsplit(r.url).netloc!=urlsplit(target).netloc else None)
+def ready(p):
+    p.wait_for_function("document.querySelector('#scene').getAttribute('aria-busy')==='false'")
+    assert p.locator('#no-image').is_hidden()
 def checks(p):
+    ready(p)
     p.wait_for_function("""()=>[...document.querySelectorAll('img')].every(x=> x.hidden||x.parentElement.hidden||x.complete&&x.naturalWidth>0)""")
     assert p.evaluate("document.getElementById('no-image').hidden")
     failures=p.evaluate("""()=>{
@@ -38,13 +44,75 @@ def checks(p):
     assert not failures,(p.url,failures)
 def show(p,v):
     btn=p.locator('button[data-mode="'+v+'"]')
-    btn.click()
+    btn.click();ready(p)
     assert btn.get_attribute('aria-pressed')=='true'
     checks(p)
 def open_item(p,i,mini):
     if mini:p.select_option('#picker',str(i))
     else:p.locator('nav a').nth(i-1).click()
     p.wait_for_function("n=>document.querySelector('[aria-current]').getAttribute('href')==='#'+n",arg=i)
+def sequence(p,mini):
+    # UX-06. Start with no fragment. Exercise the real history and a bad URL.
+    def committed(n):
+        key=f'{n:02d}'
+        p.wait_for_function("""key=>document.querySelector('#scene').getAttribute('aria-busy')==='false'&&
+            document.querySelector('#new').dataset.image===key+'-b'&&document.querySelector('#old').dataset.image===key+'-a'""",arg=key)
+        assert p.locator('#topic').inner_text()==data[n-1]['name']
+        assert p.locator('#match').get_attribute('href').endswith('#match='+str(n))
+        assert p.locator('#picker').input_value()==str(n)
+        assert p.locator('#no-image').is_hidden()
+    committed(1)
+    open_item(p,2,mini);committed(2)
+    p.go_back();committed(1)
+    assert not urlsplit(p.url).fragment
+    p.go_forward();committed(2)
+    p.evaluate("location.hash='99'");committed(1)
+    assert p.locator('#notice').is_visible()
+    p.evaluate("location.hash='1'")
+    p.wait_for_function("document.querySelector('#notice').hidden")
+    # UX-25. Delay 16, force it to fail AFTER 23 is ready. Observe complete
+    # pairs in animation frames, then fail one new selection and retry it.
+    p.evaluate("""names=>{
+       const decode=HTMLImageElement.prototype.decode
+       let unblock
+       const stalled=new Promise(resolve=>unblock=resolve)
+       window.race={unblock,bad:[],late:false,fail:false}
+       HTMLImageElement.prototype.decode=async function(){
+         if(this.dataset.image==='16-b'){
+           race.late=true;await stalled
+           throw new Error('controlled stale decode')
+         }
+         if(this.dataset.image==='02-a'&&race.fail){
+           race.fail=false;throw new Error('controlled failure')
+         }
+         return decode.call(this)
+       }
+       const el=id=>document.getElementById(id)
+       function sample(){
+         const n=names.indexOf(el('topic').textContent)+1
+         const expected=String(n).padStart(2,'0')
+         const a=el('old'),b=el('new')
+         if(a.dataset.image!==expected+'-a'||b.dataset.image!==expected+'-b'||!a.naturalWidth||!b.naturalWidth||!a.width||!b.width)
+           race.bad.push([n,a.dataset.image,b.dataset.image])
+         race.frame=requestAnimationFrame(sample)
+       }
+       race.restore=()=>{cancelAnimationFrame(race.frame);HTMLImageElement.prototype.decode=decode}
+       sample()
+       location.hash='16'
+    }""",[r['name'] for r in data])
+    p.wait_for_function('race.late')
+    p.wait_for_function("!document.querySelector('#pending').hidden")
+    assert p.locator('#topic').inner_text()==data[0]['name']
+    p.evaluate("location.hash='23'");committed(23)
+    p.evaluate('race.unblock()');p.wait_for_timeout(85)
+    committed(23)
+    p.evaluate("race.fail=true;location.hash='2'")
+    p.wait_for_selector('#tryAgain')
+    assert p.locator('#topic').inner_text()==data[22]['name']
+    p.click('#tryAgain');committed(2)
+    p.evaluate("location.hash='1'");committed(1)
+    assert not p.evaluate('race.restore();race.bad'),p.evaluate('race.bad')
+    print('history, delayed decode and retry passed',flush=True)
 def snap(p,label):
     p.screenshot(path=report/f'comp-{label}.jpg',quality=93,full_page=True)
 with sync_playwright() as pw:
@@ -56,11 +124,32 @@ with sync_playwright() as pw:
     ctx.on('page',mark)
     p=ctx.new_page()
     p.set_default_timeout(10000)
-    p.goto(target+'#1',wait_until='load')
+    # Chromium normally evicts this 28 MB document from its inspector cache.
+    # Keep just this navigation in a separate recorder. Do not fetch it twice
+    # or intercept it, either would hide mistakes in the streamed response.
+    if target.startswith('http'):
+        recorder=ctx.new_cdp_session(p)
+        recorder.send('Network.enable',{'maxTotalBufferSize':96<<20,'maxResourceBufferSize':64<<20})
+        documents=[]
+        recorder.on('Network.responseReceived',lambda r: documents.append(r['requestId']) if r['type']=='Document' else None)
+    response=p.goto(target,wait_until='load',timeout=105000)
+    if target.startswith('http'):
+        assert response.ok,response.status
+        assert len(documents)==1
+        raw=recorder.send('Network.getResponseBody',{'requestId':documents[0]})
+        content=base64.b64decode(raw['body']) if raw['base64Encoded'] else raw['body'].encode('utf8')
+        received=hashlib.sha256(content).hexdigest()
+        assert received in (hashlib.sha256(file.read_bytes()).hexdigest(),hashlib.sha256((dist/'pages/compare/index.html').read_bytes()).hexdigest())
+        recorder.detach()
+        del raw,content
+        if ismobile:assert received==summary['sha256']
+        summary['sha256']=received
     p.wait_for_selector('nav [aria-current]' if not ismobile else '#picker')
+    ready(p)
     assert p.locator('nav a').count()==23
+    sequence(p,ismobile)
     refs=p.locator('button[data-mode="ref"]').is_visible()
-    reportRow={'touch':ismobile,'items':0,'references':refs}
+    reportRow={'touch':ismobile,'items':0,'references':refs,'history':True,'delayed_decode':True,'retry':True}
     for i,r in enumerate(data,1):
       if i!=1:open_item(p,i,ismobile)
       assert p.locator('#topic').text_content()==r['name']
@@ -95,7 +184,7 @@ with sync_playwright() as pw:
       if not ismobile or i in [1,10,13,14,15,16,17,19,21,23]:
         show(p,'foot')
         for j,s in enumerate(r['stops']):
-          if j:p.locator('#variants button').nth(j).click()
+          if j:p.locator('#variants button').nth(j).click();ready(p)
           assert p.locator('#land').get_attribute('href').endswith('#place='+str(s))
           assert p.locator('#new').get_attribute('data-image')=='p'+str(s)
           checks(p)
@@ -153,6 +242,6 @@ with sync_playwright() as pw:
   b.close()
 print('errors',errors,flush=True)
 assert not errors
-path='compare-local' if target.startswith('file:') else 'compare-web'
-(report/(path+'.json')).write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf8')
+path=os.environ.get('RECEIPT') or ('compare-local' if target.startswith('file:') else 'compare-web')
+(report/(path+'.json')).write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n',encoding='utf8',newline='\n')
 
