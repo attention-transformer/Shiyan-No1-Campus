@@ -60,7 +60,9 @@ function frontage(style){
  })
  albedo.wrapS=albedo.wrapT=lit.wrapS=lit.wrapT=T.RepeatWrapping
  const m=new T.MeshLambertMaterial({map:albedo,emissiveMap:lit,emissive:0xffffff,emissiveIntensity:0})
- m.customProgramCacheKey=()=>String(style)
+ // Only the grid dimensions specialize the shader. Facades keep
+ // independent day and night maps even when their grid matches.
+ m.customProgramCacheKey=()=>'city-'+cols+'x'+rows
  m.onBeforeCompile=s=>{
   s.uniforms.night=uniforms.night
   // Normalise the number of bays and floors by physical size, with complete

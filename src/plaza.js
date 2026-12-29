@@ -99,14 +99,16 @@ export const plazaGLSL=`
    float walk=1.-smoothstep(.50,.55,abs(axis-1.82));
    vec3 left=mix(vec3(.203,.25,.31),vec3(.421,.475,.51),tone);
    vec3 dark=mix(vec3(.143,.173,.212),vec3(.258,.301,.351),.38+.29*tone);
-   if(axis<3.77||body>.0){
+   // The inlaid rings sit entirely inside the tiled diamond
+   // (7.01 * sqrt(2) < 10.76). Shade each fragment only once.
+   if(r<7.01){
+     left=mix(vec3(.248,.284,.32),vec3(.543,.594,.62),radial);
+     seam=tile*1.12;
+     left+=.065*squareValue(floor(center/.646));
+   }else if(axis<3.77||body>.0){
      left=mix(left,dark,max(body,cross));
      if((center.y<1.24||uvx.x>4.)&&r>10.)left+=walk*vec3(.18,.19,.21);
      seam=tile*1.12;
-   }
-   if(r<7.01){
-     left=mix(vec3(.248,.284,.32),vec3(.543,.594,.62),radial);
-     left+=.065*squareValue(floor(center/.646));
    }
    return left*(.49+.913*aggregate)*(.865+.18*stain+.13*(tone-.5)*fade-.32*seam+.13*noise);
  }
