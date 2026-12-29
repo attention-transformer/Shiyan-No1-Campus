@@ -148,7 +148,7 @@ export function environment(renderer,{sun,fill}){
   rain.set(weather)
   renderer.shadowMap.needsUpdate=true
  }
- function update(camera,t,quality){
+ function update(camera,t,quality,includePrecipitation=true){
   sky.mesh.position.copy(camera.position)
   followTrees(camera,sky,quality)
   uniforms.reflectionSteps.value=quality==='eco'?9:quality==='high'?25:21
@@ -160,7 +160,7 @@ export function environment(renderer,{sun,fill}){
   const layer=smooth(26,110,height)
   const upper=Math.min(fog*(state.weather==='clear'?.418:state.weather==='partly'?.732:1),.002968)
   scene.fog.density=mix(fog,upper,layer)*(1-clamp(height/333)*.591)
-  rain.update(camera,t,quality==='eco')
+  if(includePrecipitation)rain.update(camera,t,quality==='eco')
  }
  set(state)
  return {set,update,state,sky,sun,get revision(){return revision}}

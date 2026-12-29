@@ -6,7 +6,7 @@ import {monument,treesInPlaza} from './plaza.js'
 // One local reflection probe at the sculpture. Captured when first approaching it
 // or when switching weather, never on every animation frame.
 const env={value:null},live={value:0}
-let probe=null,cached='',lastUpdate=-Infinity
+let probe=null,cached='',detail='',lastUpdate=-Infinity
 export const polished=new T.MeshStandardMaterial({color:0xb5c0cb,metalness:.80,roughness:.194})
 polished.onBeforeCompile=s=>{
  Object.assign(s.uniforms,{artCube:env,live,night:uniforms.night})
@@ -20,14 +20,22 @@ polished.onBeforeCompile=s=>{
   outgoingLight=outgoingLight*.53+ref*(.916+.26*glint);
   #include <opaque_fragment>`)
 }
+// A sun refresh can happen inside the first cube face. The sculpture
+// must keep casting a shadow without ever sampling its own reflection.
+const silhouette=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false})
 function reflects(o){
  return o.material!==polished&&!o.isReflector&&o.name!=='园中水面'&&!o.isSprite&&!o.isPoints&&!o.isLine
 }
-export function reflectArt(renderer,camera,state,quality,sky,sight){
+export function reflectArt(renderer,camera,state,quality,prepareView,sight){
  const [x,z]=south(...monument)
- if(Math.hypot(camera.position.x-x,camera.position.z-z,camera.position.y-S)>79||quality==='eco')return
  const key=state.season+state.weather+state.minute
- if(key===cached)return
+ // Eco and distant views reuse a valid image if available. A previously
+ // cached snow or night sky must not leak into a different environment.
+ if(quality==='eco'||Math.hypot(camera.position.x-x,camera.position.z-z,camera.position.y-S)>79){
+  live.value=Number(key===cached)
+  return
+ }
+ if(key===cached&&detail===quality){live.value=1;return}
  if(state.manual&&performance.now()-lastUpdate<118)return true
  const size=renderer.capabilities.maxTextureSize>=4096?256:128
  if(!probe){
@@ -36,18 +44,24 @@ export function reflectArt(renderer,camera,state,quality,sky,sight){
    probe=new T.CubeCamera(.1,2900,target)
    env.value=probe.renderTarget.texture
  }
- const hidden=[]
- scene.traverse(o=>{if(o.visible&&!reflects(o)){hidden.push(o);o.visible=false}})
- const save=sky.mesh.position.clone()
+ // Reflected leaves, sky and nearby shadows must be computed at the
+ // actual sculpture. The direction of approach must not change the image.
  probe.position.set(x,S+3.8,z)
+ prepareView(probe)
+ const hidden=[],casters=[]
+ scene.traverse(o=>{
+  if(!o.visible||reflects(o))return
+  if(renderer.shadowMap.needsUpdate&&o.material===polished&&o.castShadow){
+   casters.push(o);o.material=silhouette
+  }else{hidden.push(o);o.visible=false}
+ })
  try{
-   sky.mesh.position.copy(probe.position)
    sight.probe(probe,renderer.shadowMap.needsUpdate)
    probe.update(renderer,scene)
-   cached=key;live.value=1;lastUpdate=performance.now()
+   cached=key;detail=quality;live.value=1;lastUpdate=performance.now()
  }finally{
-   sky.mesh.position.copy(save)
    hidden.forEach(o=>o.visible=true)
+   casters.forEach(o=>o.material=polished)
  }
 }
 const steel='#dce4ec',rng=random(714901)

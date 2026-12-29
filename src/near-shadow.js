@@ -49,12 +49,12 @@ export function nearSun(renderer,scene,u){
  const previous=new T.Vector3(0,0,0),last=new T.Vector3(1e5,1e5,1e5)
  const row=new T.Vector3(),tex=half*2/size
  let disabled=false
- return function near(camera,quality,casters){
+ return function near(camera,quality,casters,probe=false){
    const eye=camera.position,sun=u.sunVector.value
    pitch.y=0
    if(disabled||quality==='eco'||u.night.value>.83||eye.y-levelAt(eye.x,eye.z)>39)return
    pitch.y=tex
-   if(last.distanceToSquared(eye)<81&&sun.distanceToSquared(previous)<1e-11)return
+   if(!probe&&last.distanceToSquared(eye)<81&&sun.distanceToSquared(previous)<1e-11)return
    last.copy(eye);previous.copy(sun)
    cam.position.copy(sun).multiplyScalar(500);cam.lookAt(0,0,0);cam.updateMatrixWorld()
    row.copy(eye).applyMatrix4(cam.matrixWorldInverse)

@@ -120,14 +120,18 @@ async function run(){
   loop?.invalidate()
  }
  const sight=visibility(scene,drawLib.solids,drawLib.fixedRoots)
+ function prepareView(eye){
+  const reflected=eye!==camera
+  climate.update(eye,t,quality,!reflected)
+  near(eye,quality,sight.casters,reflected)
+ }
  function draw(dt){
   renderer.info.reset()
   const paused=$('manual').open||$('atlas').open||$('climate').open
   nav.update(paused?0:dt)
   updateGardenDoor(camera)
-  climate.update(camera,t,quality)
-  near(camera,quality,sight.casters)
-  const pending=reflectArt(renderer,camera,climate.state,quality,climate.sky,sight)
+  const pending=reflectArt(renderer,camera,climate.state,quality,prepareView,sight)
+  prepareView(camera)
   sight.main(camera,renderer.shadowMap.needsUpdate)
   optics.draw(quality)
   return pending

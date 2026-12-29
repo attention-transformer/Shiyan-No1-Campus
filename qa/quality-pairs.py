@@ -84,7 +84,8 @@ def main():
     parser.add_argument('after',type=Path)
     parser.add_argument('out',type=Path)
     parser.add_argument('--channel',default='chrome')
-    parser.add_argument('--inspect',action='append',default=['summer-2','summer-47','summer-55','winter-51'],
+    parser.add_argument('--inspect',action='append',default=['summer-0','summer-2','summer-47','summer-55',
+                        'autumn-2','winter-2','winter-51','spring-2'],
                         help='Also compare exact colour values for this frame, e.g. winter-28')
     args=parser.parse_args()
     args.out.parent.mkdir(exist_ok=True,parents=True)

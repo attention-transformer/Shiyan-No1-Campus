@@ -1,4 +1,4 @@
-"""Rebuild the 3.2.1 baseline and an isolated surface control from the original tag.
+"""Rebuild 3.2.1, then isolate the surface corrections and plaza reflection fix.
 
 Requires a checkout with v3.2.1 and npm ci. No checkout, branch, dependency
 or tracked source is modified. This experiment belongs to the 3.3.0 release.
@@ -21,6 +21,35 @@ def digest(blob):
 def rebuild(folder):
     subprocess.run(['node','build.mjs'],cwd=folder,check=True)
     return (folder/'dist/十堰一中·四季漫游 3.2.1.html').read_bytes()
+
+def light_control(scene):
+    """Leave the old full-scene renderer, clocks, materials and shadow traversal in place."""
+    def edit(file,*edits):
+        text=file.read_text(encoding='utf8')
+        for a,b in edits:
+            assert text.count(a)==1,a
+            text=text.replace(a,b)
+        file.write_text(text,encoding='utf8',newline='\n')
+    statue=scene/'src/statue.js'
+    # Only transplant the capture code. The model itself remains in the old source.
+    capture='const silhouette='
+    old=statue.read_text(encoding='utf8')
+    new=(root/'src/statue.js').read_text(encoding='utf8')
+    code=new[new.index(capture):new.index('const steel=')]
+    edit(statue,(old[old.index('export function reflectArt'):old.index('const steel=')],code))
+    edit(statue,('prepareView,sight){','prepareView){'),
+         ('   sight.probe(probe,renderer.shadowMap.needsUpdate)\n',''))
+    edit(scene/'src/near-shadow.js',('function near(camera,quality){','function near(camera,quality,probe=false){'),
+         ('if(last.distanceToSquared(eye)','if(!probe&&last.distanceToSquared(eye)'))
+    edit(scene/'src/main.js',("""  climate.update(camera,t,quality)
+  near(camera,quality)
+  reflectArt(renderer,camera,climate.state,quality,climate.sky)""","""  function prepareView(eye){
+   climate.update(eye,t,quality)
+   near(eye,quality,eye!==camera)
+  }
+  reflectArt(renderer,camera,climate.state,quality,prepareView)
+  prepareView(camera)"""))
+    return rebuild(scene)
 
 def main():
     if not __debug__:
@@ -58,10 +87,13 @@ def main():
                                    encoding='utf8',newline='\n')
         (scene/plaza).write_bytes((root/plaza).read_bytes())
         control=rebuild(scene)
+        lit=light_control(scene)
     report=dict(source=digest(original),originalRebuilt=True,control=digest(control),
-                patches=[profile,plaza],pondSpan=span)
+                patches=[profile,plaza],pondSpan=span,lit=digest(lit),
+                additionalPatches=['src/statue.js','src/near-shadow.js','src/main.js'])
     (out/'3.2.1.html').write_bytes(original)
     (out/'surfaces-only.html').write_bytes(control)
+    (out/'surfaces-and-light.html').write_bytes(lit)
     (out/'surface-reference.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf8',newline='\n')
     print(report)
 
