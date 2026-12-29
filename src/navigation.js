@@ -3,7 +3,7 @@ import {fish} from './fish-plan.js'
 import {walking,eyeHeight,walkDefaults} from './walking.js'
 import {inLot,lotWest,lotEast,rimZ} from './lot-plan.js'
 import {turn,noticeLine} from './bend-plan.js'
-import {gym,ridge} from './site.js'
+import {gym,ridge,trackStone} from './site.js'
 import {trails} from './trails.js'
 import {clamp,mix,smooth,levelAt,south,H,S,northGate,entry,gateLevel,safePoint,walkable,obstacle} from './site.js'
 const at=(u,v,h)=>{let [x,z]=south(u,v);return [x,S+h,z]}
@@ -151,12 +151,13 @@ export function area(x,z){
 }
 export const tour=[
  ['南校门',at(-32.15,128,-1.411),at(-32.68,118,-1.27),at(-34,100,3.16)],
- ['雕塑广场',at(12.85,67.25,5.46),at(3.68,68.93,3.48),at(4.35,57.65,3.63)],
+ // Keep the travelling camera on the plaza side of the tree seat at (9.94, 68.97).
+ ['雕塑广场',at(16.5,61.4,5.46),at(4.35,67.3,3.48),at(4.35,57.65,3.63)],
  ['教学广场',at(15,25,6),at(-13,22,4),at(-10,-37,12)],
  ['尖顶与圆顶',at(28,136,66),at(-12,124,55),at(-21,16,8)],
  ['山间体育馆',[24,20,185],[38,14,176],[41,2,119]],
  ['穿过林荫坡道',[9.27,-5.85,118],[8.61,-3.385,94],[9.68,-.06,62],56],
- ['天道酬勤',[-13.826,1.874,55.26],[-21.117,1.767,55.87],[-34.612,1.757,51.826],43],
+ ['天道酬勤',[-13.826,1.874,55.26],[-21.117,1.767,55.87],[-34.612,1.757,51.826],43,[trackStone[0],1.31,trackStone[1]]],
  ['蓝色跑道',[80,6,34],[60,5,40],[-54,4,-17]],
  ['彩色看台',[-10,3,-19],[9,3,-19],[0,6.4,-59]],
  ['体育中心',[-35,5,26],[-47,3,19],[-92,6,-12]],
@@ -169,34 +170,52 @@ export const tour=[
  ['林下水景',at(-9.8,91,2.23),at(-10.8,87.5,2.74),at(7,86.5,1.72)]
 ]
 export const northAngle=Math.atan2(-.968,-.251)
+// Keep the feet at the same safe landing. Centre the lettering that
+// would otherwise fall outside a phone's narrow horizontal field of view.
+stops[3].closeUp=[...south(-59.53,56.57),8.382,55]
+stops[9].closeUp=[...south(30.58,64.54),3.585,48]
+stops[47].closeUp=[...trackStone,1.31,43.4]
+stops[55].closeUp=[-143.92,-46.1,2.1,54]
+stops[57].closeUp=[-170.677,-24.848,3.31,61.6]
+// Even at 16:9, leave some room on the right for the door of 秋实园.
+function reframe(p,aspect){
+ if(!p?.closeUp)return p
+ const [a,b,h,lens]=p.closeUp
+ const wide=smooth(.83,p===stops[57]?2.52:1.56,aspect)
+ if(wide===1)return p
+ return {...p,a:mix(a,p.a,wide),b:mix(b,p.b,wide),h:mix(h,p.h,wide),lens:aspect<=1.14?lens:p.lens}
+}
 const eye=eyeHeight, pitchLimit=1.53
 export function createNavigator(camera,onchange){
  const s={mode:'orbit',x:0,y:1.66,z:0,yaw:0,pitch:0,fov:58,look:[0,0,0],distance:140,step:0,progress:0,paused:false,home:true,route:-1,walked:0,speed:1}
  const keys=new Set(),stick={x:0,y:0,lift:0},history=[]
  const preferences={...walkDefaults}
+ let interrupted=null
  const walker=walking(s,keys,stick,preferences,move)
- function clear(){keys.clear();stick.x=stick.y=stick.lift=0;walker.stop()}
+ function clear(){keys.clear();stick.x=stick.y=stick.lift=0;walker.stop();stick.cancel?.()}
  function aim(eyePos,target){
   const [x,y,z]=eyePos,dx=target[0]-x,dy=target[1]-y,dz=target[2]-z
   Object.assign(s,{x,y,z,yaw:Math.atan2(dx,-dz),pitch:Math.atan2(dy,Math.hypot(dx,dz)),distance:Math.hypot(dx,dy,dz),look:target.slice()})
  }
  function home(){
-  clear();s.mode='orbit';s.home=true;s.route=-1;s.lift=camera.aspect<1.08?0:.24
+  clear();interrupted=null;s.mode='orbit';s.home=true;s.route=-1;s.lift=camera.aspect<1.08?0:.24
   if(camera.aspect<1.08){aim([98,135,207],[-61,12,-10]);s.fov=56}
   else {aim([-35.8,113.5,235.2],[-64.49,6,0]);s.fov=clamp(43*1.778/camera.aspect,42.64,59)}
   onchange?.(s)
  }
  function changeMode(mode){s.mode=mode;if(mode!=='tour')s.route=-1;s.home=false;clear();onchange?.(s)}
- function land(x,z,dir,tilt=0){
-  const pos=safePoint(x,z)
+ function land(x,z,dir,tilt=0,limit=9){
+  const pos=safePoint(x,z,limit)
   if(!pos)return false
   ;[s.x,s.z]=pos;s.y=levelAt(s.x,s.z)+eye;s.yaw=dir??s.yaw;s.pitch=tilt;s.fov=preferences.fov
   walker.reset()
+  interrupted=null
   history.length=0;history.push(pos)
   changeMode('walk');return true
  }
  function visit(i){
-  let p=typeof i==='number'?stops[i]:i
+  const stop=typeof i==='number'?stops[i]:i
+  let p=reframe(stop,camera.aspect)
   if(p===stops[0]&&camera.aspect<.92)p=point('南校门',...entry(0,Math.min(37,15.9/camera.aspect)),...entry(),4.55)
   if(p===stops[28]&&camera.aspect<1.05){
     // Portrait framing includes the pier, the main gap and enough street
@@ -209,11 +228,15 @@ export function createNavigator(camera,onchange){
     p=point(p.name,garage.mid,garage.front+distance,garage.mid,24.64,1.45,'',62)
   }
   if(!p)return false
-  const xy=safePoint(p.x,p.z)
+  const xy=safePoint(p.x,p.z,9)
   if(!xy)return false
   const [x,z]=xy
   const ok=land(x,z,Math.atan2(p.a-x,z-p.b),Math.atan2(p.h-eye+(p.name==='南校门'?gateLevel-levelAt(x,z):0),Math.hypot(p.a-x,p.b-z)))
-  if(ok&&p.lens)s.fov=camera.aspect>1.14?p.lens:Math.min(78,p.lens*1.41)
+  if(ok&&p.lens){
+   s.fov=camera.aspect>1.14?p.lens:Math.min(78,p.lens*1.41)
+   // Fit both jambs and the countdown from one position, even on a tall phone.
+   if(stop===stops[55])s.fov=clamp(360/Math.PI*Math.atan(.414/camera.aspect),s.fov,96)
+  }
   return ok
  }
  function back(){
@@ -222,10 +245,12 @@ export function createNavigator(camera,onchange){
   ;[s.x,s.z]=history[idx];history.splice(idx+1);s.y=levelAt(s.x,s.z)+eye;clear();walker.reset();return true
  }
  function guide(i=0){
+  interrupted=null
   s.route=-1;s.step=(i+tour.length)%tour.length;s.progress=0;s.paused=false;s.fov=camera.aspect<1?67:55
   updateShot(0);changeMode('tour')
  }
  function follow(i=0){
+  interrupted=null
   s.route=(i+trails.length)%trails.length;s.progress=0;s.paused=false;s.fov=camera.aspect<1?77:64
   updateShot(0);changeMode('tour')
  }
@@ -240,17 +265,36 @@ export function createNavigator(camera,onchange){
   }
   if(!s.paused)s.progress+=dt/10.5
   if(s.progress>=1){guide(s.step+1);return}
-  const [,a,b,c,lens]=tour[s.step],k=smooth(0,1,s.progress)
+  const [,a,b,c,lens,focus]=tour[s.step],k=smooth(0,1,s.progress)
   if(lens)s.fov=camera.aspect>1?lens:Math.min(76,lens*1.416)
-  aim(a.map((v,j)=>mix(v,b[j],k)),c)
+  const pos=a.map((v,j)=>mix(v,b[j],k))
+  if(focus){
+    const wide=smooth(.97,2.3,camera.aspect)
+    aim(pos,focus.map((v,j)=>mix(v,c[j],wide)))
+  }else aim(pos,c)
+ }
+ function toggleTour(){
+  if(s.mode!=='tour'){
+   if(!interrupted)return guide()
+   const saved=interrupted
+   interrupted=null
+   Object.assign(s,saved,{paused:false})
+   updateShot(0);changeMode('tour')
+   return
+  }
+  if(s.paused&&s.progress===1)s.progress=0
+  s.paused=!s.paused
+  onchange?.(s)
  }
  function mode(m){
-  if(m==='tour')return guide()
+  if(m==='tour')return toggleTour()
   if(m===s.mode)return
+  const resume=s.mode==='tour'?tourState():interrupted
   if(m==='walk'){
-   if(s.home){visit(0);return}
-   if(s.mode==='orbit')land(s.look[0],s.look[2],s.yaw)
-   else land(s.x,s.z,s.yaw)
+   if(s.home)return visit(0)
+   const [x,z]=s.mode==='orbit'?[s.look[0],s.look[2]]:[s.x,s.z]
+   // Switching from the air can start above a wide roof. A map pin still requires an exact safe point.
+   if(!land(x,z,s.yaw,0,400))return false
   }else if(m==='orbit'){
    s.lift=0
    if(s.y-levelAt(s.x,s.z)<20){
@@ -262,8 +306,18 @@ export function createNavigator(camera,onchange){
    }
    s.fov=53;changeMode(m)
   }else {if(s.mode==='orbit')s.pitch+=s.lift*smooth(52,246,s.distance);s.fov=64;changeMode('fly')}
+  interrupted=resume
+  return true
  }
- function manual(){if(s.mode==='tour')mode('fly');s.home=false}
+ function manual(){
+  if(s.mode==='tour'){
+    // Keep the key that interrupted the tour down until its real keyup.
+    const pressed=[...keys]
+    mode('fly')
+    for(const key of pressed)keys.add(key)
+  }
+  s.home=false
+ }
  function turn(dx,dy){
   manual()
   const orbit=s.mode==='orbit'
@@ -338,6 +392,48 @@ export function createNavigator(camera,onchange){
   if(camera.near!==near||s.fov!==camera.fov){camera.fov=s.fov;camera.near=near;camera.updateProjectionMatrix()}
   camera.updateMatrixWorld()
  }
- function view(from,to,fov=55){aim(from,to);s.fov=fov;changeMode('fly');update(0)}
- return {s,keys,stick,walker,preferences,clear,home,mode,land,visit,back,guide,follow,trails,turn,shift,zoom,update,view}
+ function view(from,to,fov=55){interrupted=null;aim(from,to);s.fov=fov;changeMode('fly');update(0)}
+ // A tour bookmark is independent of the short footstep trail (R).
+ function tourState(source=s){
+  const {route,step,progress,speed,fov}=source
+  return {route,step,progress:progress===1?0:progress,speed,fov}
+ }
+ function snapshot(){
+  return {pose:{...s,look:s.look.slice()},interrupted,
+    steps:s.mode==='walk'?history.slice():[],zoomed:s.mode==='walk'&&walker.zoomed()}
+ }
+ function validTour(p){
+  return p&&Number.isInteger(p.route)&&p.route>=-1&&p.route<trails.length&&
+   Number.isInteger(p.step)&&!!tour[p.step]&&Number.isFinite(p.progress)&&p.progress>=0&&p.progress<=1&&
+   [1,1.5,2,.75].includes(p.speed)&&Number.isFinite(p.fov)&&p.fov>=1&&p.fov<=110
+ }
+ function restore(saved){
+  const p=saved?.pose,steps=saved?.steps??[]
+  // Allow for the longest orbit arm, including cameras outside the campus.
+  const inside=n=>Number.isFinite(n)&&Math.abs(n)<=1800
+  const tuple=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(inside)
+  if(!validTour(p)||!['walk','fly','tour','orbit'].includes(p.mode)||
+     ![p.x,p.y,p.z,p.pitch,p.distance,p.lift??0].every(inside)||!Number.isFinite(p.yaw)||
+     !tuple(p.look,3)||typeof p.home!=='boolean'||(p.home&&p.mode!=='orbit')||
+     (saved.interrupted!=null&&!validTour(saved.interrupted))||
+     !Array.isArray(steps)||steps.length>100||steps.some(pos=>!tuple(pos,2))||
+     (p.mode==='walk'&&!walkable(p.x,p.z)))return false
+  clear()
+  if(p.home){home();s.speed=p.speed;return true}
+  const {mode,x,y,z,fov,yaw,pitch,distance,lift,route,step,speed,progress}=p
+  Object.assign(s,{mode,x,y,z,fov,yaw,pitch,distance,lift,route,step,speed,progress,
+    home:false,paused:false,look:p.look.slice()})
+  interrupted=saved.interrupted?tourState(saved.interrupted):null
+  history.length=0
+  if(p.mode==='tour')s.paused=true
+  if(p.mode==='walk'){
+   walker.reset();s.y=levelAt(p.x,p.z)+eye
+   if(saved.zoomed===true)walker.zoom(p.fov)
+   history.push(...steps)
+  }
+  update(0);onchange?.(s)
+  return true
+ }
+ return {s,keys,stick,walker,preferences,clear,home,mode,land,visit,back,guide,follow,trails,turn,shift,zoom,update,view,
+   snapshot,restore,toggleTour,canBack:()=>s.mode==='walk'&&history.length>1,canResume:()=>!!interrupted}
 }

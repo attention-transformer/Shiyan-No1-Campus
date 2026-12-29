@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {TessellateModifier} from 'three/addons/modifiers/TessellateModifier.js'
-import {random,TAU} from './site.js'
+import {random,TAU,trackStone} from './site.js'
 import {pen,paint,mat,tune,greenery} from './geometry.js'
 import {lawn} from './groundcover.js'
 import rock from '../assets/diligence.glb'
@@ -41,7 +41,7 @@ function granite(){
  return tune(mat('#ffffff',{map:tex,roughness:.896,bumpMap:tex,bumpScale:.012}),'ground')
 }
 export async function trackMarker(asset){
- const p=pen.at(-27.442,49.675,-.374,.047)
+ const p=pen.at(...trackStone,-.374,.047)
  const root=await asset(rock,p,granite())
  root.updateWorldMatrix(true,true)
  const M=root.matrixWorld.clone().invert()

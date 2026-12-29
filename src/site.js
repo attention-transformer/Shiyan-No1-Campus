@@ -11,6 +11,7 @@ export {PI,TAU,clamp,mix,smooth,random,frame}
 export const base=frame(),south=frame(...layout.south),gym=frame(...layout.gym),knoll=layout.knoll
 export const northGate=frame(-322.26,-134.56,1.12),gardenKiosk=frame(-311.58,-85.7,.069)
 export const H=layout.roofLevel,S=layout.southLevel,roof=layout.deck
+export const trackStone=[-27.442,49.675]
 export const northLevel=H+thresholdRise
 // Four views of the gate constrain the rotation and grade approximately.
 export const streetAngle=layout.streetAngle,entry=south.at(-34,100,streetAngle),gateLevel=S-layout.gateDrop

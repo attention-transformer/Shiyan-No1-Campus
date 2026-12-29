@@ -62,7 +62,7 @@ export function walking(s,keys,stick,preferences,advance){
    }
    if(air<=0){
     air=vy=0
-    impact=preferences.bob?-.049:0
+    impact=preferences.bob&&!preferences.reduced?-.049:0
     if(preferences.footsteps)gait.onStep?.(s,1.15,true)
    }
   }
@@ -79,8 +79,8 @@ export function walking(s,keys,stick,preferences,advance){
      if(preferences.footsteps)gait.onStep?.(s,(.53+.43*clamp(s.speedMps/4.98))*(1-.54*crouch),false)
    }
   }
-  amplitude=mix(amplitude,preferences.bob&&air<=0?clamp(s.speedMps/3.58):0,1-Math.exp(-dt*19))
-  const sway=.026*amplitude*Math.sin(phase*2*PI)
+  amplitude=mix(amplitude,preferences.bob&&!preferences.reduced&&air<=0?clamp(s.speedMps/3.58):0,1-Math.exp(-dt*19))
+  const sway=preferences.reduced?0:.026*amplitude*Math.sin(phase*2*PI)
   s.y=floor+offset+eyeHeight-.557*crouch+air+impact+sway
   s.crouch=crouch;s.grounded=air<=0;s.jumping=!s.grounded
  }
@@ -88,5 +88,9 @@ export function walking(s,keys,stick,preferences,advance){
   const count=Math.ceil(dt*90)
   for(let i=0;i<count;i++)integrate(dt/count,x,z,run)
  }
- return Object.assign(gait,{stop,reset,jump,field,zoom,tick})
+ function settling(){
+  return queued>0||air>0||Math.abs(vx)+Math.abs(vz)>.007||Math.abs(offset)>.00001||
+    Math.abs(impact)>.00001||crouch>.00001||amplitude>.00001
+ }
+ return Object.assign(gait,{stop,reset,jump,field,zoom,tick,settling,zoomed:()=>manualZoom})
 }
