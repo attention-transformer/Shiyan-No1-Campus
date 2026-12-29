@@ -1,4 +1,5 @@
 """Build the per-location source log from the same information as the viewer."""
+from version import game_file, version
 import json
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
@@ -8,7 +9,7 @@ rows=read('compare/guide.json')
 sources=read('compare/sources.json')
 summary=read('qa/release.json')
 g=summary['garden']
-doc=['# 十堰一中 3.2.1 的 23 项实景核对','',
+doc=[f'# 十堰一中 {version} 的 23 项实景核对','',
      '依据最新可用的校方公开资料、历史照片和校友对 14 张旧模型截图的现场指认整理。截图只负责定位。标题下的链接会直接打开对应模型角度。每项的公开参考只支持照片或文字能辨认的部分，年份以资料标注为准。','',
      '全部 23 项都有模型改动与对应机位。部分项目只有口述和周边环境照，尚不能宣称全校经 2026 年实测或逐处实拍验收。第 19、21 项缺能看清目标本身的近照。','',
      '## 球场下面的车库','',
@@ -28,7 +29,7 @@ for row in rows:
     i=row['id']
     title=f"{i:02d}　{row['name']}"
     if row['figure']:title+='　图 '+str(row['figure'])
-    game='十堰一中·四季漫游 3.2.1.html'
+    game=game_file
     links=[f'[前后对照](<十堰一中·逐项对照.html#{i}>)',f'[修改后机位](<{game}#match={i}>)',f"[步行视角](<{game}#place={row['stops'][0]}>)"]
     if row['walk'] is not None:links.append(f"[路线](<{game}#walk={row['walk']}>)")
     doc.extend(['### '+title,'',' · '.join(links),'',row['change'],'',row['basis'],''])

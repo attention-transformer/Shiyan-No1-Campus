@@ -62,5 +62,5 @@ with sync_playwright() as pc:
       (run/f'g-{index}-{i}.jpg').write_bytes(base64.b64decode(raw))
  assert not errors
  b.close()
-(run/'garden-flat.json').write_text(json.dumps({'tests':cases,'flat':constraints['flat'],'geometry':geometry,'walks':walks,'errors':errors},ensure_ascii=False,indent=1),encoding='utf8')
+(run/'garden-flat.json').write_text(json.dumps({'tests':cases,'flat':constraints['flat'],'geometry':geometry,'walks':walks,'errors':errors},ensure_ascii=False,indent=1),encoding='utf8',newline='\n')
 

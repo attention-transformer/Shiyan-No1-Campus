@@ -1,7 +1,8 @@
 """Inspect the actual single-file release, including independent floor samples."""
+from version import game_file
 from harness import *
 from hashlib import sha256
-target_file=next((root/'dist').glob('*四季漫游*3.2.1.html'))
+target_file=root/'dist'/game_file
 summary={'sha256':sha256(target_file.read_bytes()).hexdigest(),'length':target_file.stat().st_size}
 with sync_playwright() as v:
  b,pg=start(v,960,540)
@@ -22,6 +23,8 @@ with sync_playwright() as v:
  print('trajectories',len(summary['model']['trajectories']),flush=True)
  summary['stairs']=test('steps.js')
  summary['pond']=test('pond-check.js')
+ summary['clearance']=test('water-clearance.js')
+ assert not summary['clearance']['failure'],summary['clearance']
  summary['landmarks']=test('changes.js')
  summary['garden']=test('garden-geometry.js')
  summary['garage']=test('garage-check.js')
@@ -43,15 +46,15 @@ with sync_playwright() as v:
  data=None
  path=test('routes.js',dict(delta=.5))
  summary['connections']=path
- (out/'paths.json').write_text(json.dumps(path,ensure_ascii=False,indent=1),encoding='utf8')
+ (out/'paths.json').write_text(json.dumps(path,ensure_ascii=False,indent=1),encoding='utf8',newline='\n')
  print('reach',path['samples'],len(path['result']),flush=True)
  result=test('validation.js',dict(combos=True,checkFrames=True,views=True))
  result['steps']=summary['stairs']
  result['errors']+=errors
  summary['changes']=dict(climates=len(result['climates']),minutes=len(result['minutes']),stops=len(result['stops']),tourSamples=len(result['tour']),frames=len(result['frames']),peakStill=max(f['still']['max'] for f in result['frames']),movingRatio=max(f['moving']['ratio'] for f in result['frames']))
  summary['errors']=result['errors']
- (out/'validation.json').write_text(json.dumps(result,ensure_ascii=False,indent=1),encoding='utf8')
- (out/'release.json').write_text(json.dumps(summary,ensure_ascii=False,indent=1),encoding='utf8')
+ (out/'validation.json').write_text(json.dumps(result,ensure_ascii=False,indent=1),encoding='utf8',newline='\n')
+ (out/'release.json').write_text(json.dumps(summary,ensure_ascii=False,indent=1),encoding='utf8',newline='\n')
  print('frames',summary['changes'],'errors',summary['errors'][:2],flush=True)
  b.close()
  assert len(path['result'])==len(result['stops'])==77 and all(not x['checks'] and x['adjust']<.01 and x['toReached']<.21 for x in path['result'])

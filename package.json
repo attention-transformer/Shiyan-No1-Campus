@@ -1,11 +1,12 @@
 {
   "name": "shiyan-no1-campus",
-  "version": "3.2.1",
+  "version": "3.3.0",
   "type": "module",
   "private": true,
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "verify": "python -X utf8 qa/verify.py"
   },
   "dependencies": {
     "three": "0.180.0"

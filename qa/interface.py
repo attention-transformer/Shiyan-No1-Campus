@@ -115,7 +115,7 @@ def tests(p,mob=False,channel='chrome'):
  exit_first_person()
  click('#help');capture('guide')
  page.select_option('#quality','eco');assert page.evaluate('campus.metrics().quality')=='eco'
- click('#hide');assert page.locator('#ui').is_hidden()
+ click('#hide');page.locator('#ui').wait_for(state='hidden',timeout=2000)
  if mob:page.touchscreen.tap(184,380)
  else:page.keyboard.press('i')
  assert page.locator('#ui').is_visible()

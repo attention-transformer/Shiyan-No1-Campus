@@ -48,7 +48,7 @@ with sync_playwright() as runner:
  pg.keyboard.down('c');ticks(27);low=state()['y'];pg.keyboard.up('c');ticks(47)
  assert .47<jump-low-.49<.62
  print('crouch',low-stopped['y'])
- tap('i');assert pg.locator('#ui').is_hidden()
+ tap('i');pg.locator('#ui').wait_for(state='hidden',timeout=2000)
  tap('i');assert pg.locator('#ui').is_visible()
  tap('m');no_lock()
  assert pg.locator('#atlas').is_visible()

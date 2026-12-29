@@ -1,8 +1,9 @@
+from version import game_file
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import time,sys,os,json,base64
 root=Path(__file__).resolve().parents[1]
-target=(root/'dist'/os.environ['SY_VERSION'] if os.getenv('SY_VERSION') else root/'dist'/'十堰一中·四季漫游 3.2.1.html').as_uri()
+target=os.getenv('CAMPUS_URL') or (root/'dist'/os.environ['SY_VERSION'] if os.getenv('SY_VERSION') else root/'dist'/game_file).as_uri()
 out=root/'qa'
 (out/'review').mkdir(exist_ok=True)
 def start(p,width=1440,height=900,mobile=False,channel='chrome',factor=1):
