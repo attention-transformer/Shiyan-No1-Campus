@@ -8,7 +8,7 @@ import {atGrade} from './ascent-plan.js'
 import {bankPoint} from './sidewalk-plan.js'
 import {smallTrees} from './teaching-garden-plan.js'
 import {fish,ginkgoGrove} from './fish-plan.js'
-import {pen,greenery,scene,uniforms} from './geometry.js'
+import {pen,greenery,addStaticBatch,uniforms} from './geometry.js'
 import {PI,TAU,base,gym,south,northGate,random,ground,trees,inCampus,onRoad,radius,crownDist,sightCrown,smooth} from './site.js'
 import {underBuilding} from './neighborhood.js'
 import {treesInPlaza,courtBeds} from './plaza.js'
@@ -55,7 +55,7 @@ function finishGrove(){
   m.computeBoundingSphere();m.boundingSphere.radius+=4
   ranges.push([m,new Float32Array(pigments)])
   if(geo===fine)fineGroups.push(m)
-  scene.add(m)
+  addStaticBatch(m)
  }
  parts.clear()
 }

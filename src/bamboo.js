@@ -3,9 +3,10 @@ import {mat,paint,metal,greenery,uniforms} from './geometry.js'
 import {TAU,PI,random} from './site.js'
 import {hang} from './groundcover.js'
 import {pendantCrown} from './weeping.js'
+let leafMap
 function sprays(){
  const r=random(48311)
- const map=paint(512,384,(g,w,h)=>{
+ const map=leafMap??=paint(512,384,(g,w,h)=>{
   g.lineCap='round'
   const leaf=(x,y,theta,len)=>{
    g.save();g.translate(x,y);g.rotate(theta)

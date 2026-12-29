@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {underBuilding} from './neighborhood.js'
 import {regHeight,canopyScale} from './region.js'
-import {paint,scene} from './geometry.js'
+import {paint,addStaticBatch} from './geometry.js'
 import {ground,random,TAU,PI,south,inCampus,onRoad,crownDist,sightCrown} from './site.js'
 // Foliage beyond the accessible paths has its own distant silhouettes and lighting.
 // The plates sit at static angles, so nothing rotates in lockstep with the viewer.
@@ -109,7 +109,7 @@ export function woodland(){
     tmp.position.set(x,y,z);tmp.rotation.set(tilt,a,0,'YXZ');tmp.scale.set(w,h,1);tmp.updateMatrix()
     obj.setMatrixAt(i,tmp.matrix);obj.setColorAt(i,c)
    })
-   obj.name='周边林地';obj.receiveShadow=true;obj.computeBoundingSphere();scene.add(obj)
+   obj.name='周边林地';obj.receiveShadow=true;obj.computeBoundingSphere();addStaticBatch(obj)
  }
  clusters.length=0
 }

@@ -45,9 +45,10 @@ export function practiceGoals(){
  }
 }
 
+let flagMap
 export function banner(f,px,pz,h,place){
  const count=34,rows=16,w=2.4,l=1.6
- const map=paint(720,480,(g,width,height)=>{
+ const map=flagMap??=paint(720,480,(g,width,height)=>{
    g.fillStyle='#dc171e';g.fillRect(0,0,width,height);g.scale(width/30,height/20)
    g.fillStyle='#ffdd02'
    function star(x,y,r,a){

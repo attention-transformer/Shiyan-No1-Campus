@@ -4,6 +4,7 @@ import {random} from './site.js'
 import {reflectedWater} from './garden.js'
 import {rim} from './fish-plan.js'
 import {fineShade} from './near-shadow.js'
+let mosaicMap
 function mosaics(){
  const r=random(4232)
  const tex=paint(512,512,(g,w,h)=>{
@@ -19,7 +20,7 @@ function mosaics(){
 }
 export function pondWater(q,rimShape=rim,name='高三部鱼池',fishCode='',splash='',poolHeight=.205){
  const points=rimShape
- const tile=mosaics()
+ const tile=mosaicMap??=mosaics()
  const o=reflectedWater(q,points,poolHeight,name)
  const pos=[],uv=[],idx=[]
  let l=0

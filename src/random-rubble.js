@@ -76,8 +76,9 @@ function surface(patches,bump){
   function fbm(x,y,n){
    x/=n;y/=n
    const i=Math.floor(x),j=Math.floor(y),p=x-i,q=y-j
-   const f=(u,v)=>noise[mod(u,w/n)+w*mod(v,h/n)]
-   return (f(i,j)*(1-p)+f(i+1,j)*p)*(1-q)+(f(i,j+1)*(1-p)+f(i+1,j+1)*p)*q
+   // n divides the tile. Only the right/bottom neighbour can wrap.
+   const next=i+1===w/n?0:i+1,row=j*w,below=j+1===h/n?0:row+w
+   return (noise[row+i]*(1-p)+noise[row+next]*p)*(1-q)+(noise[below+i]*(1-p)+noise[below+next]*p)*q
   }
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){
    const n=i+j*w,d=pixels.data,v=4*n

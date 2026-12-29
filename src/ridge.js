@@ -7,7 +7,11 @@ import {atSurface,barrier,median,railPath,rockFace,streetDetails,upperMedian,upp
 // follow the same mitres as the road. The outside edge meets the woods.
 export function ridgeRoad(masonry){
  const {sections,inside:inset,outside:outer}=ridge
- const paved=tune(mat('#7c8083',{roughness:.89}),'ground')
+ // White is an identity multiplier. A single texel lets the solid road
+ // share the large terrain program without introducing a second variant.
+ const white=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1)
+ white.needsUpdate=true
+ const paved=tune(mat('#7c8083',{roughness:.89,map:white}),'ground')
  paved.userData.paving=true
  const faces=new Map()
  function strip(name,m,s,t,ua,ub,pa,pb,qa,qb,ta=0,tb=1,ra=ta,rb=tb,shade=true){

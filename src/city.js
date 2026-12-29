@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {random,smooth} from './site.js'
-import {paint,pen,mat,mesh,city,uniforms,scene} from './geometry.js'
+import {paint,pen,mat,mesh,city,uniforms,addStaticBatch} from './geometry.js'
 import {district} from './neighborhood.js'
 import {regHeight} from './region.js'
 const rng=random(89438)
@@ -183,7 +183,7 @@ export function buildCity(){
  for(const [i,data] of types.entries()){
   const o=new T.InstancedMesh(base,frontage(i),data.length)
   for(let k=0;k<data.length;k++){o.setMatrixAt(k,data[k][0]);o.setColorAt(k,data[k][1])}
-  o.name='城市远景';scene.add(o)
+  o.name='城市远景';addStaticBatch(o)
  }
 }
 export function ridgeMaterial(i){

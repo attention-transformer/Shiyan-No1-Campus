@@ -121,8 +121,18 @@ tune(stucco,'roof');tune(glass,'glass');tune(curtainGlass,'glass');tune(lit,'lit
 export function mesh(geo,m,shadow=true,receive=true){
  const o=new T.Mesh(geo,m);o.castShadow=shadow;o.receiveShadow=receive;scene.add(o);return o
 }
+// Baked transforms do not move relative to the scene. Keep the root
+// stationary so Three does not force every descendant to recompute its
+// world transform. The gate, precipitation, camera and lights stay live.
+scene.matrixAutoUpdate=false
+export function addStaticBatch(object){
+ object.updateMatrix()
+ object.matrixAutoUpdate=false
+ scene.add(object)
+}
 const batches=new Map(),dummy=new T.Object3D(),tone=new T.Color(),up=new T.Vector3(0,1,0)
 const boxGeo=new T.BoxGeometry(),barGeo=new T.CylinderGeometry(.5,.5,1,8),roundGeo=new T.CylinderGeometry(.5,.5,1,32),ballGeo=new T.SphereGeometry(.5,12,8)
+const signMaps=new Map()
 const keycol=new Map(),bushCore=new T.IcosahedronGeometry(.506,0)
 // Frusta for pruned trees. Neither cut end is exposed at a fork.
 const branchGeo=new T.CylinderGeometry(.21,.5,1,6,1,true)
@@ -156,9 +166,9 @@ export function flush(){
   o.instanceMatrix.array.set(trans)
   o.instanceColor=new T.InstancedBufferAttribute(new Float32Array(colors),3)
   o.castShadow=cast;o.receiveShadow=m!==city;o.computeBoundingSphere()
-  scene.add(o)
+  addStaticBatch(o)
  }
- batches.clear()
+ batches.clear();signMaps.clear()
 }
 export class Pen{
  constructor(f=base,y=0){this.f=f;this.y=y}
@@ -189,7 +199,10 @@ export class Pen{
  sign(text,x,h,z,w,t,ink='#ad221d',bg='',font='bold',other={}){
   const vertical=other.vertical,ratio=w/t
   const pw=vertical?128:Math.min(2048,Math.max(72,Math.round(128*ratio))),ph=vertical?Math.min(2048,Math.round(128/ratio)):128
-  const map=paint(pw,ph,(g,W,H)=>{
+  // Share the raster only. Signs keep their own geometry, draw order,
+  // depth and opacity, even when a caption appears at several entrances.
+  const key=JSON.stringify([text,pw,ph,ink,bg,font,!!vertical])
+  const map=signMaps.get(key)??paint(pw,ph,(g,W,H)=>{
    if(bg){g.fillStyle=bg;g.fillRect(0,0,W,H)}
    g.fillStyle=ink;g.textAlign='center';g.textBaseline='middle'
    let chars=Array.from(text),step=(vertical?H:W)/chars.length
@@ -197,6 +210,7 @@ export class Pen{
    g.font=font+' '+size+'px "STKaiti","KaiTi","SimSun",serif'
    chars.forEach((ch,i)=>g.fillText(ch,vertical?W/2:step*(.5+i),vertical?step*(.55+i):H*.56))
   })
+  signMaps.set(key,map)
   const m=new T.MeshBasicMaterial({map,transparent:!bg,depthWrite:!!bg,alphaTest:bg?0:.04,toneMapped:false})
   return this.plane(x,h,z,w,t,m,false,false)
  }
@@ -206,6 +220,16 @@ export function paint(w,h,draw){
  const ctx=a.getContext('2d');draw(ctx,w,h)
  const tex=new T.CanvasTexture(a);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=12
  return tex
+}
+// Ask for the shared terrain program before the terrain is available.
+// No buffer, pixel or draw is submitted. The real meshes own it at release.
+export function preparePavement(compile){
+ if(!compile)return ()=>{}
+ const mapped=tune(mat(0xffffff,{map:new T.Texture()}),'ground')
+ mapped.userData.paving=true
+ const shape=new T.Mesh(new T.BufferGeometry(),mapped)
+ compile(shape)
+ return ()=>{mapped.dispose();mapped.map.dispose();shape.geometry.dispose()}
 }
 export function groundMat(map,roughness=.87){
  const m=tune(mat(0xffffff,{map,roughness}),'ground');surfaces.push([m,roughness]);return m
@@ -219,10 +243,15 @@ export function poly(points,indices,c,m=stucco,cast=true){
 }
 export const pen=new Pen()
 export function textureGrain(g,w,h,k=8){
- const data=g.getImageData(0,0,w,h),r=random(615)
- for(let j=0;j<data.data.length;j+=4){
-   let v=(r()-.5)*k
-   data.data[j]+=v;data.data[j+1]+=v;data.data[j+2]+=v
+ // Same seeded sequence, signed offsets and Uint8Clamped rounding as
+ // random(615). One array lookup per channel, no per-texel closure.
+ const image=g.getImageData(0,0,w,h)
+ const pixels=image.data,scale=k/4294967296
+ let seed=615
+ for(let j=0;j<pixels.length;j+=4){
+   seed=Math.imul(1664525,seed)+1013904223|0
+   const v=((seed>>>0)-2147483648)*scale
+   pixels[j]+=v;pixels[j+1]+=v;pixels[j+2]+=v
  }
- g.putImageData(data,0,0)
+ g.putImageData(image,0,0)
 }
