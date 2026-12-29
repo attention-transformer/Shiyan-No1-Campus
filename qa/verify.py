@@ -65,9 +65,11 @@ def verify():
     check('hit-test','hud-check',game,log/'hits.json')
     check('landscape-culling','visibility',game,log/'visibility.json')
     check('portrait-culling','visibility',game,log/'visibility-portrait.json','--portrait')
+    check('sun-culling','visibility',game,log/'visibility-sun.json','--sun','--steps','1')
     check('tour-frames','shots',game,log/'shots')
     check('hud','interface','desktop','mobile','edge','edgemobile')
     for channel in ['chrome','msedge']:
+        check(channel+'-plaza','plaza',game,log/channel/'plaza.json','--channel',channel)
         check(channel+'-reflections','probe',game,log/channel/'probe.json','--channel',channel)
         check(channel+'-mouse','firstperson',*(['edge'] if channel=='msedge' else []))
         check(channel+'-states','experience',log/channel,'--channel',channel)

@@ -8,7 +8,7 @@ import argparse, json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-script = """async stride=>{
+script = """async ([stride,sun])=>{
  const {renderer:r,nav,draw,climate,tour,stops,trails,camera}=campus
  const gl=r.getContext(),render=r.render
  campus.freeze()
@@ -25,6 +25,7 @@ script = """async stride=>{
  const records=[]
  function frame(k){
   full=k===1
+  if(sun)r.shadowMap.needsUpdate=true
   draw(0)
   const {calls,triangles}=r.info.render
   gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(pixels[k].buffer))
@@ -68,7 +69,7 @@ script = """async stride=>{
     }
   }
  }finally{r.render=render}
- return {w,h,records}
+ return {w,h,sun,records}
 }"""
 
 def main():
@@ -78,6 +79,7 @@ def main():
     cli.add_argument('--channel',default='chrome')
     cli.add_argument('--steps',type=int,default=3,choices=range(1,20))
     cli.add_argument('--portrait',action='store_true')
+    cli.add_argument('--sun',action='store_true',help='Recompute the directional shadow on every compared frame')
     args=cli.parse_args()
     with sync_playwright() as p:
         b=p.chromium.launch(channel=args.channel,args=['--enable-webgl','--ignore-gpu-blocklist'])
@@ -87,7 +89,7 @@ def main():
         g.on('pageerror',lambda e:errors.append(str(e)))
         g.goto(args.path.resolve().as_uri())
         g.wait_for_function('!!window.campus',timeout=120000)
-        data=g.evaluate(script,args.steps)
+        data=g.evaluate(script,[args.steps,args.sun])
         b.close()
     data['errors']=errors
     rows=data['records']
