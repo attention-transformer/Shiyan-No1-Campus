@@ -1,4 +1,5 @@
 """Make the presentation handout and a self-contained copy of the project story."""
+from version import game_file, version
 from pathlib import Path
 import re,shutil
 
@@ -6,10 +7,11 @@ root=Path(__file__).resolve().parents[1]
 dist=root/'dist'
 web='https://attention-transformer.github.io/Shiyan-No1-Campus/'
 source='https://github.com/attention-transformer/Shiyan-No1-Campus/'
-game='十堰一中·四季漫游 3.2.1.html'
+game=game_file
 review='十堰一中·逐项对照.html'
 story='项目历程.md'
 guide='漫游指南与还原说明.md'
+optimization='优化记录.md'
 photos='历程配图'
 
 def make_handout():
@@ -19,6 +21,8 @@ def make_handout():
     history=(root/'docs/history.md').read_text(encoding='utf8')
     def links(m):
         dest=m[1]
+        if dest.startswith(web+'v'):
+            return m[0]
         if dest.startswith(web+'compare/'):
             target=review+dest[len(web+'compare/'):]
         elif dest.startswith(web):
@@ -33,21 +37,36 @@ def make_handout():
             pictures[target]=local
         elif dest in ('../README.md','changes.md','../CREDITS.md'):
             target={'../README.md':guide,'changes.md':'23项实景核对.md','../CREDITS.md':'资料来源.md'}[dest]
+        elif dest in ('performance.md','history.md'):
+            target=optimization if dest=='performance.md' else story
+        elif dest=='measurements-'+version+'.json':
+            target='实测数据.json'
         elif dest.startswith('../'):
-            return ']('+source+('tree/' if dest.endswith('/') else 'blob/')+'v3.2.1/'+dest[3:]+')'
+            return ']('+source+('tree/' if dest.endswith('/') else 'blob/')+f'v{version}/'+dest[3:]+')'
         else:
             return m[0]
         return '](<'+target+'>)'
     history=re.sub(r'\]\(([^)]+)\)',links,history)
     history=history.replace('在线漫游','离线漫游').replace('返回首页','返回指南').replace('返回项目首页','返回指南')
     (dist/story).write_text(history,encoding='utf8',newline='\n')
-    text=f"""# 十堰一中 · 四季漫游 3.2.1
+    performance=(root/'docs/performance.md').read_text(encoding='utf8')
+    (dist/optimization).write_text(re.sub(r'\]\(([^)]+)\)',links,performance),encoding='utf8',newline='\n')
+    shutil.copyfile(root/'docs'/('measurements-'+version+'.json'),dist/'实测数据.json')
+    text=f"""# 十堰一中 · 四季漫游 {version}
 
 在电脑上解压整个离线包，用支持 WebGL 2 的 Chrome 或 Edge 打开 [{game}](<{game}>)。载入后点一下画面，移动鼠标就能转头，按 Esc 释放光标。也可以按住鼠标拖动。
 
 漫游页可以单独带走。要从[逐项对照](<{review}>)跳进校园，请把两个网页留在同一个目录，保留原文件名。打开[项目历程](<{story}>)可离线查看历次改动和配图。原文、外部资料和仓库中的代码链接需要联网。
 
-## 先去地下车库
+[优化记录](<{optimization}>)和[实测数据](<实测数据.json>)保留了本次与 3.2.1 的对比和复测条件。
+
+## 交给同学体验，再接着讲
+
+从[北门下坡](<{game}#walk=9>)。按 G 暂停，按 V 让同学自由走一段。交还鼠标时按 Esc，再按 G 接着播放。点错地点按 Z 回到刚才的机位。脚下走偏了按 R 沿原路退几步。
+
+系统把位置、环境和操作设置保留在当前标签页。意外刷新后，导览先暂停，确认位置后再继续。在[高三部鱼池](<{game}#place=41>)可以看清坡道下方的完整水面。在[雕塑广场](<{game}#shot=1>)换个季节，观察树影和雕塑反射。
+
+## 从球场下坡到地下车库
 
 [在坡道上拖动比较两版](<{review}#23>)　·　[站在原截图位置](<{game}#match=23>)　·　[直接到入口](<{game}#place=75>)
 

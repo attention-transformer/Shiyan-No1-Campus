@@ -1,8 +1,10 @@
 # 从北校门到地下车库 · 23 处改动
 
-[在线逐项对照](https://attention-transformer.github.io/Shiyan-No1-Campus/compare/)　·　[直接漫游](https://attention-transformer.github.io/Shiyan-No1-Campus/)　·　[下载完整离线包](https://github.com/attention-transformer/Shiyan-No1-Campus/releases/download/v3.2.1/Shiyan-No1-Campus-v3.2.1-offline.zip)　·　[资料来源](../CREDITS.md)　·　[返回项目首页](../README.md)
+[在线逐项对照](https://attention-transformer.github.io/Shiyan-No1-Campus/compare/)　·　[直接漫游](https://attention-transformer.github.io/Shiyan-No1-Campus/)　·　[下载完整离线包](https://github.com/attention-transformer/Shiyan-No1-Campus/releases/download/v3.3.0/Shiyan-No1-Campus-v3.3.0-offline.zip)　·　[资料来源](../CREDITS.md)　·　[返回项目首页](../README.md)
 
-每一对画面都取自三维模型。第 1 至 22 项左边为 3.0，右边为 3.2.1。第 23 项左边为 3.1，右边为 3.2.1。点开图片可放大查看，原始影像请通过条目下方的校方或其他公开链接查阅。校友提供的旧版截图仅用于指出位置。
+每一对画面都取自三维模型。第 1 至 22 项左边为 3.0，右边为 3.2.1。第 23 项左边为 3.1，右边为 3.2.1。点开图片可放大查看，同机位和步行链接打开 3.3.0，原始影像请通过条目下方的校方或其他公开链接查阅。校友提供的旧版截图仅用于指出位置。
+
+3.3.0 另有两组同机位新旧对照。可查看[高三部鱼池露出水面的变化与横屏按键布局](../README.md#更新与优化记录)，也可以[沿池岸走一遍](https://attention-transformer.github.io/Shiyan-No1-Campus/#walk=15)。原有 23 组图均保留。
 
 **定位**　[北校门与长下坡](#gate)　·　[高三部与楼间球场](#senior)　·　[体育馆与智苑](#garden)　·　[教学区、生活区与地下车库](#south)　·　[直接看智苑鱼塘](#pond)
 

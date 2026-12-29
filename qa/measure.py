@@ -5,7 +5,8 @@ See DEVELOPMENT.md for timing boundaries. No browser flags change the image qual
 from pathlib import Path
 from base64 import b64decode
 from playwright.sync_api import sync_playwright
-import argparse, json, statistics, platform, hashlib, math
+import argparse, json, platform, hashlib
+from segments import timing,play_segment
 
 parser=argparse.ArgumentParser()
 parser.add_argument('kind',choices=['startup','switch','routes','idle','views','same','gallery','pixels','controls'])
@@ -15,12 +16,16 @@ parser.add_argument('out',type=Path)
 parser.add_argument('--frames',type=Path,help='Save pixel-test frames and poses for local inspection')
 parser.add_argument('--match-cameras',action='store_true',
     help='Match the old point and tour camera settings in both builds')
+parser.add_argument('--verify-views',action='store_true',
+    help='Log camera matrices, lighting time and actual render size after each batch, and match all replays')
 parser.add_argument('--channel',default='chrome')
 parser.add_argument('--rounds',default=1,type=int)
 parser.add_argument('--seconds',default=60,type=float)
 args=parser.parse_args()
 if args.match_cameras and (args.before=='-' or args.kind not in ['pixels','views','switch','routes']):
     parser.error('--match-cameras requires both pages and a camera replay')
+if args.verify_views and (args.kind!='views' or not args.match_cameras):
+    parser.error('--verify-views requires views --match-cameras')
 results=[]
 def address(value):
     return value if '://' in value else Path(value).resolve().as_uri()
@@ -33,12 +38,6 @@ report={'experiment':args.kind,'system':platform.system(),'channel':args.channel
 def save():
     args.out.parent.mkdir(parents=True,exist_ok=True)
     args.out.write_text(json.dumps(report,ensure_ascii=False,indent=1),encoding='utf8',newline='\n')
-def quantile(values,f):
-    return round(sorted(values)[math.ceil(f*len(values))-1],3)
-def timing(dt):
-    return dict(frames=len(dt),elapsed=round(sum(dt),1),fps=round(1000*len(dt)/sum(dt),2),
-                p50=quantile(dt,.5),p95=quantile(dt,.95),p99=quantile(dt,.99),peak=round(max(dt),2),
-                over50=sum(x>50 for x in dt),over100=sum(x>100 for x in dt),over240=sum(x>240 for x in dt))
 def browser(p):
     b=p.chromium.launch(channel=args.channel,headless=True,args=['--enable-webgl','--ignore-gpu-blocklist','--no-first-run','--enable-precise-memory-info'])
     report['browser']=b.version
@@ -134,55 +133,12 @@ def startup(g,rec,switch=False):
         ready(g)
         rec['warm']=g.evaluate(summary)
 
-run_segment="""async ([kind,ms])=>{
- const {nav,climate,ui,renderer}=campus, clock=document.getElementById('clock')
- climate.set({season:'summer',time:'noon',weather:'clear'})
- nav.home()
- if(kind==='slope')nav.follow(9)
- if(kind==='pond')nav.visit(66)
- if(kind==='garage')nav.visit(75)
- if(kind==='statue')nav.guide(0)
- ui.update()
- await new Promise(done=>setTimeout(done,1300))
- let first=0,last=0,slot=0,dt=[],calls=[],factors=[],heap=0
- return await new Promise(resolve=>{
- function run(now){
-  if(!first)first=now
-  if(last){
-   dt.push(now-last);calls.push(renderer.info.render.calls)
-   if(dt.length%30===0){
-    heap=Math.max(heap,performance.memory?.usedJSHeapSize||0)
-    factors.push(campus.metrics().factor)
-   }
-  }
-  last=now
-  const elapsed=now-first
-  if(kind==='pond'){
-   clock.value=Math.round(720+420*Math.sin(elapsed*Math.PI/8400))
-   clock.dispatchEvent(new Event('input',{bubbles:true}))
-  }
-  if(kind==='statue'&&Math.floor(elapsed/5300)!==slot){
-   slot=Math.floor(elapsed/5300)
-   document.getElementById(slot%2?'next':'prev').click()
-  }
-  if(kind==='slope'&&nav.s.progress===1)nav.follow(9)
-  if(elapsed<ms)return requestAnimationFrame(run)
-  resolve({dt,calls,heap,factors,dpr:renderer.getPixelRatio(),...renderer.info.memory,programs:renderer.info.programs.length})
- }
- requestAnimationFrame(run)
- })
-}"""
 def routes(g,entry,idx):
     cases=['home','slope','pond','statue','garage']
     cases=cases[idx%5:]+cases[:idx%5]
     entry['cases']={}
     for name in cases:
-        data=g.evaluate(run_segment,[name,args.seconds*1000])
-        dt=data.pop('dt')
-        data.update(timing(dt))
-        data['calls']=statistics.median(data['calls'])
-        data['minFactor']=min(data['factors'] or [1])
-        data['maxFactor']=max(data.pop('factors') or [1])
+        data=play_segment(g,name,args.seconds)
         entry['cases'][name]=data
         print(name,data['fps'],data['p95'],data['minFactor'],flush=True)
         save()
@@ -244,7 +200,7 @@ def idle(g,entry):
     entry['wake']=g.evaluate('log.frames')
     assert entry['wake']>0
 
-gpu_replay="""async mode=>{
+gpu_replay="""async ([mode,inspect])=>{
  const {renderer:r,nav,climate,draw,stops,tour,trails}=campus
  const gl=r.getContext(),ext=gl.getExtension('EXT_disjoint_timer_query_webgl2')
  if(!ext)throw Error('GPU 查询不可用')
@@ -275,7 +231,16 @@ gpu_replay="""async mode=>{
   while(!gl.getQueryParameter(queries.at(-1),gl.QUERY_RESULT_AVAILABLE))await next()
   if(gl.getParameter(ext.GPU_DISJOINT_EXT))throw Error('计时被打断')
   const gpu=queries.map(q=>{const a=gl.getQueryParameter(q,gl.QUERY_RESULT);gl.deleteQuery(q);return a*1e-6})
-  rows.push({key,cpu,calls,gpu,hash})
+  const row={key,cpu,calls,gpu,hash}
+  if(inspect){
+   // Read after ending and collecting all timing queries, never in a timed draw.
+   const {camera,drawLib}=campus
+   const {season,weather,minute}=climate.state
+   row.pose={view:camera.matrixWorld.elements.slice(),projection:camera.projectionMatrix.elements.slice(),
+     clock:drawLib.uniforms.clock.value,season,weather,minute,
+     size:[gl.drawingBufferWidth,gl.drawingBufferHeight],ratio:r.getPixelRatio()}
+  }
+  rows.push(row)
  }
  if(mode==='same'){
   nav.visit(66);climate.set({minute:710})
@@ -408,9 +373,23 @@ with sync_playwright() as p:
             if args.kind=='idle':idle(g,entry)
             if args.kind=='controls':controls(g,entry)
             if args.kind=='pixels':pixels(g,entry)
-            if args.kind in ['views','same']:entry['gpu']=g.evaluate(gpu_replay,args.kind)
+            if args.kind in ['views','same']:entry['gpu']=g.evaluate(gpu_replay,[args.kind,args.verify_views])
             print(idx+1,version,entry.get('cold',{}).get('ready'),entry.get('warm',{}).get('ready'),entry.get('firstNext'),errors[:1],flush=True)
             assert not errors,errors[:2]
         finally:
             save()
             b.close()
+
+if args.verify_views:
+    reference=results[0]['gpu']
+    assert len(reference)==248 and len({e['key']for e in reference})==124
+    for session in results:
+        for a,b in zip(reference,session['gpu'],strict=True):
+            assert a['key']==b['key']
+            pose=b['pose']
+            assert pose['size']==[1920,1080] and pose['ratio']==1, (b['key'],pose)
+            assert pose==a['pose'], (session['round'],session['version'],b['key'],
+                [k for k,v in pose.items() if v!=a['pose'].get(k)])
+    report['verifiedBatches']=len(reference)*len(results)
+    save()
+    print('Verified',report['verifiedBatches'],'matched batches at 1920 x 1080')
