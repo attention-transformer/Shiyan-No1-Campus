@@ -20,12 +20,15 @@ polished.onBeforeCompile=s=>{
   outgoingLight=outgoingLight*.53+ref*(.916+.26*glint);
   #include <opaque_fragment>`)
 }
-export function reflectArt(renderer,camera,state,quality,sky){
+function reflects(o){
+ return o.material!==polished&&!o.isReflector&&o.name!=='园中水面'&&!o.isSprite&&!o.isPoints&&!o.isLine
+}
+export function reflectArt(renderer,camera,state,quality,sky,sight){
  const [x,z]=south(...monument)
  if(Math.hypot(camera.position.x-x,camera.position.z-z,camera.position.y-S)>79||quality==='eco')return
  const key=state.season+state.weather+state.minute
  if(key===cached)return
- if(state.manual&&performance.now()-lastUpdate<118)return
+ if(state.manual&&performance.now()-lastUpdate<118)return true
  const size=renderer.capabilities.maxTextureSize>=4096?256:128
  if(!probe){
    const type=renderer.extensions.has('EXT_color_buffer_float')?T.HalfFloatType:T.UnsignedByteType
@@ -34,11 +37,12 @@ export function reflectArt(renderer,camera,state,quality,sky){
    env.value=probe.renderTarget.texture
  }
  const hidden=[]
- scene.traverse(o=>{if(o.visible&&(o.material===polished||o.isReflector||o.name==='园中水面'||o.isSprite||o.isPoints||o.isLine)){hidden.push(o);o.visible=false}})
+ scene.traverse(o=>{if(o.visible&&!reflects(o)){hidden.push(o);o.visible=false}})
  const save=sky.mesh.position.clone()
  probe.position.set(x,S+3.8,z)
  try{
    sky.mesh.position.copy(probe.position)
+   sight.probe(probe,renderer.shadowMap.needsUpdate)
    probe.update(renderer,scene)
    cached=key;live.value=1;lastUpdate=performance.now()
  }finally{

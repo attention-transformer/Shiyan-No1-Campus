@@ -256,21 +256,22 @@ export function drawBase(g,map=false){
  }
 }
 const ice='#e9e8de'
-export function terrain(){
+export async function terrain(yieldFrame){
  const res=innerWidth<780?4:5
- const tex=paint(720*res,640*res,(g,w,h)=>{
+ const tex=paint(720*res,640*res,g=>{
   g.save();g.scale(res,res);g.translate(360,240)
-  drawBase(g);g.restore();textureGrain(g,w,h,15)
+  drawBase(g);g.restore()
  })
- const pos=[],uv=[],idx=[],rgb=[]
+ await yieldFrame()
+ const a=tex.image
+ textureGrain(a.getContext('2d'),a.width,a.height,15)
+ await yieldFrame()
+ const pos=[],uv=[],idx=[]
  const cols=360,rows=terrainZ.length-1
  for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){
   const x=2*j-360,z=terrainZ[i],k=i*(cols+1)+j
-  let y=topography(x,z)
-  if(Math.abs(x)<=90&&z>=-52&&z<=48)y=0
+  const y=Math.abs(x)<=90&&z>=-52&&z<=48?0:topography(x,z)
   pos.push(x,y,z);uv.push(j/cols,1-(z+240)/640)
-  const value=.973+.026*Math.sin(x*.16)*Math.sin(z*.28)
-  rgb.push(value,value,value)
   if(i>=rows||j>=cols||x>=-90&&x<90&&z>=-52&&z<48)continue
   if(x>=lotWest&&x<lotEast&&z>=32&&z<52)continue
   if(x===16&&z>=136&&z<=146)continue

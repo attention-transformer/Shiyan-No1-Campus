@@ -100,7 +100,7 @@ function onAnother(index,x,z,pad){
  }
  return false
 }
-export async function roadside(){
+export async function roadside(yieldFrame){
  const ivy=creeper(),ash=ashlar()
  // Inside of the hill bend is masonry, the valley side has a low railing.
  await printBoards()
@@ -111,6 +111,7 @@ export async function roadside(){
  retaining(0,4,10,-1,true,ivy,rock)
  verge()
  retaining(0,7,10,1,false,ivy,ash)
+ await yieldFrame()
  await arenaLot(rock)
  for(const side of [-1,1]){
    retaining(10,0,1,side,true,ivy,ash)

@@ -19,14 +19,14 @@ import gateBytes from '../assets/arch.glb'
 import domeBytes from '../assets/observatory.glb'
 import ribbonBytes from '../assets/ribbon.glb'
 import {PI,S,base,south,entry,gateLevel,knoll,lamps,ground,platform,roads} from './site.js'
-import {Pen,pen,scene,mesh,mat,metal,bulbs,stucco} from './geometry.js'
+import {Pen,pen,addScenery,mesh,mat,metal,bulbs,stucco} from './geometry.js'
 const wood='#75402e'
 const loader=new GLTFLoader()
 async function asset(bytes,p,material){
  const gltf=await loader.parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'')
  const root=gltf.scene;root.position.set(p.f.x,p.y,p.f.z);root.rotation.y=-p.f.a
  root.traverse(o=>{if(o.isMesh){o.name=bytes===gateBytes?'校门石构':bytes===domeBytes?'天文圆顶':bytes===ribbonBytes?'雕塑弧带':'园林构件';o.material=material;o.castShadow=true;o.receiveShadow=true}})
- scene.add(root);return root
+ addScenery(root);return root
 }
 function gateDetails(p){
  details(p)
@@ -117,7 +117,7 @@ function furnishings(){
  for(const [u,v] of [[-14.59,4.233],[17.6,2.15]])lamp(fish.at(u,v))
  seniorCourt()
 }
-export async function landmarks(){
+export async function landmarks(yieldFrame){
  const p=new Pen(south,S),gate=new Pen(entry,gateLevel),sc=p.at(...monument,-.178)
  await Promise.all([
   asset(gateBytes,gate,greyStone()),
@@ -125,7 +125,11 @@ export async function landmarks(){
   asset(domeBytes,p.at(AC.DO,AC.DZ,0,AC.DH),polished),
   asset(ribbonBytes,sc.at(0,0,0,.79),polished).then(root=>root.scale.set(.94,.91,1.08))
  ])
- gateDetails(gate);sculpture(sc);furnishings();await highPond(asset);await terraceGarden(asset)
+ gateDetails(gate);sculpture(sc);furnishings()
+ await yieldFrame()
+ await highPond(asset)
+ await yieldFrame()
+ await terraceGarden(asset)
  pavilion(pen.at(knoll[0],knoll[1],.15,knoll[2]+1.88))
  await snackShelter(asset,p)
  await upperApproach(lamp,asset)

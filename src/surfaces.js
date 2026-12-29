@@ -40,12 +40,16 @@ function roadMask(){
  mask.needsUpdate=true;return mask
 }
 export async function materials(uniforms){
+ // Keep the uniform cells stable for the material variants that link
+ // before the photo decodes. Drawing still waits for all source pixels.
  const loader=new T.TextureLoader()
+ uniforms.street={value:null}
  await Promise.all(Object.entries({roadPhoto:asphalt,stonePhoto:floor,blockPhoto:wall,grassPhoto:grass,bark}).map(async([k,source])=>{
+  if(k!=='bark')uniforms[k]={value:null}
   const tex=await loader.loadAsync(source)
   tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=k==='bark'?4:8
   if(k==='bark'){tex.colorSpace=T.SRGBColorSpace;treeBark.map.dispose();treeBark.map=tex;treeBark.color.set(0xf9f9f5)}
-  else uniforms[k]={value:tex}
+  else uniforms[k].value=tex
  }))
- uniforms.street={value:roadMask()}
+ uniforms.street.value=roadMask()
 }

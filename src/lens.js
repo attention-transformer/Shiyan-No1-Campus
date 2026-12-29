@@ -151,17 +151,44 @@ export function lens(renderer,scene,camera,land){
    u.texel.value.set(1/w,1/h)
    u.horizontal.value.set(1/W,0);u.vertical.value.set(0,1/H)
  }
- let enabled=true
- async function compile(){
+ let enabled=true,checked=false,cursor=0,finishing=false
+ // Build the actual programs as soon as batches of real meshes exist.
+ // The final all-scene pass remains authoritative, including late meshes,
+ // invisible seasonal materials and drivers without parallel linking.
+ function bind(){
+  if(!enabled)return
   setSize('auto')
   renderer.setRenderTarget(colorDepth)
-  if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE){
+  if(!checked&&gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE){
    enabled=false;renderer.setRenderTarget(null);colorDepth.dispose()
-   return renderer.compileAsync(scene,camera)
   }
-  const work=renderer.compileAsync(scene,camera)
-  renderer.setRenderTarget(null)
-  await work
+  checked=true
+ }
+ function prepare(object){
+  if(!renderer.extensions.has('KHR_parallel_shader_compile'))return
+  const group=object||new T.Group()
+  if(!object){
+   group.children=scene.children.slice(cursor).filter(o=>!o.isLight)
+   cursor=scene.children.length
+  }
+  bind()
+  try{
+   renderer.compile(group,camera,scene)
+   if(enabled&&!finishing){
+    finishing=true
+    // The three full-screen passes are outside the scene graph.
+    for(const material of [extract,blurH,out]){
+     if(material===out)renderer.setRenderTarget(null)
+     quad.material=material
+     renderer.compile(quad,lensCamera)
+    }
+   }
+  }finally{renderer.setRenderTarget(null)}
+ }
+ function compile(){
+  bind()
+  try{return renderer.compileAsync(scene,camera)}
+  finally{renderer.setRenderTarget(null)}
  }
  function pass(target,m){
   quad.material=m
@@ -187,5 +214,5 @@ export function lens(renderer,scene,camera,land){
    pass(null,out)
   }finally{renderer.setRenderTarget(null)}
  }
- return {compile,draw}
+ return {compile,prepare,draw}
 }

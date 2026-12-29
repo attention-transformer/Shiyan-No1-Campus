@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {daylightAt,dailyTimes} from './sun.js'
 import {daylight,skyDome} from './climate-sky.js'
-import {scene,paint,surfaces,uniforms} from './geometry.js'
+import {scene,paint,surfaces,uniforms,addScenery} from './geometry.js'
 import {lamps,random,clamp,mix,smooth,entry,gateLevel,gym,knoll} from './site.js'
 import {sheltered} from './garage-plan.js'
 import {colorWoodland} from './woodland.js'
@@ -74,11 +74,11 @@ function nightLights(){
  for(let [x,y,z] of lamps){
   const s=new T.Sprite(halo);s.position.set(x,y,z);s.scale.set(4,4,4);group.add(s)
  }
- scene.add(group)
+ addScenery(group)
  return t=>{group.visible=t>.1;halo.opacity=.94*t}
 }
-export function environment(renderer){
- const sky=skyDome(scene),sun=new T.DirectionalLight(0xfff3d8,3.35),fill=new T.HemisphereLight(0xeaf5ff,0xb9af9b,1.45)
+export function sunlight(renderer){
+ const sun=new T.DirectionalLight(0xfff3d8,3.35),fill=new T.HemisphereLight(0xeaf5ff,0xb9af9b,1.45)
  scene.add(sun,sun.target,fill)
  sun.castShadow=true
  const size=renderer.capabilities.maxTextureSize>=4096&&innerWidth>780?4096:2048
@@ -88,16 +88,28 @@ export function environment(renderer){
  sun.target.position.set(-15,0,48)
  renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.type=T.PCFSoftShadowMap
  scene.fog=new T.FogExp2(0xc1dbed,.0016)
+ return {sun,fill}
+}
+export function environment(renderer,{sun,fill}){
+ const sky=skyDome(scene)
  const rain=precipitation(),nightLightsUpdate=nightLights(),u=sky.u
  const state={season:'summer',time:'noon',weather:'clear',minute:763,manual:false}
- let treeStamp=''
+ let treeStamp='',revision=0,applied=''
  let fog=.0014
  function set(opts){
   for(const k of Object.keys(choices))if(Object.hasOwn(choices[k],opts[k]))state[k]=opts[k]
   const {season,weather}=state
-  if(opts.time&&choices.time[opts.time])state.manual=false
+  if(Object.hasOwn(choices.time,opts.time))state.manual=false
   else if(Number.isFinite(opts.minute)){state.manual=true;state.minute=Math.round(clamp(opts.minute,0,1439))}
   if(!state.manual)state.minute=dailyTimes(season)[state.time]
+  // Photometry depends on the instant, not on how that instant was set.
+  const key=season+'/'+weather+'/'+state.minute
+  if(key===applied){
+   if(state.manual)state.time=daylightAt(season,state.minute).nearest
+   return
+  }
+  applied=key
+  revision++
   const sunState=daylightAt(season,state.minute)
   const {from,to,k,night,lights,light,moon,elevation}=sunState
   if(state.manual)state.time=sunState.nearest
@@ -151,5 +163,5 @@ export function environment(renderer){
   rain.update(camera,t,quality==='eco')
  }
  set(state)
- return {set,update,state,sky,sun}
+ return {set,update,state,sky,sun,get revision(){return revision}}
 }

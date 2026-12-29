@@ -15,7 +15,6 @@ function field(){
   g.save();g.scale(w/180,h/100);g.translate(90,52);paintField(g);g.restore();textureGrain(g,w,h,16)
  })
  const turf=groundMat(map)
- turf.userData.pitch=true
  pen.plane(0,0,-2,180,100,turf,true).name='蓝色跑道与条纹草坪'
  for(let s of [-1,1]){
    const f=pen.at(52.5*s,0,s>0?PI/2:-PI/2)
@@ -162,4 +161,10 @@ function seniorEntrance(){
  g.plane(0,3.143,0,pitch,1.284,fabric('#256255',22,11))
  g.block(0,0,pitch,.085,2.444,3.87)
 }
-export function sports(){field();arena();grandstand()}
+export async function sports(yieldFrame){
+ field()
+ await yieldFrame()
+ arena()
+ await yieldFrame()
+ grandstand()
+}

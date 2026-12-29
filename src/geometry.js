@@ -1,4 +1,6 @@
 import * as T from 'three'
+import {Placements} from './instances.js'
+import {addSolid} from './visibility.js'
 import {fineShade,shadowChunk} from './near-shadow.js'
 import {shrubs} from './hedges.js'
 import {lightingGLSL,coating} from './lighting.js'
@@ -113,13 +115,20 @@ export function tune(m,type){
      `:''}
     #include <opaque_fragment>`)
  }
- m.customProgramCacheKey=()=>type+(m.userData.paving?'P':'')+(m.userData.unbroken?'C':'')+(m.userData.gymWindow?'W':'')+(m.userData.tiles?'T':'')+(m.userData.pitch?'G':'')
+ m.customProgramCacheKey=()=>type+(m.userData.paving?'P':'')+(m.userData.unbroken?'C':'')+(m.userData.gymWindow?'W':'')+(m.userData.tiles?'T':'')
  return m
 }
 const simpleLighting=lightingGLSL.replace(/vec3 pavement\([\s\S]*?(?=vec3 grit\()/,'')
 tune(stucco,'roof');tune(glass,'glass');tune(curtainGlass,'glass');tune(lit,'lit');tune(bulbs,'lamp');tune(stone,'ground')
+// Only objects created through this helper opt into a fixed placement.
+// Their colours, uniforms and visibility are still dynamic.
+export const fixedRoots=new WeakSet()
+export function addScenery(o){
+ fixedRoots.add(o)
+ scene.add(o)
+}
 export function mesh(geo,m,shadow=true,receive=true){
- const o=new T.Mesh(geo,m);o.castShadow=shadow;o.receiveShadow=receive;scene.add(o);return o
+ const o=new T.Mesh(geo,m);o.castShadow=shadow;o.receiveShadow=receive;addScenery(o);return o
 }
 // Baked transforms do not move relative to the scene. Keep the root
 // stationary so Three does not force every descendant to recompute its
@@ -128,8 +137,9 @@ scene.matrixAutoUpdate=false
 export function addStaticBatch(object){
  object.updateMatrix()
  object.matrixAutoUpdate=false
- scene.add(object)
+ addScenery(object)
 }
+export const solids=[]
 const batches=new Map(),dummy=new T.Object3D(),tone=new T.Color(),up=new T.Vector3(0,1,0)
 const boxGeo=new T.BoxGeometry(),barGeo=new T.CylinderGeometry(.5,.5,1,8),roundGeo=new T.CylinderGeometry(.5,.5,1,32),ballGeo=new T.SphereGeometry(.5,12,8)
 const signMaps=new Map()
@@ -154,16 +164,15 @@ export function batch(geo,m,c,cast=true){
  dummy.updateMatrix()
  const far=m===city,sector=far?500:110, p=dummy.position
  const key=[geo.id,m.id,+cast,Math.floor(p.x/sector),Math.floor(p.z/sector)].join('/')
- if(!batches.has(key))batches.set(key,{geo,m,cast,T:[],colors:[]})
+ if(!batches.has(key))batches.set(key,{geo,m,cast,placements:new Placements(),colors:[]})
  const set=batches.get(key)
- set.T.push(...dummy.matrix.elements)
+ set.placements.append(dummy.matrix)
  const col=color(c)
  set.colors.push(col.r,col.g,col.b)
 }
 export function flush(){
- for(const {geo,m,cast,T:trans,colors} of batches.values()){
-  const o=new T.InstancedMesh(geo,m,colors.length/3)
-  o.instanceMatrix.array.set(trans)
+ for(const {geo,m,cast,placements,colors} of batches.values()){
+  const o=placements.mesh(geo,m)
   o.instanceColor=new T.InstancedBufferAttribute(new Float32Array(colors),3)
   o.castShadow=cast;o.receiveShadow=m!==city;o.computeBoundingSphere()
   addStaticBatch(o)
@@ -176,6 +185,7 @@ export class Pen{
  put(g,x,h,z,w,t,d,c,m=stucco,cast=true,rot=0,rx=0,rz=0){
   const [X,Z]=this.f(x,z)
   dummy.position.set(X,this.y+h,Z);dummy.rotation.set(rx,-this.f.a-rot,rz,'YXZ');dummy.scale.set(w,t,d)
+  if(g===boxGeo&&m===stucco&&!rx&&!rz)addSolid(solids,X,this.y+h,Z,this.f.a+rot,w,t,d)
   batch(g,m,c,cast)
  }
  box(x,h,z,w,t,d,c,m,cast,rot,rx,rz){this.put(boxGeo,x,h,z,w,t,d,c,m,cast,rot,rx,rz)}
@@ -221,15 +231,21 @@ export function paint(w,h,draw){
  const tex=new T.CanvasTexture(a);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=12
  return tex
 }
-// Ask for the shared terrain program before the terrain is available.
+// Link the shared terrain and instanced programs while their geometry is built.
 // No buffer, pixel or draw is submitted. The real meshes own it at release.
-export function preparePavement(compile){
+export function prepareMaterials(compile){
  if(!compile)return ()=>{}
  const mapped=tune(mat(0xffffff,{map:new T.Texture()}),'ground')
  mapped.userData.paving=true
  const shape=new T.Mesh(new T.BufferGeometry(),mapped)
- compile(shape)
- return ()=>{mapped.dispose();mapped.map.dispose();shape.geometry.dispose()}
+ const group=new T.Group()
+ // Ask about the real instanced variants while pigments and placements
+ // are still being authored. Zero instances, no attribute upload.
+ const example=new T.InstancedMesh(boxGeo,[stucco,metal,glass,lit,stone,bulbs,curtainGlass],0)
+ example.instanceColor=new T.InstancedBufferAttribute(new Float32Array(0),3)
+ group.add(shape,example)
+ compile(group)
+ return ()=>{example.dispose();mapped.dispose();mapped.map.dispose();shape.geometry.dispose()}
 }
 export function groundMat(map,roughness=.87){
  const m=tune(mat(0xffffff,{map,roughness}),'ground');surfaces.push([m,roughness]);return m

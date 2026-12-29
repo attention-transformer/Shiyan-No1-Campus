@@ -2,6 +2,7 @@ import {flowersFor} from './pool-terrace.js'
 import {cedars} from './cedar.js'
 import {ridge,mix} from './site.js'
 import * as T from 'three'
+import {Placements} from './instances.js'
 import {groundFoliage} from './groundcover.js'
 import {turn} from './bend-plan.js'
 import {atGrade} from './ascent-plan.js'
@@ -30,14 +31,14 @@ function sprig(geo,center,xyz,dim,rot,type,shade,shadows){
  const [X,Y,Z]=center
  const s=geo===fine?32:geo===coarse?72:130
  const key=[geo.id,Math.floor(X/s),Math.floor(Z/s),+shadows].join('-')
- if(!parts.has(key))parts.set(key,{geo,trans:[],crowns:[],pigments:[],shadows})
+ if(!parts.has(key))parts.set(key,{geo,placements:new Placements(),crowns:[],pigments:[],shadows})
  const b=parts.get(key)
  tmp.position.fromArray(xyz);tmp.rotation.set(rot[1],rot[0],rot[2],'YXZ');tmp.scale.set(...dim,Math.min(dim[0],dim[1]))
- tmp.updateMatrix();b.trans.push(...tmp.matrix.elements);b.crowns.push(...center);b.pigments.push(type,shade)
+ tmp.updateMatrix();b.placements.append(tmp.matrix);b.crowns.push(...center);b.pigments.push(type,shade)
 }
 function finishGrove(){
- for(const {geo,trans,crowns,pigments,shadows} of parts.values()){
-  const g=geo.clone(),n=trans.length/16
+ for(const {geo,placements,crowns,pigments,shadows} of parts.values()){
+  const g=geo.clone(),n=placements.length
   g.setAttribute('crown',new T.InstancedBufferAttribute(new Float32Array(crowns),4))
   // Keep pines green, let ginkgo and deciduous street trees lose their
   // individual sprays. The same mask is used by the depth caster.
@@ -47,9 +48,8 @@ function finishGrove(){
    drop[i]=geo===cluster?(type===3?0:.218):[.572,.974,.922,0,.864][type]
   }
   g.setAttribute('abscission',new T.InstancedBufferAttribute(drop,1))
-  const m=new T.InstancedMesh(g,leaves,n)
+  const m=placements.mesh(g,leaves)
   m.name=geo===fine?'林荫道细枝':geo===coarse?'庭院树冠':'山林'
-  m.instanceMatrix.array.set(trans)
   m.instanceColor=new T.InstancedBufferAttribute(new Float32Array(n*3),3)
   m.customDepthMaterial=leaves.userData.depth;m.castShadow=shadows;m.receiveShadow=true
   m.computeBoundingSphere();m.boundingSphere.radius+=4

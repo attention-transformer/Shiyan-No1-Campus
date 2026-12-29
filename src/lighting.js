@@ -67,24 +67,38 @@ export function localIrradiance(){
  const light=new T.DataTexture(a,W,H,T.RGBAFormat);light.minFilter=light.magFilter=T.LinearFilter;light.needsUpdate=true
  return light
 }
-export function initializeLight(renderer,scene,uniforms){
+// These uniform objects must keep their identity. Programs may already be
+// linking while the rest of the site is planted. No draw uses an empty map.
+export function prepareLighting(renderer,scene,uniforms){
  const dome=campusDome(renderer,innerWidth<=780||renderer.capabilities.maxTextureSize<3072)
- const temp=new T.MeshBasicMaterial({side:T.DoubleSide,colorWrite:false})
- const hidden=[]
- scene.traverse(o=>{
-  if(o.visible&&o.isMesh&&(o.material.userData.canopy||o.material.transparent||!o.castShadow&&o.name!=='主地形')){
-    hidden.push(o);o.visible=false
-  }
+ Object.assign(uniforms,dome.uniforms,{
+  streetLight:{value:null},silhouette:{value:null},granules:{value:null},
+  reflectionSteps:{value:21},cloud:{value:.02},inkSky:{value:new T.Color()},
+  hazeSky:{value:new T.Color()},sunVector:{value:new T.Vector3()},
+  sunColor:{value:new T.Color()},landSeason:{value:0}
  })
- scene.overrideMaterial=temp
- try{dome.capture(scene)}finally{scene.overrideMaterial=null;hidden.forEach(o=>o.visible=true);temp.dispose()}
- const fields=buildRelief(),rand=random(11973)
- uniforms.reflectionSteps={value:21}
- const n=512,data=new Uint8Array(n*n*4)
- for(let i=0;i<data.length;i++)data[i]=rand()*256
- const grain=new T.DataTexture(data,n,n,T.RGBAFormat)
- grain.wrapS=grain.wrapT=T.RepeatWrapping;grain.generateMipmaps=true;grain.minFilter=T.LinearMipMapLinearFilter;grain.magFilter=T.LinearFilter;grain.anisotropy=4;grain.needsUpdate=true
- Object.assign(uniforms,dome.uniforms,{streetLight:{value:localIrradiance()},silhouette:{value:fields},granules:{value:grain},cloud:{value:.02},inkSky:{value:new T.Color()},hazeSky:{value:new T.Color()},sunVector:{value:new T.Vector3()},sunColor:{value:new T.Color()},landSeason:{value:0}})
+ return async function finishLight(prepare,yieldFrame){
+  const temp=new T.MeshBasicMaterial({side:T.DoubleSide,colorWrite:false})
+  const hidden=[]
+  scene.traverse(o=>{
+   if(o.visible&&o.isMesh&&(o.material.userData.canopy||o.material.transparent||!o.castShadow&&o.name!=='主地形')){
+     hidden.push(o);o.visible=false
+   }
+  })
+  scene.overrideMaterial=temp
+  try{dome.capture(scene)}finally{scene.overrideMaterial=null;hidden.forEach(o=>o.visible=true);temp.dispose()}
+  await yieldFrame()
+  prepare?.()
+  uniforms.silhouette.value=buildRelief()
+  const rand=random(11973),n=512,data=new Uint8Array(n*n*4)
+  for(let i=0;i<data.length;i++)data[i]=rand()*256
+  const grain=new T.DataTexture(data,n,n,T.RGBAFormat)
+  grain.wrapS=grain.wrapT=T.RepeatWrapping
+  grain.generateMipmaps=true;grain.minFilter=T.LinearMipMapLinearFilter;grain.magFilter=T.LinearFilter
+  grain.anisotropy=4;grain.needsUpdate=true
+  uniforms.streetLight.value=localIrradiance()
+  uniforms.granules.value=grain
+ }
 }
 export const lightingGLSL=skyVisibility+drivePaint+`
  uniform sampler2D silhouette,granules,roadPhoto,stonePhoto,grassPhoto,blockPhoto,street,streetLight;

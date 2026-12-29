@@ -3,22 +3,24 @@
 <head>
 <meta charset="utf-8">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii03IC01IDYyIDYyIj48cmVjdCB4PSItNyIgeT0iLTUiIGhlaWdodD0iNjIiIHdpZHRoPSI2MiIgcng9IjEyIiBmaWxsPSIjMDc1ZmJkIi8+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTIzIDBoMnY5bDcgMTJIMTZsNy0xMnptLTggMjNoMTh2MjRoLTRWMjdIMTl2MjBoLTR6bS0zIDRMMiAzM3YxNGgzVjM1bDctNHptMjQgMCAxMCA2djE0aC0zVjM1bC03LTR6TTAgNDloNDh2MkgweiIvPjxwYXRoIGQ9Ik0yMiAyOXYxOG00LTE4djE4TTkgMzZ2MTBtMzAtMTB2MTAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9zdmc+">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>十堰市第一中学 · 四季漫游 3.2.1</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>十堰市第一中学 · 四季漫游 {{VERSION}}</title>
 <style>/*STYLE*/</style>
 </head>
 <body>
 <main id="stage" aria-label="十堰一中三维校园">
-<canvas id="world" tabindex="0" aria-label="十堰一中三维校园。按 V 进入第一人称，移动鼠标环视，按 Escape 释放鼠标。按 H 查看操作说明。"></canvas>
+<canvas inert id="world" tabindex="0" aria-label="十堰一中三维校园。按 V 进入第一人称，移动鼠标环视，按 Escape 释放鼠标。按 H 查看操作说明。"></canvas>
 <div id="loading" role="status" aria-live="polite">
  <div class="arrival">
-  <small>四季漫游 3.2.1　·　2026</small>
+  <small>四季漫游 {{VERSION}}　·　2026</small>
   <strong>十堰市第一中学</strong>
   <progress max="5" value="0" aria-label="载入校园"></progress>
   <span>正在准备校园</span>
+  <div id="recovery" hidden><button id="retry">重新载入</button><a id="compareLink" href="./十堰一中·逐项对照.html">浏览 23 处校园对照图</a></div>
   <noscript>请在支持 WebGL 2 的浏览器中启用 JavaScript。</noscript>
  </div>
 </div>
+<div id="arrivalShade" aria-hidden="true"></div>
 <div id="ui" hidden>
 <header>
 <div class="identity"><svg viewBox="0 0 48 52" aria-hidden="true"><path fill="currentColor" d="M23 0h2v9l7 12H16l7-12zm-8 23h18v24h-4V27H19v20h-4zm-3 4L2 33v14h3V35l7-4zm24 0 10 6v14h-3V35l-7-4zM0 49h48v2H0z"/><path d="M22 29v18m4-18v18M9 36v10m30-10v10" stroke="currentColor" stroke-width="2"/></svg><div><h1>十堰市第一中学</h1><span id="place">四季漫游</span></div></div>
@@ -27,19 +29,19 @@
 <div class="cluster">
 <button id="shoot" title="保存照片 (P)" aria-label="保存照片"><i data-icon="camera"></i></button>
 <button id="full" title="全屏 (F)" aria-label="全屏"><i data-icon="expand"></i></button>
-<button id="help" title="操作与画质 (H)" aria-label="操作与画质"><i data-icon="help"></i></button>
+<button id="help" aria-haspopup="dialog" aria-expanded="false" title="操作与画质 (H)" aria-label="操作与画质"><i data-icon="help"></i></button>
 </div>
 </div>
 </header>
 <div id="journey" hidden><button id="prev" aria-label="上一站"><i data-icon="left"></i></button><div class="guideTrack"><select id="guideTitle" aria-label="选择导览镜头或步行路线"></select><progress id="routeProgress" max="1" aria-label="导览进度" value="0"></progress></div><button id="pause" aria-label="暂停导览"><i data-icon="pause"></i></button><button id="pace" aria-label="切换导览速度">1×</button><button id="next" aria-label="下一站"><i data-icon="right"></i></button></div>
-<button id="mini" aria-label="打开校园地图 (M)"><canvas width="410" height="252" id="radar"></canvas><span><i data-icon="map"></i>校园地图<i data-icon="open"></i></span></button>
-<div id="pad" hidden><span></span></div>
+<button id="mini" aria-haspopup="dialog" aria-expanded="false" aria-label="打开校园地图 (M)"><canvas width="410" height="252" id="radar"></canvas><span><i data-icon="map"></i>校园地图<i data-icon="open"></i></span></button>
+<div id="pad" aria-label="移动摇杆" role="group" hidden><span></span></div>
 <div id="lift" hidden><button id="up" aria-label="升高"><i data-icon="up"></i></button><button id="descend" aria-label="降低"><i data-icon="down"></i></button></div>
 <nav aria-label="漫游模式" id="modes">
 <button data-mode="orbit" aria-pressed="true" title="鸟瞰 (1)"><i data-icon="orbit"></i>鸟瞰</button>
 <button data-mode="walk" aria-pressed="false" title="第一人称步行 (V)"><i data-icon="walk"></i>第一人称</button>
 <button data-mode="fly" aria-pressed="false" title="飞行 (3)"><i data-icon="fly"></i>飞行</button>
-<button data-mode="tour" aria-pressed="false" title="自动导览 (G)"><i data-icon="tour"></i>导览</button>
+<button id="tourMode" data-mode="tour" aria-pressed="false" title="自动导览 (G)"><i data-icon="tour"></i>导览</button>
 </nav>
 <div id="shortcuts" role="group" aria-label="直接前往" hidden>
 <button data-start="28"><i data-icon="gate"></i>北校门</button>
@@ -58,9 +60,10 @@
 <button id="plus" title="拉近" aria-label="拉近"><i data-icon="plus"></i></button>
 <button id="minus" title="拉远" aria-label="拉远"><i data-icon="minus"></i></button>
 </div></div>
-<div id="hint" role="status" hidden></div>
+<div id="hint" hidden><span id="message" role="status"></span><button id="revert" hidden>撤销</button></div>
 </div>
 <button id="restore" hidden>显示控件</button>
+<div id="restoreTip" role="status" hidden>轻点画面或按 I 恢复控件</div>
 </main>
 <dialog id="climate" aria-labelledby="skyTitle"><div class="heading"><h2 id="skyTitle">四季与光影</h2><button data-close aria-label="关闭"><i data-icon="close"></i></button></div>
 <div id="options"></div><div id="clockBox"><label for="clock">时间微调</label><output for="clock" id="hour"></output><input type="range" id="clock" min="0" max="1439" step="1" value="763"></div><button id="reference"><i data-icon="sun"></i>恢复夏季晴天正午</button></dialog>
@@ -68,7 +71,7 @@
 <div class="mapinner"><div id="mapbox"><canvas id="map" tabindex="0" aria-label="点击任意可步行区域落点，方向键微调，回车出发"></canvas>
 <div class="maptools"><button id="mapout" aria-label="缩小地图"><i data-icon="minus"></i></button><button id="mapreset" aria-label="重置地图"><i data-icon="focus"></i></button><button id="mapin" aria-label="放大地图"><i data-icon="plus"></i></button></div>
 </div><div class="places"><input type="search" aria-label="搜索地点" id="query" placeholder="搜索楼名或景点"><div id="list"></div></div></div>
-<div class="mapbottom"><span id="selection" aria-live="polite">点击地图选择步行起点</span><button id="land" disabled>从这里出发</button></div></dialog>
+<div class="mapbottom"><span id="selection" role="status" aria-live="polite">点击地图选择步行起点</span><button id="land" disabled>从这里出发</button></div></dialog>
 <dialog id="manual" aria-labelledby="intro"><div class="heading"><h2 id="intro">漫游指南</h2><button data-close aria-label="关闭"><i data-icon="close"></i></button></div>
 <p class="mouseGuide">按 <kbd>V</kbd> 进入第一人称，移动鼠标环视。按 <kbd>Esc</kbd> 放开鼠标，点击画面可重新锁定。也可按住鼠标拖动或用方向键转头。</p>
 <p class="touchGuide">左手摇杆移动，右手滑动环视，按住快跑键加速。双指缩放，鸟瞰时双指同向拖动平移。</p>
@@ -84,11 +87,14 @@
 <dt>Q / E</dt><dd>飞行时降低、升高</dd>
 <dt>M / T / H</dt><dd>地图、四季与光影、漫游指南</dd>
 <dt>P / F / I</dt><dd>拍照、全屏、隐藏或恢复控件</dd>
-<dt>R / 0</dt><dd>退几步、回到初始视角</dd></dl>
-<p>点地图选择落脚点。导览时点站名切换镜头和步行路线，按空格暂停，切到第一人称可从当前位置继续走。</p>
+<dt>R / 0 / Z</dt><dd>沿原路退几步、回到全景、撤销上次跳转</dd></dl>
+<p>点地图选择落脚点。点导览站名可换路线，再点导览可暂停或继续。切到第一人称自由走动后，点导览可回到刚才那一段。</p>
 <div class="row"><label for="quality">画质</label><select id="quality"><option value="auto">自动</option><option value="eco">流畅</option><option value="high">高清</option></select>
 <button id="hide">隐藏控件</button></div>
-<p class="note">四季漫游 3.2.1 · 按 2026 年校方实景和公开规划重建，局部参照历年照片。高差、背立面及绿化为推算，日照、天气及夜景为模拟。仅供室外漫游。</p></dialog>
+<div class="manualActions"><button id="returnSpot" hidden><i data-icon="undo"></i>撤销上次跳转</button><button id="compactFull" hidden>全屏</button><button id="share" hidden>复制起点链接</button><a id="compareGuide" href="./十堰一中·逐项对照.html" target="_blank" rel="noopener">校园对照图</a></div>
+<p class="note" role="status" id="copyStatus" hidden></p>
+<input type="text" readonly aria-label="手动复制起点链接" id="shareURL" hidden>
+<p class="note">四季漫游 {{VERSION}} · 按 2026 年校方实景和公开规划重建，局部参照历年照片。高差、背立面及绿化为推算，日照、天气及夜景为模拟。仅供室外漫游。</p></dialog>
 <script>/*APP*/</script>
 </body>
 </html>

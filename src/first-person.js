@@ -12,7 +12,7 @@ export function firstPerson(nav,climate,notify,canvas){
  let waiting=false,silent=false,announced=false,lockedBefore=false
  const dialog=()=>!!document.querySelector('dialog[open]')
  function release(){
-  silent=true
+  silent=true;waiting=false
   nav.clear()
   if(locked())document.exitPointerLock?.()
  }
@@ -38,18 +38,15 @@ export function firstPerson(nav,climate,notify,canvas){
    pane.classList.toggle('playing',active)
    lockedBefore=active
   }
-  if(active){
-   prompt.hidden=true
-  }else{
-   prompt.hidden=s.mode!=='walk'||coarse()||!canvas.requestPointerLock
-  }
-  get('shortcuts').hidden=!s.home
+  const hidePrompt=active||s.mode!=='walk'||coarse()||!canvas.requestPointerLock
+  if(prompt.hidden!==hidePrompt)prompt.hidden=hidePrompt
+  if(get('shortcuts').hidden===s.home)get('shortcuts').hidden=!s.home
  }
  document.addEventListener('pointerlockerror',failed)
  document.addEventListener('pointerlockchange',()=>{
   waiting=false
   if(locked()){
-   if(s.mode!=='walk'||dialog()||document.hidden){release();return}
+   if(silent||s.mode!=='walk'||dialog()||document.hidden){release();return}
    canvas.focus({preventScroll:true})
    if(!announced){notify('WASD 移动　Shift 快跑　空格跳跃　Esc 释放鼠标');announced=true}
   }else{
@@ -75,17 +72,13 @@ export function firstPerson(nav,climate,notify,canvas){
  get('fov').oninput=e=>{walker.field(+e.target.value);get('fovValue').textContent=p.fov+'°'}
  get('bob').onchange=e=>{p.bob=e.target.checked}
  get('footsteps').onchange=e=>audio.switchSound(e.target.checked)
- for(const id of ['run','jump']){
-  const button=get(id)
-  button.onpointerdown=e=>{
-   if(s.mode!=='walk'||e.button!==0)return
-   e.preventDefault()
-   button.setPointerCapture(e.pointerId)
-   if(id==='jump')walker.jump();else nav.stick.run=true
-   button.classList.add('held')
-  }
-  button.onlostpointercapture=()=>{if(id==='run')nav.stick.run=false;button.classList.remove('held')}
-  button.addEventListener('click',e=>{if(!e.detail&&id==='jump')walker.jump()})
+ function settings(){
+  get('sensitivity').value=p.sensitivity
+  get('sensitivityValue').textContent=p.sensitivity+'%'
+  get('fov').value=p.fov
+  get('fovValue').textContent=p.fov+'°'
+  get('bob').checked=p.bob
+  get('footsteps').checked=p.footsteps
  }
- return {sync,request,release,locked,coarse,activate:audio.activate}
+ return {sync,request,release,locked,coarse,settings,activate:audio.activate}
 }

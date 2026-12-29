@@ -2,7 +2,7 @@ import {cloudCells} from './cloud-field.js';
 import {cloudTransport} from './sky-transport.js';
 import * as THREE from 'three';
 import skylight from '../assets/skylight.jpg'
-const domeTexture=new THREE.TextureLoader().load(skylight)
+const domeTexture=new THREE.TextureLoader().load(skylight,texture=>texture.image.decode?.().catch(()=>{}))
 domeTexture.wrapS=THREE.RepeatWrapping
 domeTexture.anisotropy=4
 
