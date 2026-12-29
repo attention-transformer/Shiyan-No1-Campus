@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {random,clamp,PI,TAU,topography,ground,smooth} from './site.js'
+import {random,smooth} from './site.js'
 import {paint,pen,mat,mesh,city,uniforms,scene} from './geometry.js'
 import {district} from './neighborhood.js'
 import {regHeight} from './region.js'

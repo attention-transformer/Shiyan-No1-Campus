@@ -1,29 +1,16 @@
 import * as T from 'three'
-import {PI,base,ground,block,mix,lamps,random,TAU,smooth} from './site.js'
-import {pen,mesh,mat,metal,bulbs,stone,stucco,tune,greenery} from './geometry.js'
-import {atGrade,skin} from './ascent.js'
+import {PI,ground,mix,random,smooth} from './site.js'
+import {pen,mat,metal,stone,stucco,tune} from './geometry.js'
+import {atGrade} from './ascent-plan.js'
+import {skin} from './ascent.js'
+import {swanNeck} from './road-lamp.js'
 import {board} from './bulletins.js'
 import {hang} from './groundcover.js'
-import {lawn} from './groundcover.js'
 import {fence} from './field.js'
 
-const rail='#252e34',rim='#40494b',light='#989d9c',brass='#ae8345'
+const rail='#252e34',rim='#40494b',brass='#ae8345'
 const r=random(282602)
-export function swanNeck(p,height=6.479){
- const grey='#9a9f9e'
- p.cyl(0,height*.5-.291,0,.055,height+.732,grey,metal)
- p.cyl(0,.277,0,.098,1.23,'#81867c',metal)
- let prev=[0,height,0]
- for(let j=1;j<=6;j++){
-  const t=j*1.32/6,u=[0,height+.499*Math.sin(t),.499*(1-Math.cos(t))]
-  p.beam(prev,u,.056,grey);prev=u
- }
- p.beam(prev,[0,height+.804,1.573],.052,grey)
- p.ball(0,height+.859,1.849,.344,.155,.931,'#c3c7c5',metal,true,0,-.229)
- p.ball(0,height+.821,1.864,.237,.127,.76,'#fbf5db',bulbs,false,0,-.229)
- const [x,z]=p.f(0,1.786);lamps.push([x,p.y+height+.82,z])
- p.block(0,0,.193,.193,-.34,height+.64)
-}
+export {swanNeck}
 // 5020653 80.50 s puts the bay on the track side. The wall curls around
 // the white hatching. Its final section shares the exact end of the hill.
 function arcWall(m,hedgerow){

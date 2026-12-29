@@ -1,7 +1,7 @@
 import {fish} from './fish-plan.js'
 import {flankWay,hallAxis} from './sidewalk-plan.js'
 import {throughGrass} from './teaching-garden-plan.js'
-import {base,south,entry,gym,roads,PI,clamp,mix,smooth,levelAt,walkable,northGate,ridge} from './site.js'
+import {south,entry,gym,roads,PI,clamp,mix,smooth,levelAt,walkable,northGate,ridge} from './site.js'
 const to=(f,list)=>list.map(([u,v])=>f(u,v))
 const fromRoad=(index,begin=0,end)=>(roads[index].stations??roads[index].pts).slice(begin,end).map(([x,z])=>[x,z])
 const northEntry=to(northGate,[[13.29,14.98],[6.61,9.1],[2.39,4.39],[.572,.482],[.37,-3.79],[1.799,-7.28],[5.966,-10.564],[10.44,-11.39],[16.61,-12.948],[22.55,-13.54]])

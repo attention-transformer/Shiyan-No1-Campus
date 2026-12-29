@@ -6,17 +6,8 @@ import {gymTerrain} from './gym-plan.js'
 import {thresholdRise,apronRise,northGround,roadRise,tieT} from './north-profile.js'
 // All dimensions in metres. Site X follows the home straight towards the south;
 // Z points across the oval towards the wooded west slope. Parsed survey notes in README.
-export const PI=Math.PI,TAU=2*PI, clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x))
-export const mix=(a,b,t)=>a+(b-a)*t
-export function smooth(a,b,v){let t=clamp((v-a)/(b-a));return t*t*(3-2*t)}
-export function random(seed){return ()=>{seed=Math.imul(1664525,seed)+1013904223|0;return (seed>>>0)/4294967296}}
-export function frame(x=0,z=0,a=0){
- const c=Math.cos(a),s=Math.sin(a)
- const f=(u=0,v=0)=>[x+c*u-s*v,z+s*u+c*v]
- f.back=(u,v)=>[c*(u-x)+s*(v-z),c*(v-z)-s*(u-x)]
- f.at=(u,v,angle=0)=>frame(...f(u,v),a+angle)
- return Object.assign(f,{x,z,a,c,s})
-}
+import {PI,TAU,clamp,mix,smooth,random,frame} from './coordinates.js'
+export {PI,TAU,clamp,mix,smooth,random,frame}
 export const base=frame(),south=frame(...layout.south),gym=frame(...layout.gym),knoll=layout.knoll
 export const northGate=frame(-322.26,-134.56,1.12),gardenKiosk=frame(-311.58,-85.7,.069)
 export const H=layout.roofLevel,S=layout.southLevel,roof=layout.deck
@@ -62,6 +53,9 @@ export function topography(x,z){
  }
  return evaluateSite(x,z)
 }
+// Height overrides are ordered. Start with natural land and terraces, then
+// structural decks and streets. Finish with the full-width road, the flat
+// garden threshold and garage apron. levelAt adds walkable layers separately.
 function evaluateSite(x,z){
  const [u,v]=south.back(x,z)
  const north=H*smooth(-91,-155,x)
@@ -96,7 +90,7 @@ function evaluateSite(x,z){
  y=mix(y,H,1-smooth(0,12,boxDist(x,z,-143,-89,-140,-76)))
  y=mix(y,H,1-smooth(0,22,boxDist(x,z,-140,-52,-139,-82)))
  // The upper loop, short walk to the six-sided shelter and brick apron
- // are read off with the same length scale as the roof (qa/north_trace.py).
+ // are read off with the same length scale as the roof deck.
  if(x< -257&&z< -37){
    y=mix(y,H,1-smooth(0,15,boxDist(x,z,-338,-260,-156,-58)))
    const t=smooth(-254,-284,x)*smooth(-147,-119,z)*(1-smooth(-60,-32,z))

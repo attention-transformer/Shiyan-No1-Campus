@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {glass,lit,stucco,metal,mat,tune,bulbs,uniforms} from './geometry.js'
 import {PI,random} from './site.js'
-import {doors} from './facade.js'
+import './facade.js'
 
 const china='#eeeee9',white='#fbfbf6',grey='#bcbfb9',ink='#425058',stone='#e6ded0'
 const prng=random(4347),plane=new T.PlaneGeometry()

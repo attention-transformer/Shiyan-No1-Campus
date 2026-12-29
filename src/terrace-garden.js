@@ -3,7 +3,7 @@
 // atlas cards for ivy and toothed holly. Small ornamentation is approximate.
 import * as T from 'three'
 import {PI,TAU,gym,S,random,platform} from './site.js'
-import {Pen,metal,stone,mat,tune,stucco,greenery} from './geometry.js'
+import {Pen,metal,stone,mat,tune,greenery} from './geometry.js'
 import {hang} from './groundcover.js'
 import {wisdomPond} from './wisdom-pond.js'
 import {treeBark} from './nature.js'
@@ -12,7 +12,7 @@ import sunData from '../assets/sundial.glb'
 import {hedgerow} from './roadside.js'
 import {balustrade} from './stairs.js'
 const rnd=random(719442)
-const bronze='#594131',antique='#84654a',oxidized='#47483e',light='#d1ccbf',bark='#64534c'
+const bronze='#594131',antique='#84654a',oxidized='#47483e',bark='#64534c'
 const granite='#66564b',dark='#423934'
 const stoneSteps=new T.CylinderGeometry(1,1,1,88)
 const knob=new T.CylinderGeometry(.87,1,1,12)

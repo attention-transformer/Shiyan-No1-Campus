@@ -1,7 +1,7 @@
 // All paths are [world X, surface Y, world Z]. Trim, paving, and collision
 // share the same break points, including on the compound north bend.
 import * as T from 'three'
-import {ground,random,mix,PI,clamp,northGate,roads} from './site.js'
+import {ground,random,mix,northGate} from './site.js'
 import {pen,stone,metal,mesh,greenery,mat,stucco} from './geometry.js'
 import {hang} from './groundcover.js'
 const rng=random(370042)

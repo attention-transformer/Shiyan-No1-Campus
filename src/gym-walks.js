@@ -2,9 +2,9 @@
 // the direction of the old gym seen over the garden in 4518455. The
 // covered walk, side path and their destinations are alumni corrections.
 // Glass bay counts, stair divisions and the canopy construction are estimates.
-import {PI,S,random,platform,ground} from './site.js'
-import {metal,glass,curtainGlass,stone,stucco,lit,bulbs,mat,tune,greenery,pen} from './geometry.js'
-import {flight,landing,balustrade} from './stairs.js'
+import {PI,S,random} from './site.js'
+import {metal,glass,curtainGlass,stone,bulbs,mat,tune,greenery} from './geometry.js'
+import {flight,landing} from './stairs.js'
 import {eastWalk,lastTread,galleryHeight} from './gym-plan.js'
 import {rubble} from './random-rubble.js'
 import {rockFace} from './road-furniture.js'

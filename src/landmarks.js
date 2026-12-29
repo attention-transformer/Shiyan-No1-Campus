@@ -18,8 +18,8 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import gateBytes from '../assets/arch.glb'
 import domeBytes from '../assets/observatory.glb'
 import ribbonBytes from '../assets/ribbon.glb'
-import {TAU,PI,H,S,base,south,entry,gateLevel,knoll,lamps,ground,levelAt,block,platform,roads,random} from './site.js'
-import {Pen,pen,scene,mesh,paint,poly,mat,glass,metal,bulbs,greenery,uniforms,stucco} from './geometry.js'
+import {PI,S,base,south,entry,gateLevel,knoll,lamps,ground,platform,roads} from './site.js'
+import {Pen,pen,scene,mesh,mat,metal,bulbs,stucco} from './geometry.js'
 const wood='#75402e'
 const loader=new GLTFLoader()
 async function asset(bytes,p,material){

@@ -1,5 +1,5 @@
 import {clamp,PI,H,platform} from './site.js'
-import {pen,metal,stucco,glass,lit} from './geometry.js'
+import {pen,metal,stucco,glass} from './geometry.js'
 const cream='#f4eadd',rail='#a2a7a4',step='#c8c4b8'
 export function balustrade(q,width,height=1.04,tint=rail){
  let count=Math.max(2,Math.ceil(width/1.55))

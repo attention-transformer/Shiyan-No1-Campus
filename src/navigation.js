@@ -5,7 +5,7 @@ import {inLot,lotWest,lotEast,rimZ} from './lot-plan.js'
 import {turn,noticeLine} from './bend-plan.js'
 import {gym,ridge} from './site.js'
 import {trails} from './trails.js'
-import {clamp,mix,PI,TAU,smooth,levelAt,south,H,S,northGate,entry,gateLevel,safePoint,walkable,obstacle,worldBounds} from './site.js'
+import {clamp,mix,smooth,levelAt,south,H,S,northGate,entry,gateLevel,safePoint,walkable,obstacle} from './site.js'
 const at=(u,v,h)=>{let [x,z]=south(u,v);return [x,S+h,z]}
 function point(name,x,z,a,b,h=3,hint='',lens){return {name,x,z,a,b,h,hint,lens}}
 const poolAt=(u,v,h)=>{const [x,z]=fish(u,v);return [x,H+h,z]}

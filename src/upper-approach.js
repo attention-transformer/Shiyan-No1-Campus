@@ -2,7 +2,7 @@
 // March 2025 plan. The entrance is based on the school film, see below.
 // This is a visual exterior. It contains no access systems or interior plan.
 import * as T from 'three'
-import {pen,Pen,mesh,mat,metal,stone,stucco,glass,lit,bulbs} from './geometry.js'
+import {pen,Pen,mesh,mat,metal,stucco,glass,lit} from './geometry.js'
 import {TAU,PI,base,northGate,gardenKiosk,northLevel,ground,platform} from './site.js'
 import {forecourt} from './north-forecourt.js'
 import {character} from './gate.js'

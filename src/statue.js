@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {PI,TAU,random,south,S} from './site.js'
-import {scene,mesh,metal,mat,greenery,stucco,uniforms} from './geometry.js'
+import {scene,mesh,metal,greenery,stucco,uniforms} from './geometry.js'
 import {monument,treesInPlaza} from './plaza.js'
 
 // One local reflection probe at the sculpture. Captured when first approaching it

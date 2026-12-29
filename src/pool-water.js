@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {uniforms,paint,mesh,mat,tune} from './geometry.js'
+import {uniforms,paint,mesh,mat} from './geometry.js'
 import {random} from './site.js'
 import {reflectedWater} from './garden.js'
 import {rim} from './fish-plan.js'

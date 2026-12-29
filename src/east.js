@@ -1,10 +1,10 @@
 import {PI,random} from './site.js'
-import {glass,lit,stucco,metal,stone,mat} from './geometry.js'
+import {glass,lit,stucco,metal,stone} from './geometry.js'
 import {character} from './gate.js'
 
 // C wing, the elevation seen from the plaza. Sources 4993715/6,
 // 4590276 at 102.72 s and 4653857 at 81.90 s. All horizontal offsets in m.
-const sand='#e3d8c9',panel='#ede6dc',accent='#c4ae97',chalk='#edebe5',seam='#a3a2a2'
+const sand='#e3d8c9',accent='#c4ae97',chalk='#edebe5',seam='#a3a2a2'
 const f=random(74963),iron='#374858',silver='#84969e'
 function opening(p,x,h,z,w,y,stair=false,secure=false){
  p.box(x,h,z-.081,w+.14,y+.143,.174,accent,stucco,false)

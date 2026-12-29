@@ -1,7 +1,7 @@
 // Rectified local envelopes from the 2022 CMAB tile. Only context buildings
 // are included. The school itself has a separate 2026 layout.
 import blocks from '../assets/district.json' with {type:'json'}
-import {inCampus,south,onRoad} from './site.js'
+import {inCampus,onRoad} from './site.js'
 const grid=new Map()
 export const district=[]
 for(const row of blocks){

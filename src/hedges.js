@@ -1,7 +1,7 @@
 import * as T from 'three'
-import {PI,TAU,random} from './site.js'
+import {PI,random} from './site.js'
 
-const rng=random(76899),light=new T.Color()
+const rng=random(76899)
 function bushShell(){
  const pos=[],normal=[],uv=[],idx=[]
  const v=new T.Vector3(),tmp=new T.Vector3()

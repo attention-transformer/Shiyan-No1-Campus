@@ -1,7 +1,7 @@
 // Representative seasons for Shiyan (~32.65°N, 110.8°E), standard time UTC+8.
 // An hour angle and a declination define the direction of daylight.
 // No live geolocation, ephemeris download or claim of a particular date.
-import {clamp,mix,smooth,PI} from './site.js'
+import {smooth,PI} from './site.js'
 const deg=PI/180,lat=32.65*deg
 const sunNoon=757
 const decs={spring:9.5,summer:20.2,autumn:-9.6,winter:-21.2}

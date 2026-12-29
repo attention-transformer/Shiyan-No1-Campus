@@ -1,12 +1,12 @@
 import * as T from 'three'
-import {metal,glass,curtainGlass,lit,stucco,greenery,bulbs} from './geometry.js'
+import {metal,glass,lit,stucco,greenery,bulbs} from './geometry.js'
 import {S,PI,random,lamps} from './site.js'
 import {flight,landing,balustrade} from './stairs.js'
 import {hedgerow} from './roadside.js'
 import {sedan} from './parking.js'
-import {cooler,doors} from './facade.js'
+import {cooler} from './facade.js'
 import L from '../assets/living.json'
-const white='#f2eee6',ivory='#e8dfd0',grey='#c8c5ba',cement='#b8ad9e',ink='#455763',ash='#828a8b',dark='#263844'
+const white='#f2eee6',ivory='#e8dfd0',grey='#c8c5ba',cement='#b8ad9e',ink='#455763',ash='#828a8b'
 const rng=random(66853)
 const {cornerU:U,cornerV:V,endV:E,depth:D,rise:h,plinth:F}=L
 const full=L.roof-F,top=6*h

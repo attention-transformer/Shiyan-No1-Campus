@@ -4,7 +4,7 @@ import * as T from 'three'
 import yuan from '../assets/yuanRock.glb'
 import zhi from '../assets/zhiRock.glb'
 import meng from '../assets/mengRock.glb'
-import {H,S,PI,TAU,south,random} from './site.js'
+import {H,S,PI,south,random} from './site.js'
 import {pen,Pen,paint,textureGrain,mat,stucco,greenery} from './geometry.js'
 import {hedgerow} from './roadside.js'
 const rnd=random(516)

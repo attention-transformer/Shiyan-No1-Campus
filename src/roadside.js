@@ -5,8 +5,8 @@ import {ridgeRoad} from './ridge.js'
 import {arenaLot} from './arena-lot.js'
 import {verge} from './parking.js'
 import * as T from 'three'
-import {Pen,pen,metal,mat,scene,stucco,greenery,stone,paint,bulbs,glass} from './geometry.js'
-import {roads,ground,random,clamp,PI,TAU,south,base,frame,S,trees,onRoad,levelAt} from './site.js'
+import {Pen,pen,metal,mat,stucco,greenery,paint} from './geometry.js'
+import {roads,ground,random,clamp,PI,TAU,south,frame,S} from './site.js'
 const rand=random(337489)
 const concrete='#a7a294',rail='#485758',post='#bfbdaa'
 const growth=new T.IcosahedronGeometry(.5,1),planes=new T.PlaneGeometry(1,1)

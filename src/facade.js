@@ -1,9 +1,9 @@
 import * as T from 'three'
 import {character} from './gate.js'
-import {paint,mat,mesh,stone as concrete,tune,metal,glass,curtainGlass,stucco,lit,bulbs,greenery} from './geometry.js'
-import {PI,TAU,random,lamps} from './site.js'
-const stone='#e5ded0',white='#f1f0eb',alum='#cbd2d3',sill='#c4c2bb',ink='#3d4c51',trim='#abaeb0'
-const plane=new T.PlaneGeometry(),r=random(66812)
+import {paint,mat,mesh,stone as concrete,tune,metal,glass,curtainGlass,stucco,lit,bulbs} from './geometry.js'
+import {PI,TAU,lamps} from './site.js'
+const stone='#e5ded0',white='#f1f0eb',alum='#cbd2d3',sill='#c4c2bb',trim='#abaeb0'
+const plane=new T.PlaneGeometry()
 let fan
 function airGrill(){
  const map=paint(320,222,(g,w,h)=>{

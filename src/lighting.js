@@ -2,7 +2,7 @@ import * as T from 'three'
 import {plazaGLSL} from './plaza.js'
 import {drivePaint} from './drive-paint.js'
 import {campusDome,skyVisibility} from './sky-visibility.js'
-import {gym,south,localNorthGLSL,localEntryGLSL,localSouthGLSL,H,S,PI,clamp,ground,topography,buildings,trees,lamps,roof,inside,random} from './site.js'
+import {gym,south,localNorthGLSL,localEntryGLSL,localSouthGLSL,H,clamp,ground,buildings,trees,lamps,roof,inside,random} from './site.js'
 
 // A metric surface model for tracing reflected rays. RGBA contain the top,
 // underside of crown, highest solid wall and the terrain height, in 0.4 m increments.

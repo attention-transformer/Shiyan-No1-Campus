@@ -2,7 +2,7 @@ import * as T from 'three'
 import {fineShade,shadowChunk} from './near-shadow.js'
 import {shrubs} from './hedges.js'
 import {lightingGLSL,coating} from './lighting.js'
-import {base,PI,random,TAU,block,localSouthGLSL} from './site.js'
+import {base,PI,random,block,localSouthGLSL} from './site.js'
 export const scene=new T.Scene(), uniforms={night:{value:0},wet:{value:0},frost:{value:0},clock:{value:0}}
 export const mat=(color,opts={})=>new T.MeshStandardMaterial({color,roughness:.82,...opts})
 export const stucco=mat(0xffffff),metal=mat(0xffffff,{roughness:.38,metalness:.26}),glass=mat(0xffffff,{roughness:.24,metalness:.13}),lit=mat(0xffffff,{roughness:.36}),greenery=mat(0xffffff),city=mat(0xffffff),soil=mat(0xffffff),stone=mat(0xffffff),bulbs=mat(0xffffff)

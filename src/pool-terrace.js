@@ -1,8 +1,8 @@
 // The grey plaza, rose paving grid and pair of stair runs are visible
 // from both sides of the bend (D63, M2614, M2793, M3253, M3374, M944).
 import * as T from 'three'
-import {PI,TAU,random,H,ground,platform,ridge} from './site.js'
-import {paint,mat,mesh,stone,metal,greenery,tune,groundMat,textureGrain,uniforms} from './geometry.js'
+import {PI,TAU,random,H,ground,platform} from './site.js'
+import {paint,mat,mesh,stone,metal,greenery,tune,groundMat,textureGrain} from './geometry.js'
 import bars from '../assets/exerciseRail.glb'
 import outlet from '../assets/jetCrown.glb'
 const r=random(472108)

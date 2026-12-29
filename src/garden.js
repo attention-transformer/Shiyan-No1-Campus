@@ -1,12 +1,12 @@
 import * as T from 'three'
 import {boundReflection} from './water-view.js'
 import {Reflector} from 'three/addons/objects/Reflector.js'
-import {Pen,pen,scene,mat,mesh,metal,stucco,stone,glass,bulbs,uniforms,greenery,paint} from './geometry.js'
-import {south,S,PI,TAU,random,lamps,clamp} from './site.js'
+import {Pen,scene,mat,mesh,stucco,stone,bulbs,uniforms,greenery} from './geometry.js'
+import {south,S,PI,TAU,random,lamps} from './site.js'
 import {hedgerow} from './roadside.js'
 import wallBytes from '../assets/gardenwall.glb'
 import sunshade from '../assets/parasolv.glb'
-const ivory='#e3dfd4',brick='#a77e6c',wood='#734f3d'
+const ivory='#e3dfd4',wood='#734f3d'
 const rng=random(75)
 function bench(q,length=2.72){
  for(let i=0;i<4;i++)q.box(0,.51,(i-1.5)*.135,length,.086,.124,wood,stucco,false)

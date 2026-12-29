@@ -4,9 +4,9 @@
 import {PI,platform} from './site.js'
 import {hallAxis,hallWidth,porchLevel} from './sidewalk-plan.js'
 import {westDeck} from './gym-bank.js'
-import {metal,stone,stucco,glass,bulbs,mat,tune,pen} from './geometry.js'
+import {metal,stone,stucco,glass,bulbs,mat,tune} from './geometry.js'
 import {landing} from './stairs.js'
-const white='#f1f1e9',trim='#c1c6c4',slate='#445053',gray='#837f73',floor='#6c849c',edge='#27343d'
+const white='#f1f1e9',trim='#c1c6c4',slate='#445053',floor='#6c849c'
 const panes=tune(mat(0xffffff,{transparent:true,opacity:.336,depthWrite:false,roughness:.197}),'glass')
 
 function table(p){

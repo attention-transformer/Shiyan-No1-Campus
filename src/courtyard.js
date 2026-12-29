@@ -1,5 +1,5 @@
-import {PI,H,TAU,random} from './site.js'
-import {pen,metal,stucco,stone,mat,greenery,glass,paint} from './geometry.js'
+import {PI,H,random} from './site.js'
+import {pen,metal,stone,mat,greenery,paint} from './geometry.js'
 import {banner} from './sports-details.js'
 import {hedgerow} from './roadside.js'
 const rnd=random(4017)

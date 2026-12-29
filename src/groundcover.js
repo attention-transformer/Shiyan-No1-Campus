@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {PI,TAU,random} from './site.js'
+import {TAU,random} from './site.js'
 import {mat,paint} from './geometry.js'
 // Masses of fine leaves are distributed over intersecting, gently bowed
 // sprigs. Drop lengths and edge density vary along each upper stem.

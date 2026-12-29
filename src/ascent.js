@@ -7,11 +7,11 @@ import {ground,PI,mix,random,smooth} from './site.js'
 import {pen,metal,mat,mesh,stucco,tune} from './geometry.js'
 import {rubble} from './random-rubble.js'
 import {board} from './bulletins.js'
-import {swanNeck} from './trackside.js'
+import {swanNeck} from './road-lamp.js'
 import {hang} from './groundcover.js'
 import {gardenEntry,gateLeft,gateRight} from './garden-entry.js'
 const rng=random(62145),vary=(a,b)=>mix(a,b,rng())
-const iron='#33332f',warm='#a49984',ochre='#dea744',zinc='#777d72',oxide='#67493d'
+const iron='#33332f',zinc='#777d72',oxide='#67493d'
 import {atGrade,traveled,railOffset,railCap} from './ascent-plan.js'
 export {atGrade}
 function xyz(s,d,h=0){

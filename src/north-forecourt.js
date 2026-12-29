@@ -4,13 +4,13 @@ import * as T from 'three'
 import {TessellateModifier} from 'three/addons/modifiers/TessellateModifier.js'
 import rock from '../assets/northMarker.glb'
 import {northGate,ground,random,PI,TAU,lamps} from './site.js'
-import {pen,Pen,paint,metal,mat,stucco,glass,lit,bulbs,tune,greenery,textureGrain,stone} from './geometry.js'
+import {Pen,paint,metal,mat,stucco,glass,lit,bulbs,tune,greenery,textureGrain,stone} from './geometry.js'
 import {moped} from './ascent.js'
 import {hedgerow} from './roadside.js'
 import {thicket} from './bamboo.js'
 import {lawn} from './groundcover.js'
 const rand=random(88465)
-const zinc='#a9b1b3',dark='#324555',blue='#2673a1',cream='#dedfd7'
+const zinc='#a9b1b3',blue='#2673a1',cream='#dedfd7'
 const street=(u,v,a=0,y=0)=>new Pen(northGate.at(u,v,a),ground(...northGate(u,v))+y)
 function booth(q){
  // The front of the booth returns into the gate pier. The long side

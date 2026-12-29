@@ -3,12 +3,12 @@ import * as T from 'three'
 import {garage} from './garage-plan.js'
 import {tennis} from './tennis.js'
 import {grandstand} from './grandstand.js'
-import {PI,TAU,H,base,roof,platform,random} from './site.js'
-import {pen,paint,mat,groundMat,metal,glass,stucco,lit,bulbs,textureGrain} from './geometry.js'
+import {PI,TAU,H,roof} from './site.js'
+import {pen,paint,mat,groundMat,metal,glass,textureGrain} from './geometry.js'
 
 import {paintField,chalk,path,ring} from './paint-field.js'
 export {paintField} from './paint-field.js'
-const white='#f4f2e8',slab='#e9dfc9',rim='#ced6d9',steel='#8c9391'
+const white='#f4f2e8',slab='#e9dfc9',steel='#8c9391'
 function field(){
  practiceGoals()
  const map=paint(4096,2048,(g,w,h)=>{

@@ -1,6 +1,6 @@
 import * as T from 'three'
-import {mesh,mat,metal,stucco,glass,bulbs,tune,uniforms} from './geometry.js'
-import {lamps,PI,south,localEntryGLSL,gateLevel} from './site.js'
+import {mesh,mat,metal,glass,bulbs,uniforms} from './geometry.js'
+import {PI,south,localEntryGLSL,gateLevel} from './site.js'
 import outlines from '../assets/inscription.json'
 
 function contains(a,p){

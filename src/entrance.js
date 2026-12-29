@@ -1,7 +1,7 @@
 import {Pen,metal,stucco,lit,glass,bulbs,greenery} from './geometry.js'
 import {PI,random,lamps,streetSlope,ground} from './site.js'
 import {cooler,doors} from './facade.js'
-const white='#eeeae0',cream='#e0daca',grey='#b5b6b3',silver='#b2b7b4',umber='#786a5c',ink='#364040',brick='#ab3328'
+const white='#eeeae0',cream='#e0daca',grey='#b5b6b3',silver='#b2b7b4',ink='#364040',brick='#ab3328'
 const r=random(7206)
 const grade=z=>-streetSlope*Math.max(0,z-103)
 const panels=['#355366','#47646d','#496073','#265264','#395268']

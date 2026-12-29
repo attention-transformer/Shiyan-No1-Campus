@@ -1,8 +1,8 @@
 import * as T from 'three'
 import {underBuilding} from './neighborhood.js'
 import {regHeight,canopyScale} from './region.js'
-import {paint,scene,pen,mat} from './geometry.js'
-import {ground,topography,random,TAU,PI,south,inCampus,onRoad,smooth,trees,crownDist,sightCrown} from './site.js'
+import {paint,scene} from './geometry.js'
+import {ground,random,TAU,PI,south,inCampus,onRoad,crownDist,sightCrown} from './site.js'
 // Foliage beyond the accessible paths has its own distant silhouettes and lighting.
 // The plates sit at static angles, so nothing rotates in lockstep with the viewer.
 const rng=random(13143)
@@ -17,7 +17,6 @@ m.onBeforeCompile=s=>{
     diffuseColor.rgb=pow(max(vec3(.0004),diffuseColor.rgb),vec3(.87));`)
 }
 const clusters=[]
-let tone
 function crownImage(){
  return paint(384,384,(g,w,h)=>{
    const dot=(x,z,r,c)=>{

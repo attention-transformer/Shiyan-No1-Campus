@@ -1,6 +1,6 @@
 import * as T from 'three'
-import {Pen,pen,mat,mesh,metal,glass,curtainGlass,lit,bulbs,stucco,stone,greenery,poly,paint} from './geometry.js'
-import {PI,TAU,H,S,base,south,random,platform,block,buildings,lamps} from './site.js'
+import {Pen,pen,mat,mesh,metal,glass,curtainGlass,lit,bulbs,stucco,poly} from './geometry.js'
+import {PI,H,S,south,random,platform} from './site.js'
 import {refectoryDetails,courtWindows,smallWindows,housing,classrooms} from './north.js'
 import {perimeter} from './perimeter.js'
 import {teachingGarden} from './teaching-garden.js'
@@ -19,10 +19,10 @@ import {fieldEntrance} from './gym.js'
 import {tableTennis,westPath} from './table-tennis.js'
 import {galleryHeight} from './gym-plan.js'
 import {coveredWay} from './gym-walks.js'
-import {guard} from './field.js'
+import './field.js'
 import {gym as gymFrame} from './site.js'
-import {balustrade,flight,landing} from './stairs.js'
-const rand=random(17531),ice='#f1eee4',cream='#eadbc5',beige='#ceb890',grey='#a8adb0',white='#f8f8f4',dark='#3e515a',blue='#315770',red='#c14639'
+import './stairs.js'
+const rand=random(17531),ice='#f1eee4',cream='#eadbc5',beige='#ceb890',grey='#a8adb0',white='#f8f8f4',dark='#3e515a',blue='#315770'
 const windows=['#294657','#385762','#223d49','#476472','#385d6b','#254655','#47677e']
 function pane(p,x,y,w,h,c,depth=.094,fine=true,ac=false){
  const bright=rand()>.62

@@ -1,6 +1,6 @@
 import {drawBase} from './ground.js'
 import {drawWisdomPond,poolOrigin} from './wisdom-plan.js'
-import {buildings,trees,PI,TAU,south,entry,northGate,gym,clamp,walkable,safePoint,levelAt} from './site.js'
+import {buildings,trees,TAU,south,entry,northGate,gym,clamp,safePoint} from './site.js'
 import {garage,portal,jambs} from './garage-plan.js'
 import {lotRim} from './lot-plan.js'
 import {area,stops} from './navigation.js'

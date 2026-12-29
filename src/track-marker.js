@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {TessellateModifier} from 'three/addons/modifiers/TessellateModifier.js'
-import {random,TAU,ground} from './site.js'
-import {pen,paint,mat,tune,stone,greenery} from './geometry.js'
+import {random,TAU} from './site.js'
+import {pen,paint,mat,tune,greenery} from './geometry.js'
 import {lawn} from './groundcover.js'
 import rock from '../assets/diligence.glb'
 // Engraved marker on the inside of the bend, visible in D69 and also in

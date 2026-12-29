@@ -1,8 +1,8 @@
 import * as T from 'three'
-import {PI,TAU,H} from './site.js'
+import {PI,H} from './site.js'
 import {pen,paint,mat,metal,glass,stucco,bulbs,mesh,uniforms} from './geometry.js'
 import {cooler,doors} from './facade.js'
-const white='#efeee5',frame='#36454b',steel='#adb4af',cream='#eae4d7',silver='#ced2ce',dusk='#283d49'
+const white='#efeee5',frame='#36454b',steel='#adb4af',cream='#eae4d7',silver='#ced2ce'
 
 // Long-lens frames of the goal line show several portable training goals.
 export function practiceGoals(){

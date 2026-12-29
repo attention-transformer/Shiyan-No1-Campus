@@ -3,7 +3,7 @@ import {PI,TAU,random,ground} from './site.js'
 import {pen,glass,curtainGlass,metal,stucco} from './geometry.js'
 import {fence} from './field.js'
 
-const black='#24272b',trim='#414548',steel='#b1babf',dark='#223b47'
+const black='#24272b',trim='#414548',steel='#b1babf'
 const rng=random(4167)
 function profile(rows){
  const position=[],index=[],m=10

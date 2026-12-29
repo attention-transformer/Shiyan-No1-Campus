@@ -1,9 +1,9 @@
 // The footpath is above the descending road. Its walk surface, deck and
 // the upper edge of the planted slope use one set of cross sections.
 import * as T from 'three'
-import {gym,platform,random,PI,clamp} from './site.js'
+import {gym,platform,random} from './site.js'
 import {mesh,mat,tune,greenery,stone} from './geometry.js'
-import {sideLevel,sections,bankPoint,crestLine,vergeLine,westU,innerU,halfWalk,backTurn,walkStart,walkEnd} from './sidewalk-plan.js'
+import {sideLevel,sections,bankPoint,crestLine,vergeLine,innerU,halfWalk,backTurn,walkStart,walkEnd} from './sidewalk-plan.js'
 const r=random(40168)
 export function westDeck(g){
  for(const [x1,x2,a,b] of sections){

@@ -1,6 +1,6 @@
 import * as T from 'three'
-import {PI,TAU,H,S,northGate,south,gym,base,topography,terrainZ,roadJoint,pondJoint,levelAt,block,buildings,random,roads,trees,worldBounds,clamp,mix,smooth} from './site.js'
-import {pen,mat,mesh,paint,textureGrain,groundMat,greenery,metal,stone,glass,stucco,bulbs} from './geometry.js'
+import {TAU,northGate,south,gym,topography,terrainZ,roadJoint,pondJoint,buildings,random,roads,trees} from './site.js'
+import {pen,mesh,paint,textureGrain,groundMat,greenery} from './geometry.js'
 import {paintPond} from './fish-plan.js'
 import {paintGarden} from './teaching-garden-plan.js'
 import {streetCenter,tentSpan,tentLength} from './shelter-plan.js'
@@ -10,7 +10,7 @@ import {lotWest,lotEast,rimZ,trimSlope} from './lot-plan.js'
 import {paintTennis} from './tennis.js'
 import {paintField} from './field.js'
 const r=random(78308)
-const pavement='#afaead',concrete='#bfbdb6',asphalt='#6d7376',garden='#678548'
+const concrete='#bfbdb6',asphalt='#6d7376',garden='#678548'
 export function drawBase(g,map=false){
  function rect(x,z,w,d,c){g.fillStyle=c;g.fillRect(x-w/2,z-d/2,w,d)}
  function circle(x,z,a,c){g.beginPath();g.arc(x,z,a,0,TAU);g.fillStyle=c;g.fill()}
@@ -314,7 +314,7 @@ export function terrain(){
  mesh(geo,m,false,true).name='主地形'
  pen.box(0,-88.6,80,5000,4,5000,'#48694c',greenery,false)
 }
-import {buildCity,ridgeMaterial,border} from './city.js'
+import {buildCity,border} from './city.js'
 export function hills(){
  buildCity()
  border()
